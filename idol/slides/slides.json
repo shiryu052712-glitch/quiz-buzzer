@@ -1,5 +1,5 @@
 {
- "count": 180,
+ "count": 178,
  "slides": [
   {
    "n": 1,
@@ -1308,7 +1308,7 @@
    "kind": "answer",
    "label": "♪22",
    "stage": "こたえ",
-   "text": "♪22 / こたえ / クリスマス・イブ / 山下達郎"
+   "text": "♪22 / こたえ / All I Want for Christmas Is You / マライア・キャリー"
   },
   {
    "n": 141,
@@ -1324,7 +1324,7 @@
    "kind": "answer",
    "label": "♪23",
    "stage": "こたえ",
-   "text": "♪23 / こたえ / All I Want for Christmas Is You / マライア・キャリー"
+   "text": "♪23 / こたえ / Last Christmas / Wham!"
   },
   {
    "n": 143,
@@ -1340,7 +1340,7 @@
    "kind": "answer",
    "label": "♪24",
    "stage": "こたえ",
-   "text": "♪24 / こたえ / Last Christmas / Wham!"
+   "text": "♪24 / こたえ / クリスマスソング / back number"
   },
   {
    "n": 145,
@@ -1356,7 +1356,7 @@
    "kind": "answer",
    "label": "♪25",
    "stage": "こたえ",
-   "text": "♪25 / こたえ / クリスマスソング / back number"
+   "text": "♪25 / こたえ / 白い恋人達 / 桑田佳祐"
   },
   {
    "n": 147,
@@ -1372,7 +1372,7 @@
    "kind": "answer",
    "label": "♪26",
    "stage": "こたえ",
-   "text": "♪26 / こたえ / 白い恋人達 / 桑田佳祐"
+   "text": "♪26 / こたえ / 戦場のメリークリスマス / 坂本龍一"
   },
   {
    "n": 149,
@@ -1388,35 +1388,19 @@
    "kind": "answer",
    "label": "♪27",
    "stage": "こたえ",
-   "text": "♪27 / こたえ / 戦場のメリークリスマス / 坂本龍一"
+   "text": "♪27 / こたえ / ジングルベル / （定番の英語版）"
   },
   {
    "n": 151,
    "img": "s151.webp",
-   "kind": "question",
-   "label": "♪28",
-   "stage": "イントロクイズ",
-   "text": "♪28 / イントロクイズ / ♪ / 第28曲　この曲は？"
-  },
-  {
-   "n": 152,
-   "img": "s152.webp",
-   "kind": "answer",
-   "label": "♪28",
-   "stage": "こたえ",
-   "text": "♪28 / こたえ / ジングルベル / （定番の英語版）"
-  },
-  {
-   "n": 153,
-   "img": "s153.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "STAGE 5 / クリスマスクイズ / メリークリスマス！ クリスマスの豆知識クイズです。"
   },
   {
-   "n": 154,
-   "img": "s154.webp",
+   "n": 152,
+   "img": "s152.webp",
    "kind": "question",
    "label": "Q1",
    "stage": "クリスマスクイズ",
@@ -1424,16 +1408,16 @@
    "read": "「クリスマスイブ」の「イブ」の意味は？"
   },
   {
-   "n": 155,
-   "img": "s155.webp",
+   "n": 153,
+   "img": "s153.webp",
    "kind": "answer",
    "label": "Q1",
    "stage": "こたえ",
    "text": "Q1 / こたえ / 夜 / evening＝前の晩"
   },
   {
-   "n": 156,
-   "img": "s156.webp",
+   "n": 154,
+   "img": "s154.webp",
    "kind": "question",
    "label": "Q2",
    "stage": "クリスマスクイズ",
@@ -1441,16 +1425,16 @@
    "read": "「Xmas」の「X」は誰をあらわす？"
   },
   {
-   "n": 157,
-   "img": "s157.webp",
+   "n": 155,
+   "img": "s155.webp",
    "kind": "answer",
    "label": "Q2",
    "stage": "こたえ",
    "text": "Q2 / こたえ / キリスト / ギリシャ文字の頭文字"
   },
   {
-   "n": 158,
-   "img": "s158.webp",
+   "n": 156,
+   "img": "s156.webp",
    "kind": "question",
    "label": "Q3",
    "stage": "クリスマスクイズ",
@@ -1458,16 +1442,16 @@
    "read": "「ジングルベル」の「ジングル」は何が鳴る音？"
   },
   {
-   "n": 159,
-   "img": "s159.webp",
+   "n": 157,
+   "img": "s157.webp",
    "kind": "answer",
    "label": "Q3",
    "stage": "こたえ",
    "text": "Q3 / こたえ / 鈴"
   },
   {
-   "n": 160,
-   "img": "s160.webp",
+   "n": 158,
+   "img": "s158.webp",
    "kind": "question",
    "label": "Q4",
    "stage": "クリスマスクイズ",
@@ -1475,16 +1459,16 @@
    "read": "サンタのソリを引くトナカイのうち、赤い鼻で有名なのは？"
   },
   {
-   "n": 161,
-   "img": "s161.webp",
+   "n": 159,
+   "img": "s159.webp",
    "kind": "answer",
    "label": "Q4",
    "stage": "こたえ",
    "text": "Q4 / こたえ / ルドルフ"
   },
   {
-   "n": 162,
-   "img": "s162.webp",
+   "n": 160,
+   "img": "s160.webp",
    "kind": "question",
    "label": "Q5",
    "stage": "クリスマスクイズ",
@@ -1492,16 +1476,16 @@
    "read": "サンタクロースのモデルといわれる4世紀の聖人は？"
   },
   {
-   "n": 163,
-   "img": "s163.webp",
+   "n": 161,
+   "img": "s161.webp",
    "kind": "answer",
    "label": "Q5",
    "stage": "こたえ",
    "text": "Q5 / こたえ / 聖ニコラウス / セント・ニコラス"
   },
   {
-   "n": 164,
-   "img": "s164.webp",
+   "n": 162,
+   "img": "s162.webp",
    "kind": "question",
    "label": "Q6",
    "stage": "クリスマスクイズ",
@@ -1509,16 +1493,16 @@
    "read": "ポインセチアの赤い部分は花びらではありません。では何？"
   },
   {
-   "n": 165,
-   "img": "s165.webp",
+   "n": 163,
+   "img": "s163.webp",
    "kind": "answer",
    "label": "Q6",
    "stage": "こたえ",
    "text": "Q6 / こたえ / 葉 / 苞（ほう）という葉の一種"
   },
   {
-   "n": 166,
-   "img": "s166.webp",
+   "n": 164,
+   "img": "s164.webp",
    "kind": "question",
    "label": "Q7",
    "stage": "クリスマスクイズ",
@@ -1526,16 +1510,16 @@
    "read": "日本で「クリスマスにチキン」を広めたといわれるファストフードのチェーンは？"
   },
   {
-   "n": 167,
-   "img": "s167.webp",
+   "n": 165,
+   "img": "s165.webp",
    "kind": "answer",
    "label": "Q7",
    "stage": "こたえ",
    "text": "Q7 / こたえ / ケンタッキー / ケンタッキー・フライド・チキン"
   },
   {
-   "n": 168,
-   "img": "s168.webp",
+   "n": 166,
+   "img": "s166.webp",
    "kind": "question",
    "label": "Q8",
    "stage": "クリスマスクイズ",
@@ -1543,24 +1527,24 @@
    "read": "南半球のオーストラリアでは、クリスマスはどの季節？"
   },
   {
-   "n": 169,
-   "img": "s169.webp",
+   "n": 167,
+   "img": "s167.webp",
    "kind": "answer",
    "label": "Q8",
    "stage": "こたえ",
    "text": "Q8 / こたえ / 夏"
   },
   {
-   "n": 170,
-   "img": "s170.webp",
+   "n": 168,
+   "img": "s168.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "FINAL / 得点2倍ファイナル / ここから正解で得点2倍！ ただし、お手つきは減点です。"
   },
   {
-   "n": 171,
-   "img": "s171.webp",
+   "n": 169,
+   "img": "s169.webp",
    "kind": "question",
    "label": "F1",
    "stage": "ファイナル（得点2倍）",
@@ -1568,16 +1552,16 @@
    "read": "【アイドル】CANDY TUNEの愛称は？"
   },
   {
-   "n": 172,
-   "img": "s172.webp",
+   "n": 170,
+   "img": "s170.webp",
    "kind": "answer",
    "label": "F1",
    "stage": "こたえ",
    "text": "F1 / こたえ / きゃんちゅー"
   },
   {
-   "n": 173,
-   "img": "s173.webp",
+   "n": 171,
+   "img": "s171.webp",
    "kind": "question",
    "label": "F2",
    "stage": "ファイナル（得点2倍）",
@@ -1585,16 +1569,16 @@
    "read": "【常識】国会議事堂がある、東京の地名は？"
   },
   {
-   "n": 174,
-   "img": "s174.webp",
+   "n": 172,
+   "img": "s172.webp",
    "kind": "answer",
    "label": "F2",
    "stage": "こたえ",
    "text": "F2 / こたえ / 永田町"
   },
   {
-   "n": 175,
-   "img": "s175.webp",
+   "n": 173,
+   "img": "s173.webp",
    "kind": "question",
    "label": "F3",
    "stage": "ファイナル（得点2倍）",
@@ -1602,16 +1586,16 @@
    "read": "【クリスマス】「きよしこの夜」が生まれた国は？"
   },
   {
-   "n": 176,
-   "img": "s176.webp",
+   "n": 174,
+   "img": "s174.webp",
    "kind": "answer",
    "label": "F3",
    "stage": "こたえ",
    "text": "F3 / こたえ / オーストリア"
   },
   {
-   "n": 177,
-   "img": "s177.webp",
+   "n": 175,
+   "img": "s175.webp",
    "kind": "question",
    "label": "F4",
    "stage": "ファイナル（得点2倍）",
@@ -1619,24 +1603,24 @@
    "read": "【アイドル】指原莉乃が所属していた、福岡を拠点にするAKB48の姉妹グループは？"
   },
   {
-   "n": 178,
-   "img": "s178.webp",
+   "n": 176,
+   "img": "s176.webp",
    "kind": "answer",
    "label": "F4",
    "stage": "こたえ",
    "text": "F4 / こたえ / HKT48"
   },
   {
-   "n": 179,
-   "img": "s179.webp",
+   "n": 177,
+   "img": "s177.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "結果発表"
   },
   {
-   "n": 180,
-   "img": "s180.webp",
+   "n": 178,
+   "img": "s178.webp",
    "kind": "other",
    "label": null,
    "stage": null,
