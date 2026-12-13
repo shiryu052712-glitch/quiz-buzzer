@@ -66,6 +66,7 @@ document.body.insertAdjacentHTML("afterbegin", `
         <details id="hSlOpts" style="margin-top:10px">
           <summary class="mut">表示の設定（プロジェクター）</summary>
           <label class="chk"><input type="checkbox" id="hAuto" checked>問題スライドで自動で受付開始</label>
+          <label class="chk"><input type="checkbox" id="hOkNext" checked>正解（○）を押したら次のスライド（こたえ）へ進む</label>
           <label>プロジェクターの画面</label>
           <select id="hView"><option value="slide">スライドを表示</option><option value="board">押した順・得点だけ（従来の画面）</option></select>
           <label>スライドの隣に出すもの</label>
@@ -494,6 +495,7 @@ function subscribe(onChange){
 }
 
 /* ===================== HOST ===================== */
+let okNext = null;   // スライド機能がある時だけ入る（正解で次へ）
 function startHost(){
   show("host"); show("demoBanner", DB.demo); soundButton($("hSound"));
   const round = () => S.state?.round || 1;
@@ -524,7 +526,7 @@ function startHost(){
     if (prev) await addPoints(b.team, pid, -val(prev), "取消");
     if (j) await addPoints(b.team, pid, val(j), j==="ok"?"正解":"不正解");
     await (j ? DB.set(R(`judge/${round()}/${pid}`), j) : DB.remove(R(`judge/${round()}/${pid}`)));
-    if (j==="ok") setState({open:false});
+    if (j==="ok"){ setState({open:false}); if (prev !== "ok") okNext?.(); }
   };
 
   $("hScore").onclick = e => {
@@ -613,11 +615,22 @@ function startHost(){
     // ボタンを押した後にフォーカスが残ると、スペースキーでそのボタンが押されてしまうので外す
     document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTimeout(()=>b.blur(), 0); });
     $("bSlNext").onclick = () => go(cur+1, 1);
+    /* 正解（○）で、問題（ヒント）スライドから次のこたえスライドへ進む */
+    okNext = () => {
+      if (!$("hOkNext").checked || cur == null) return;
+      const s = list[cur], nx = list[cur+1];
+      if (!nx || !["question","hint"].includes(s.kind)) return;
+      const ans = list.findIndex((x,k) => k > cur && x.kind === "answer" && QOF[k] === QOF[cur]);
+      if (ans < 0) return;
+      setTimeout(() => go(ans, 1), 600);   // ○の効果音を少し聞かせてから
+    };
     $("bSlPrev").onclick = () => go(cur-1, -1);
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
     $("bSlReplay").onclick = () => DB.update(R("slide"), {at:Date.now()});
     const saveDisp = () => DB.set(R("slide/disp"), {view:$("hView").value, buzz:$("hShowBuzz").checked, score:$("hShowScore").checked, pop:$("hPop").checked});
     ["hView","hShowBuzz","hShowScore","hPop"].forEach(id => $(id).onchange = saveDisp);
+    const OKN_KEY = "buzz-ok-next"; $("hOkNext").checked = localStorage.getItem(OKN_KEY) !== "0";
+    $("hOkNext").onchange = () => localStorage.setItem(OKN_KEY, $("hOkNext").checked ? "1" : "0");
     const AUTO_KEY = "buzz-auto-open"; $("hAuto").checked = localStorage.getItem(AUTO_KEY) !== "0";
     $("hAuto").onchange = () => localStorage.setItem(AUTO_KEY, $("hAuto").checked ? "1" : "0");
     document.addEventListener("keydown", e => {
