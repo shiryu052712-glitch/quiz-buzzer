@@ -1,5 +1,5 @@
 {
- "_note": "アイドル版イントロ（♪1〜♪28）→ Spotifyの曲。♪22 クリスマス・イブ（山下達郎）はSpotifyに原曲がないので手動で流す。",
+ "_note": "アイドル版イントロ（♪1〜♪27）→ Spotifyの曲。",
  "tracks": {
   "♪1": {
    "title": "わたしの一番かわいいところ",
@@ -106,32 +106,32 @@
    "artist": "松任谷由実",
    "uri": "spotify:track:7K1w8pMu2MeXgU3FPqwxbR"
   },
-  "♪23": {
+  "♪22": {
    "title": "All I Want for Christmas Is You",
    "artist": "マライア・キャリー",
    "uri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn"
   },
-  "♪24": {
+  "♪23": {
    "title": "Last Christmas",
    "artist": "Wham!",
    "uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78"
   },
-  "♪25": {
+  "♪24": {
    "title": "クリスマスソング",
    "artist": "back number",
    "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su"
   },
-  "♪26": {
+  "♪25": {
    "title": "白い恋人達",
    "artist": "桑田佳祐",
    "uri": "spotify:track:5wfKPYODAr3aCGpOAopNZK"
   },
-  "♪27": {
+  "♪26": {
    "title": "Merry Christmas Mr. Lawrence（戦場のメリークリスマス）",
    "artist": "坂本龍一",
    "uri": "spotify:track:6WY4wvlmgccWapnIg14Vy0"
   },
-  "♪28": {
+  "♪27": {
    "title": "Jingle Bells",
    "artist": "Frank Sinatra",
    "uri": "spotify:track:0lRoGQKC4oPY9hbPEoVVoH"

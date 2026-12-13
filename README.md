@@ -23,4 +23,4 @@
 - `slides/spotify.json` … イントロ問題スライドのラベル（`♪1`〜）→ 曲。`start_ms` を足すと途中から再生
 - 問題スライドに進むと自動再生、押されたら一時停止、✕の後は続きを再生、こたえで続きを流す（運営画面の「自動の設定」で切替）
 - Spotify Developer のアプリの Redirect URI は `https://quiz-buzzer.shiryu052712.workers.dev/` と `…/idol/`
-- アイドル版は `idol/slides/spotify.json`（♪1〜♪28、♪22 山下達郎はSpotifyに原曲がなく手動）
+- アイドル版は `idol/slides/spotify.json`（♪1〜♪27）
