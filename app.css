@@ -108,3 +108,11 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .teamPick .pick.cur{outline:3px solid var(--acc)}
 /* プロジェクター：最初のタップで全画面 */
 #sTapStart{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--bg);color:var(--tx);cursor:pointer}
+/* スマホ運営画面：ボタンの連打（ダブルタップ）で画面が拡大・縮小されないように。スライド枠の大きさも固定 */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#hStageBox{flex:none;contain:strict;width:100%;height:auto;aspect-ratio:16/9}
+@media(max-width:720px){
+  #hSlNav{background:var(--bg)}
+  #hSlNav button{white-space:nowrap;min-width:0}
+  #bSlNext{overflow:hidden;text-overflow:ellipsis}
+}
