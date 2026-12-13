@@ -122,3 +122,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 #host>.row,#host>#demoBanner{order:0}
 #host>#hSlideCard{order:1}
 #host>#hBuzzCard{order:2}
+/* スマホで画面が縮小表示にならないように：どんな要素も横にはみ出させない（iOS ははみ出しがあると全体を縮小表示する） */
+html,body{overflow-x:hidden;max-width:100%}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+#host{max-width:100%}
+#host .card{overflow-wrap:anywhere;max-width:100%}
+#host select,#host input,#host textarea,#host img{max-width:100%;min-width:0}
+#host .row>span,#host .row>select{min-width:0}
