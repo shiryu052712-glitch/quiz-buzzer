@@ -7,7 +7,7 @@
    app.js からは SPOTIFY.attach / SPOTIFY.slide / SPOTIFY.tick が呼ばれる。 */
 (function(){
 const LS = k => "sp-" + k;
-const get = k => localStorage.getItem(LS(k));
+const get = k => localStorage.getItem(LS(k)) ?? (k === "client" ? (window.APP?.spotifyClientId || null) : null);
 const put = (k, v) => v == null ? localStorage.removeItem(LS(k)) : localStorage.setItem(LS(k), v);
 const REDIRECT = location.origin + location.pathname;
 const SCOPES = "user-read-playback-state user-modify-playback-state";
