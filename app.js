@@ -72,7 +72,6 @@ document.body.insertAdjacentHTML("afterbegin", `
           <label class="chk"><input type="checkbox" id="hShowBuzz" checked>押した順</label>
           <label class="chk"><input type="checkbox" id="hShowScore" checked>チーム得点</label>
           <label class="chk"><input type="checkbox" id="hPop" checked>押した順を隣に出さない時は、押されたら右下に小さく表示</label>
-          <label class="chk"><input type="checkbox" id="hTts" checked>問題文を読み上げる（プロジェクター画面で「音ON」のとき）</label>
           <p class="mut pc-only" style="margin-bottom:0">パソコンでは → / スペース / PageDown で次、← / PageUp で前（プレゼン用リモコンも使えます）。</p>
         </details>
       </div>
@@ -578,7 +577,7 @@ function startHost(){
     window.SPOTIFY?.attach(list);                     // イントロ曲の自動再生（spotify.js がある版だけ）
     const stage = makeStage($("hStageBox"), true);   // 運営画面は軽い縮小画像
     let cur = null, openTimer = null;
-    const DISP0 = {view:"slide", buzz:true, score:true, pop:true, tts:true};
+    const DISP0 = {view:"slide", buzz:true, score:true, pop:true};
     const disp = () => ({...DISP0, ...(S.slide?.disp||{})});
     $("hJump").innerHTML = list.map((s,i)=>`<option value="${i}">${i+1}. ${s.kind==="question"?"【問題】":s.kind==="answer"?"【こたえ】":s.kind==="hint"?"【ヒント】":""}${esc(s.text)}</option>`).join("");
     const paint = () => {
@@ -617,8 +616,8 @@ function startHost(){
     $("bSlPrev").onclick = () => go(cur-1, -1);
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
     $("bSlReplay").onclick = () => DB.update(R("slide"), {at:Date.now()});
-    const saveDisp = () => DB.set(R("slide/disp"), {view:$("hView").value, buzz:$("hShowBuzz").checked, score:$("hShowScore").checked, pop:$("hPop").checked, tts:$("hTts").checked});
-    ["hView","hShowBuzz","hShowScore","hPop","hTts"].forEach(id => $(id).onchange = saveDisp);
+    const saveDisp = () => DB.set(R("slide/disp"), {view:$("hView").value, buzz:$("hShowBuzz").checked, score:$("hShowScore").checked, pop:$("hPop").checked});
+    ["hView","hShowBuzz","hShowScore","hPop"].forEach(id => $(id).onchange = saveDisp);
     const AUTO_KEY = "buzz-auto-open"; $("hAuto").checked = localStorage.getItem(AUTO_KEY) !== "0";
     $("hAuto").onchange = () => localStorage.setItem(AUTO_KEY, $("hAuto").checked ? "1" : "0");
     document.addEventListener("keydown", e => {
@@ -630,7 +629,7 @@ function startHost(){
       S.slide = v || {i:0, at:0};
       cur = Math.min(Math.max(0, S.slide.i||0), list.length-1);
       const d = disp();
-      $("hView").value = d.view; $("hShowBuzz").checked = !!d.buzz; $("hShowScore").checked = !!d.score; $("hPop").checked = !!d.pop; $("hTts").checked = !!d.tts;
+      $("hView").value = d.view; $("hShowBuzz").checked = !!d.buzz; $("hShowScore").checked = !!d.score; $("hPop").checked = !!d.pop;
       paint();
       window.SPOTIFY?.slide(cur);
     });
@@ -751,21 +750,18 @@ function startPlayer(){
 /* ===================== SCREEN ===================== */
 function startScreen(){
   show("screen"); soundButton($("sSound"));
-  let slideOn = false, stage = null, spokenKey = null;
-  /* 問題文の読み上げ（ブラウザの音声合成）。問題スライドに切り替わった時、音ONなら読む */
-  const speak = (sl, d) => {
-    const key = `${sl.i||0}:${sl.at||0}`;
-    if (key === spokenKey) return;
-    const first = spokenKey === null; spokenKey = key;
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const s = SLIDES?.[sl.i||0];
-    if (first || !soundOn || !d.tts || s?.kind !== "question" || !s.read) return;
-    const u = new SpeechSynthesisUtterance(s.read);
-    u.lang = "ja-JP"; u.rate = 1;
-    const v = speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)); if (v) u.voice = v;
-    setTimeout(() => speechSynthesis.speak(u), 300);
+  /* 最初のタップで全画面＋音ON（ブラウザはタップしないと全画面・音を許可しないため） */
+  const tap = document.createElement("div");
+  tap.id = "sTapStart";
+  tap.innerHTML = `<div><div style="font-size:44px;font-weight:900">${esc(BRAND)}</div><div style="font-size:26px;margin-top:16px">画面をタップ（クリック）してスタート</div><div class="mut" style="font-size:16px;margin-top:10px">全画面になり、効果音がONになります</div></div>`;
+  tap.onclick = () => {
+    tap.remove();
+    try{ document.documentElement.requestFullscreen?.().catch(()=>{}); }catch(_){}
+    unlockAudio();
+    if (!soundOn) $("sSound").click();
   };
+  document.body.appendChild(tap);
+  let slideOn = false, stage = null;
   const draw = () => {
     ringOnFirstBuzz();
     $("sQ").textContent = qText();
@@ -776,8 +772,7 @@ function startScreen(){
     renderScoreList($("sScore"), true);
     if (!slideOn) return;
     const sl = S.slide || {i:0, at:0};
-    const d = {view:"slide", buzz:true, score:true, pop:true, tts:true, ...(sl.disp||{})};
-    speak(sl, d);
+    const d = {view:"slide", buzz:true, score:true, pop:true, ...(sl.disp||{})};
     show("sSlideView", d.view !== "board");
     show("sSide", d.buzz || d.score); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
     $("sSlideView").classList.toggle("pop", !d.buzz && !!d.pop);

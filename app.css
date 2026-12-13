@@ -106,3 +106,5 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .teamPick .pick{padding:16px;font-size:20px;font-weight:800;text-align:left;display:flex;align-items:center;width:100%}
 .teamPick .pick .sw{width:20px;height:20px;border-radius:6px;margin-right:12px;flex:none}
 .teamPick .pick.cur{outline:3px solid var(--acc)}
+/* プロジェクター：最初のタップで全画面 */
+#sTapStart{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--bg);color:var(--tx);cursor:pointer}
