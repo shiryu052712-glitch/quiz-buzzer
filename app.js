@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML("afterbegin", `
         <div class="row slnav" id="hSlNav">
           <button id="bSlPrev">◀ 前</button>
           <span id="hNavStatus" class="status">待機中</span>
-          <button class="pri grow" id="bSlNext">次のスライド ▶</button>
+          <button class="pri grow" id="bSlNext">次へ ▶</button>
         </div>
         <div id="hNextInfo"></div>
         <div class="row" style="margin-top:10px">
