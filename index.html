@@ -31,6 +31,13 @@ body.pl > p.mut{color:#1B2F5C}
 .pl #player .teamPick .pick{background:#fff;color:#1B2F5C;border:3px solid #2B5DA6;box-shadow:0 5px 0 #1B2F5C}
 .pl #player .teamPick .pick.cur{outline:4px solid #FFD21F}
 .pl #player .teamPick .pick:active{transform:translateY(4px);box-shadow:0 1px 0 #1B2F5C}
+/* プロジェクター：押した順（右側・右下）を青で塗りつぶして見やすく */
+#sSide .buzz,#sOverlay .buzz{background:#2B5DA6;border-color:#2B5DA6;color:#fff}
+#sSide .buzz .mut,#sOverlay .buzz .mut{color:#d6e2f5}
+#sSide .buzz.first,#sOverlay .buzz.first{border-color:#FFD21F;box-shadow:0 0 0 2px #FFD21F}
+#sSide .buzz.okd,#sOverlay .buzz.okd{border-color:#2ecc71}
+#sSide .buzz .sw,#sOverlay .buzz .sw{outline:2px solid #fff}
+#sOverlay{background:rgba(27,47,92,.95)}
 </style>
 </head>
 <body>
