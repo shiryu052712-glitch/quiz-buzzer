@@ -116,3 +116,9 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
   #hSlNav button{white-space:nowrap;min-width:0}
   #bSlNext{overflow:hidden;text-overflow:ellipsis}
 }
+/* 運営画面：押した順はスライドのすぐ下（Spotify の操作欄などはその後） */
+#host{display:flex;flex-direction:column}
+#host>*{order:3}
+#host>.row,#host>#demoBanner{order:0}
+#host>#hSlideCard{order:1}
+#host>#hBuzzCard{order:2}
