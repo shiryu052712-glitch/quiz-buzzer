@@ -79,6 +79,13 @@ document.body.insertAdjacentHTML("afterbegin", `
     </div>
   </div>
 
+  <!-- 押した順はスライドのすぐ下（スマホで○✕をすぐ押せるように） -->
+  <div class="card" id="hBuzzCard">
+    <h2>押した順</h2>
+    <div id="hBuzz"><p class="mut">まだ誰も押していません</p></div>
+    <p class="mut" style="margin-bottom:0">○＝正解（そのチームに加点して締切）／✕＝不正解（減点して次へ）</p>
+  </div>
+
   <div class="grid2">
     <div>
       <div class="card">
@@ -95,11 +102,6 @@ document.body.insertAdjacentHTML("afterbegin", `
           <button class="sm" id="bReset">この問題の押下をクリア</button>
           <button class="sm" id="bPrev">◀ 前の問題</button>
         </div>
-      </div>
-      <div class="card">
-        <h2>押した順</h2>
-        <div id="hBuzz"><p class="mut">まだ誰も押していません</p></div>
-        <p class="mut" style="margin-bottom:0">○＝正解（そのチームに加点して締切）／✕＝不正解（減点して次へ）</p>
       </div>
     </div>
     <div>
