@@ -1,5 +1,5 @@
 {
- "_note": "アイドル版イントロ（♪1〜♪25）→ Spotifyの曲。chorus_ms＝サビの位置（歌詞の同期データから推定、運営画面で登録した位置が優先）。",
+ "_note": "アイドル版イントロ（♪1〜♪27）→ Spotifyの曲。",
  "tracks": {
   "♪1": {
    "title": "わたしの一番かわいいところ",
@@ -32,114 +32,124 @@
    "chorus_ms": 47410
   },
   "♪6": {
+   "title": "アイドルライフスターターパック",
+   "artist": "iLiFE!",
+   "uri": "spotify:track:4eAyUljpUlTBjhkLRCVo9T"
+  },
+  "♪7": {
    "title": "ヘビーローテーション",
    "artist": "AKB48",
    "uri": "spotify:track:4M8ymIlXycNgTuAdqISAxy",
    "chorus_ms": 69490
   },
-  "♪7": {
+  "♪8": {
    "title": "LOVEマシーン",
    "artist": "モーニング娘。",
    "uri": "spotify:track:1GjXKOwnvRbdQaJRtf2L41"
   },
-  "♪8": {
+  "♪9": {
    "title": "かわいいだけじゃだめですか？",
    "artist": "CUTIE STREET",
    "uri": "spotify:track:6njCYAgcQgHAmbN7VChcrI",
    "chorus_ms": 69820
   },
-  "♪9": {
+  "♪10": {
    "title": "インフルエンサー",
    "artist": "乃木坂46",
    "uri": "spotify:track:7fzvkkYGczeSI1Etap3N14"
   },
-  "♪10": {
+  "♪11": {
    "title": "青春\"サブリミナル\"",
    "artist": "=LOVE",
    "uri": "spotify:track:2lpHfe1D2HQIM2C4ASG7h9",
    "chorus_ms": 63340
   },
-  "♪11": {
+  "♪12": {
    "title": "サイレントマジョリティー",
    "artist": "欅坂46",
    "uri": "spotify:track:6aZfTPxaGl5BayfBGqdmC2",
    "chorus_ms": 67530
   },
-  "♪12": {
+  "♪13": {
    "title": "NEW KAWAII",
    "artist": "FRUITS ZIPPER",
    "uri": "spotify:track:5cyv0C8sidO5KhQiK7ErQ8",
    "chorus_ms": 71230
   },
-  "♪13": {
+  "♪14": {
+   "title": "会いにKiTE!",
+   "artist": "iLiFE!",
+   "uri": "spotify:track:1Y7uCOrivL1x4wMUpnMqUn"
+  },
+  "♪15": {
    "title": "行くぜっ!怪盗少女",
    "artist": "ももいろクローバーZ",
    "uri": "spotify:track:7H6LXMHH7EFesfQxeBHafZ",
    "chorus_ms": 51520
   },
-  "♪14": {
+  "♪16": {
    "title": "Love so sweet",
    "artist": "嵐",
    "uri": "spotify:track:10G6iBGzoMi9qXgDV9qyBy",
    "chorus_ms": 73630
   },
-  "♪15": {
+  "♪17": {
    "title": "シンデレラガール",
    "artist": "King & Prince",
    "uri": "spotify:track:3nqKzoptpnyofFLEkTtd1v",
    "chorus_ms": 74650
   },
-  "♪16": {
+  "♪18": {
    "title": "TT",
    "artist": "TWICE",
    "uri": "spotify:track:0x3fUdLjlYlO35v979kI3q",
    "chorus_ms": 75160
   },
-  "♪17": {
+  "♪19": {
    "title": "Dynamite",
    "artist": "BTS",
    "uri": "spotify:track:5QDLhrAOJJdNAmCTJ8xMyW",
    "chorus_ms": 41420
   },
-  "♪18": {
+  "♪20": {
    "title": "Snow halation",
    "artist": "μ's",
    "uri": "spotify:track:4K65wBvHQPmnD6bTdN6BHt"
   },
-  "♪19": {
+  "♪21": {
    "title": "恋人がサンタクロース",
    "artist": "松任谷由実",
    "uri": "spotify:track:7K1w8pMu2MeXgU3FPqwxbR"
   },
-  "♪20": {
+  "♪22": {
    "title": "All I Want for Christmas Is You",
    "artist": "マライア・キャリー",
    "uri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn",
    "chorus_ms": 57120
   },
-  "♪21": {
+  "♪23": {
    "title": "Last Christmas",
    "artist": "Wham!",
    "uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78",
    "chorus_ms": 17980
   },
-  "♪22": {
+  "♪24": {
    "title": "クリスマスソング",
    "artist": "back number",
    "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su",
    "chorus_ms": 98720
   },
-  "♪23": {
+  "♪25": {
    "title": "白い恋人達",
    "artist": "桑田佳祐",
    "uri": "spotify:track:5wfKPYODAr3aCGpOAopNZK"
   },
-  "♪24": {
+  "♪26": {
    "title": "Merry Christmas Mr. Lawrence（戦場のメリークリスマス）",
    "artist": "坂本龍一",
    "uri": "spotify:track:6WY4wvlmgccWapnIg14Vy0"
   },
-  "♪25": {
+  "♪27": {
    "title": "Jingle Bells",
    "artist": "Frank Sinatra",
    "uri": "spotify:track:0lRoGQKC4oPY9hbPEoVVoH"
