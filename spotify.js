@@ -84,16 +84,39 @@ function errText(e){
 /* ---- 状態 ---- */
 let MAP = null, list = null, $ui = null;
 let cur = null, curLabel = null, songLabel = null, playing = false, pausedByBuzz = false, busy = Promise.resolve();
+let CTX = null, CHORUS = {}, chorusDone = null;
+/* サビの位置（ミリ秒）。運営画面で登録したもの（Firebase）を優先し、なければ spotify.json の chorus_ms */
+const ckey = label => "s" + String(label).replace(/[^0-9]/g, "");
+const chorusOf = label => CHORUS[ckey(label)] ?? song(label)?.chorus_ms ?? null;
+const fmt = ms => `${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`;
 const opt = (k, d=true) => (get("o-" + k) ?? (d ? "1" : "0")) === "1";
 const song = label => MAP?.tracks?.[label];
 const deviceQ = () => get("device") ? "?device_id=" + encodeURIComponent(get("device")) : "";
 /* 命令は順番に1つずつ送る（連打で順番が入れ替わらないように） */
 const queue = f => (busy = busy.then(f).catch(e => setMsg(errText(e), true)));
 
-function play(label){
+function play(label, pos){
   const s = song(label); if (!s) return;
-  songLabel = label; playing = true; pausedByBuzz = false; draw();
-  return queue(async () => { await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:s.start_ms||0}); setMsg(`▶ ${label} ${s.title}`); });
+  songLabel = label; playing = true; pausedByBuzz = false; if (pos == null) chorusDone = null; draw();
+  const at = pos ?? (s.start_ms||0);
+  return queue(async () => { await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:at}); setMsg(pos != null ? `▶ ${label} サビ（${fmt(at)}）から` : `▶ ${label} ${s.title}`); });
+}
+/* 正解した時：サビが登録されていればそこから、なければ続きから */
+function chorus(label){
+  chorusDone = label;
+  const c = chorusOf(label);
+  if (c != null) return play(label, c);
+  if (!playing) resume();
+}
+async function saveChorus(label){
+  const s = song(label); if (!s || !CTX) return;
+  try{
+    const p = await api("GET", "/me/player");
+    if (!p?.item || p.item.uri !== s.uri) return setMsg(`いま流れている曲が ${label} ではありません。先に ${label} を再生してください`, true);
+    const ms = Math.max(0, p.progress_ms - 500);
+    await CTX.DB.set(CTX.R(`spotify/chorus/${ckey(label)}`), ms);
+    setMsg(`${label} のサビを ${fmt(ms)} に登録しました`);
+  }catch(e){ setMsg(errText(e), true); }
 }
 function pause(byBuzz=false){
   if (!playing) return;
@@ -138,6 +161,9 @@ function build(){
     else if (a === "play" && lab) play(lab);
     else if (a === "pause") { playing = true; pause(); }
     else if (a === "resume") { if (!songLabel && lab) play(lab); else { playing = false; resume(); } }
+    else if (a === "chorus" && lab) chorus(lab);
+    else if (a === "setchorus" && lab) saveChorus(lab);
+    else if (a === "clrchorus" && lab && CTX){ if (confirm(`${lab} のサビ登録を消しますか？`)) CTX.DB.remove(CTX.R(`spotify/chorus/${ckey(lab)}`)); }
     else if (a === "chgid"){ if (confirm("Client ID を入れ直しますか？（ログインもやり直しになります）")){ logout(); put("client", null); render(); } }
   };
   $ui.onchange = e => {
@@ -163,10 +189,15 @@ function render(){
       <div class="row" style="margin-top:10px">
         <button class="pri grow" data-sp="play">▶ 頭から</button><button data-sp="pause">⏸ 一時停止</button><button data-sp="resume">▶ 続き</button>
       </div>
+      <div class="row" style="margin-top:8px">
+        <button class="grow" data-sp="chorus">♪ サビから</button><button class="sm" data-sp="setchorus">今の位置をサビに登録</button>
+      </div>
+      <div id="spChorus" class="mut" style="font-size:13px;margin-top:4px"></div>
       <details style="margin-top:10px"><summary class="mut">自動の設定</summary>
         ${chk("auto","イントロの問題スライドに進んだら自動で再生")}
         ${chk("buzz","誰かが押したら一時停止")}
         ${chk("ng","✕（不正解）の後、受付中なら続きを再生")}
+        ${chk("ok","○（正解）にしたらサビを流す（サビ未登録なら続きから）")}
         ${chk("ans","こたえスライドで続きを流す")}
         ${chk("stop","イントロ以外のスライドに進んだら止める")}
         <div class="row" style="margin-top:8px"><button class="sm" data-sp="chgid">Client ID を変更</button><button class="sm" data-sp="logout">ログアウト</button></div>
@@ -187,6 +218,8 @@ function draw(){
   $ui.querySelector("#spSong").innerHTML =
     (s ? `<b>${esc(lab)}　${esc(s.title)}</b> / ${esc(s.artist)}　<span style="font-size:13px">${link(s)}</span>` : (/^♪/.test(list?.[cur]?.label||"") ? `<span class="mut">${esc(list[cur].label)} はSpotifyで自動再生できない曲です（手動で流してください）</span>` : `<span class="mut">今のスライドはイントロ曲ではありません</span>`)) +
     (nxt && nxt.label !== lab ? `<div class="mut" style="font-size:13px">次の曲：${esc(nxt.label)} ${esc(song(nxt.label).title)}</div>` : "");
+  const ch = $ui.querySelector("#spChorus");
+  if (ch) ch.innerHTML = s ? (chorusOf(lab) != null ? `サビ：${fmt(chorusOf(lab))} から <button class="sm" data-sp="clrchorus">登録を消す</button>` : "サビ：未登録（リハーサルでサビの所まで流して「今の位置をサビに登録」）") : "";
   const st = $ui.querySelector("#spState");
   st.textContent = !loggedIn() ? "未接続" : playing ? `再生中 ${songLabel||""}` : songLabel ? `停止中 ${songLabel}` : "待機中";
   st.classList.toggle("open", playing);
@@ -195,9 +228,10 @@ function draw(){
 /* ---- app.js から呼ばれる ---- */
 let first = true;
 window.SPOTIFY = {
-  async attach(slideList){
+  async attach(slideList, ctx){
     try{ const r = await fetch("slides/spotify.json", {cache:"no-cache"}); if (!r.ok) return; MAP = await r.json(); }catch(_){ return; }
-    list = slideList;
+    list = slideList; CTX = ctx || null;
+    if (CTX) CTX.DB.on(CTX.R("spotify/chorus"), v => { CHORUS = v || {}; draw(); });
     try{ await finishLogin(); }catch(e){ build(); setMsg("ログインに失敗しました：" + e.message, true); return; }
     build();
     const err = sessionStorage.getItem("sp-err"); if (err){ sessionStorage.removeItem("sp-err"); setMsg("ログインがキャンセルされました（" + err + "）", true); }
@@ -223,13 +257,14 @@ window.SPOTIFY = {
   tick(S){
     if (!MAP || !list || !loggedIn() || cur == null) return;
     const s = list[cur];
-    if (s.kind !== "question" || s.label !== songLabel) return;
+    if (s.kind !== "question" || s.label !== songLabel || chorusDone === s.label) return;
     if (!String(S.state?.label || "").endsWith(s.label)) return;   // 前の問題の押下がまだ残っている間は見ない
     const pids = Object.keys(S.buzzes || {});
     const judge = S.judge || {};
     const waiting = pids.filter(p => !judge[p]).length;
     const solved = pids.some(p => judge[p] === "ok");
-    if (waiting && playing && opt("buzz")) pause(true);
+    if (solved && opt("ok")) chorus(s.label);
+    else if (waiting && playing && opt("buzz")) pause(true);
     else if (!waiting && !solved && pausedByBuzz && S.state?.open && opt("ng")) resume();
   },
 };
