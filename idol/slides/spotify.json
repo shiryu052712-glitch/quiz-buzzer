@@ -1,0 +1,140 @@
+{
+ "_note": "アイドル版イントロ（♪1〜♪28）→ Spotifyの曲。♪22 クリスマス・イブ（山下達郎）はSpotifyに原曲がないので手動で流す。",
+ "tracks": {
+  "♪1": {
+   "title": "わたしの一番かわいいところ",
+   "artist": "FRUITS ZIPPER",
+   "uri": "spotify:track:0YFMapfLahq8cxBIEy70Z2"
+  },
+  "♪2": {
+   "title": "アイドル",
+   "artist": "YOASOBI",
+   "uri": "spotify:track:7ovUcF5uHTBRzUpB6ZOmvt"
+  },
+  "♪3": {
+   "title": "=LOVE",
+   "artist": "=LOVE",
+   "uri": "spotify:track:1UYzemqqxduPSjQ9IVV7i7"
+  },
+  "♪4": {
+   "title": "恋するフォーチュンクッキー",
+   "artist": "AKB48",
+   "uri": "spotify:track:3Tw2WaAaeRj0YKtTUogJVz"
+  },
+  "♪5": {
+   "title": "倍倍FIGHT!",
+   "artist": "CANDY TUNE",
+   "uri": "spotify:track:6v1pCoeCJjphsCyh148icW"
+  },
+  "♪6": {
+   "title": "ヘビーローテーション",
+   "artist": "AKB48",
+   "uri": "spotify:track:4M8ymIlXycNgTuAdqISAxy"
+  },
+  "♪7": {
+   "title": "僕らの制服クリスマス",
+   "artist": "=LOVE",
+   "uri": "spotify:track:0OJjoFcJx0mxgObRrY5EJg"
+  },
+  "♪8": {
+   "title": "LOVEマシーン",
+   "artist": "モーニング娘。",
+   "uri": "spotify:track:1GjXKOwnvRbdQaJRtf2L41"
+  },
+  "♪9": {
+   "title": "かわいいだけじゃだめですか？",
+   "artist": "CUTIE STREET",
+   "uri": "spotify:track:6njCYAgcQgHAmbN7VChcrI"
+  },
+  "♪10": {
+   "title": "インフルエンサー",
+   "artist": "乃木坂46",
+   "uri": "spotify:track:7fzvkkYGczeSI1Etap3N14"
+  },
+  "♪11": {
+   "title": "とくべチュ、して",
+   "artist": "=LOVE",
+   "uri": "spotify:track:2XS2jEncSJsetNZdVtlpeo"
+  },
+  "♪12": {
+   "title": "サイレントマジョリティー",
+   "artist": "欅坂46",
+   "uri": "spotify:track:6aZfTPxaGl5BayfBGqdmC2"
+  },
+  "♪13": {
+   "title": "NEW KAWAII",
+   "artist": "FRUITS ZIPPER",
+   "uri": "spotify:track:5cyv0C8sidO5KhQiK7ErQ8"
+  },
+  "♪14": {
+   "title": "行くぜっ!怪盗少女",
+   "artist": "ももいろクローバーZ",
+   "uri": "spotify:track:7H6LXMHH7EFesfQxeBHafZ"
+  },
+  "♪15": {
+   "title": "ラストノートしか知らない",
+   "artist": "=LOVE",
+   "uri": "spotify:track:3pNYwNqxv03KVjwsgZQlR8"
+  },
+  "♪16": {
+   "title": "Love so sweet",
+   "artist": "嵐",
+   "uri": "spotify:track:10G6iBGzoMi9qXgDV9qyBy"
+  },
+  "♪17": {
+   "title": "シンデレラガール",
+   "artist": "King & Prince",
+   "uri": "spotify:track:3nqKzoptpnyofFLEkTtd1v"
+  },
+  "♪18": {
+   "title": "TT",
+   "artist": "TWICE",
+   "uri": "spotify:track:0x3fUdLjlYlO35v979kI3q"
+  },
+  "♪19": {
+   "title": "Dynamite",
+   "artist": "BTS",
+   "uri": "spotify:track:5QDLhrAOJJdNAmCTJ8xMyW"
+  },
+  "♪20": {
+   "title": "Snow halation",
+   "artist": "μ's",
+   "uri": "spotify:track:4K65wBvHQPmnD6bTdN6BHt"
+  },
+  "♪21": {
+   "title": "恋人がサンタクロース",
+   "artist": "松任谷由実",
+   "uri": "spotify:track:7K1w8pMu2MeXgU3FPqwxbR"
+  },
+  "♪23": {
+   "title": "All I Want for Christmas Is You",
+   "artist": "マライア・キャリー",
+   "uri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn"
+  },
+  "♪24": {
+   "title": "Last Christmas",
+   "artist": "Wham!",
+   "uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78"
+  },
+  "♪25": {
+   "title": "クリスマスソング",
+   "artist": "back number",
+   "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su"
+  },
+  "♪26": {
+   "title": "白い恋人達",
+   "artist": "桑田佳祐",
+   "uri": "spotify:track:5wfKPYODAr3aCGpOAopNZK"
+  },
+  "♪27": {
+   "title": "Merry Christmas Mr. Lawrence（戦場のメリークリスマス）",
+   "artist": "坂本龍一",
+   "uri": "spotify:track:6WY4wvlmgccWapnIg14Vy0"
+  },
+  "♪28": {
+   "title": "Jingle Bells",
+   "artist": "Frank Sinatra",
+   "uri": "spotify:track:0lRoGQKC4oPY9hbPEoVVoH"
+  }
+ }
+}

@@ -185,7 +185,7 @@ function draw(){
   const nxt = list && cur != null ? list.slice(cur+1).find(x => x.kind === "question" && song(x.label)) : null;
   const link = x => `<a href="https://open.spotify.com/track/${esc(x.uri.split(":").pop())}" target="_blank" rel="noopener" style="color:var(--acc)">Spotifyで開く</a>`;
   $ui.querySelector("#spSong").innerHTML =
-    (s ? `<b>${esc(lab)}　${esc(s.title)}</b> / ${esc(s.artist)}　<span style="font-size:13px">${link(s)}</span>` : `<span class="mut">今のスライドはイントロ曲ではありません</span>`) +
+    (s ? `<b>${esc(lab)}　${esc(s.title)}</b> / ${esc(s.artist)}　<span style="font-size:13px">${link(s)}</span>` : (/^♪/.test(list?.[cur]?.label||"") ? `<span class="mut">${esc(list[cur].label)} はSpotifyで自動再生できない曲です（手動で流してください）</span>` : `<span class="mut">今のスライドはイントロ曲ではありません</span>`)) +
     (nxt && nxt.label !== lab ? `<div class="mut" style="font-size:13px">次の曲：${esc(nxt.label)} ${esc(song(nxt.label).title)}</div>` : "");
   const st = $ui.querySelector("#spState");
   st.textContent = !loggedIn() ? "未接続" : playing ? `再生中 ${songLabel||""}` : songLabel ? `停止中 ${songLabel}` : "待機中";
