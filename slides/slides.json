@@ -1,0 +1,1601 @@
+{
+ "count": 180,
+ "slides": [
+  {
+   "n": 1,
+   "img": "s001.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "2026年12月"
+  },
+  {
+   "n": 2,
+   "img": "s002.webp",
+   "kind": "join",
+   "label": null,
+   "stage": null,
+   "text": "スマホで参加しよう！ / 1 / カメラでQRコードを読み取る / 2 / 開いた画面で参加登録 / 3 / ボタンが出たら準備OK！ / 読み取れない人はこちら https://visionary-toffee-7a63ba.netlif",
+   "qr": {
+    "x": 0.085,
+    "y": 0.1244,
+    "w": 0.4,
+    "h": 0.7111
+   }
+  },
+  {
+   "n": 3,
+   "img": "s003.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "ルール / 1 / 3チームに分かれて戦います / 2 / スマホでQRコードを読んで、早押しボタンに参加 / 3 / 分かったらボタン！ 一番早く押した人が答えます / 4 / 正解でチームに得点。ファイナルは得点2倍＆お手つき減点"
+  },
+  {
+   "n": 4,
+   "img": "s004.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "STAGE 1 / ユニバ知識クイズ / USJのこと、どれだけ知ってる？ 冬・年末の問題もあります。"
+  },
+  {
+   "n": 5,
+   "img": "s005.webp",
+   "kind": "question",
+   "label": "Q1",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q1 / ユニバ知識クイズ / USJが開業したのは 西暦何年？"
+  },
+  {
+   "n": 6,
+   "img": "s006.webp",
+   "kind": "answer",
+   "label": "Q1",
+   "stage": "こたえ",
+   "text": "Q1 / こたえ / 2001年 / 2001年3月31日にオープン"
+  },
+  {
+   "n": 7,
+   "img": "s007.webp",
+   "kind": "question",
+   "label": "Q2",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q2 / ユニバ知識クイズ / USJがあるのは 大阪市の何区？"
+  },
+  {
+   "n": 8,
+   "img": "s008.webp",
+   "kind": "answer",
+   "label": "Q2",
+   "stage": "こたえ",
+   "text": "Q2 / こたえ / 此花区 / このはなく"
+  },
+  {
+   "n": 9,
+   "img": "s009.webp",
+   "kind": "question",
+   "label": "Q3",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q3 / ユニバ知識クイズ / USJの最寄り駅、 JRゆめ咲線の駅名は？"
+  },
+  {
+   "n": 10,
+   "img": "s010.webp",
+   "kind": "answer",
+   "label": "Q3",
+   "stage": "こたえ",
+   "text": "Q3 / こたえ / ユニバーサルシティ駅"
+  },
+  {
+   "n": 11,
+   "img": "s011.webp",
+   "kind": "question",
+   "label": "Q4",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q4 / ユニバ知識クイズ / 「ハリウッド・ドリーム・ザ・ライド」 その後ろ向きに走るバージョンの副題は？"
+  },
+  {
+   "n": 12,
+   "img": "s012.webp",
+   "kind": "answer",
+   "label": "Q4",
+   "stage": "こたえ",
+   "text": "Q4 / こたえ / バックドロップ / 2013年3月に導入"
+  },
+  {
+   "n": 13,
+   "img": "s013.webp",
+   "kind": "question",
+   "label": "Q5",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q5 / ユニバ知識クイズ / 2016年に導入された、空を飛ぶような 姿勢で乗るジェットコースターは？"
+  },
+  {
+   "n": 14,
+   "img": "s014.webp",
+   "kind": "answer",
+   "label": "Q5",
+   "stage": "こたえ",
+   "text": "Q5 / こたえ / ザ・フライング・ダイナソー"
+  },
+  {
+   "n": 15,
+   "img": "s015.webp",
+   "kind": "question",
+   "label": "Q6",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q6 / ユニバ知識クイズ / ハリウッド・エリアにある、 ハローキティのショップの名前は？"
+  },
+  {
+   "n": 16,
+   "img": "s016.webp",
+   "kind": "answer",
+   "label": "Q6",
+   "stage": "こたえ",
+   "text": "Q6 / こたえ / ハローキティ・デザインスタジオ / メルズ・ドライブインの隣"
+  },
+  {
+   "n": 17,
+   "img": "s017.webp",
+   "kind": "question",
+   "label": "Q7",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q7 / ユニバ知識クイズ / スペース・ファンタジー・ザ・ライドの 目の前にあるショップの名前は？"
+  },
+  {
+   "n": 18,
+   "img": "s018.webp",
+   "kind": "answer",
+   "label": "Q7",
+   "stage": "こたえ",
+   "text": "Q7 / こたえ / スペース・ファンタジー・ステーション"
+  },
+  {
+   "n": 19,
+   "img": "s019.webp",
+   "kind": "question",
+   "label": "Q8",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q8 / ユニバ知識クイズ / ハリー・ポッター・エリアにある 「老舗パブ兼宿屋」の レストランの名前は？"
+  },
+  {
+   "n": 20,
+   "img": "s020.webp",
+   "kind": "answer",
+   "label": "Q8",
+   "stage": "こたえ",
+   "text": "Q8 / こたえ / 三本の箒（さんぼんのほうき） / バタービールも飲めます"
+  },
+  {
+   "n": 21,
+   "img": "s021.webp",
+   "kind": "question",
+   "label": "Q9",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q9 / ユニバ知識クイズ / 映画『ミニオンズ』の主役3人組。 ケビン、スチュアートと、あと1人は？"
+  },
+  {
+   "n": 22,
+   "img": "s022.webp",
+   "kind": "answer",
+   "label": "Q9",
+   "stage": "こたえ",
+   "text": "Q9 / こたえ / ボブ"
+  },
+  {
+   "n": 23,
+   "img": "s023.webp",
+   "kind": "question",
+   "label": "Q10",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q10 / ユニバ知識クイズ / 映画『ミニオンズ』に登場する、 史上初の女性悪党の名前は？"
+  },
+  {
+   "n": 24,
+   "img": "s024.webp",
+   "kind": "answer",
+   "label": "Q10",
+   "stage": "こたえ",
+   "text": "Q10 / こたえ / スカーレット・オーバーキル"
+  },
+  {
+   "n": 25,
+   "img": "s025.webp",
+   "kind": "question",
+   "label": "Q11",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q11 / ユニバ知識クイズ / 原作コミックのスヌーピーは、 スヌーピーを入れて何匹きょうだい？"
+  },
+  {
+   "n": 26,
+   "img": "s026.webp",
+   "kind": "answer",
+   "label": "Q11",
+   "stage": "こたえ",
+   "text": "Q11 / こたえ / 6匹 / アニメ版では8匹とされることも"
+  },
+  {
+   "n": 27,
+   "img": "s027.webp",
+   "kind": "question",
+   "label": "Q12",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q12 / ユニバ知識クイズ / ここにイラストを貼る （光彦・歩美・元太） / 少年探偵団の光彦、歩美と、 あと1人のこの子は誰？"
+  },
+  {
+   "n": 28,
+   "img": "s028.webp",
+   "kind": "answer",
+   "label": "Q12",
+   "stage": "こたえ",
+   "text": "Q12 / こたえ / 小嶋元太（こじま げんた） / 名探偵コナン"
+  },
+  {
+   "n": 29,
+   "img": "s029.webp",
+   "kind": "question",
+   "label": "Q13",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q13 / ユニバ知識クイズ / ミニオンの体の色は？"
+  },
+  {
+   "n": 30,
+   "img": "s030.webp",
+   "kind": "answer",
+   "label": "Q13",
+   "stage": "こたえ",
+   "text": "Q13 / こたえ / 黄色"
+  },
+  {
+   "n": 31,
+   "img": "s031.webp",
+   "kind": "question",
+   "label": "Q14",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q14 / ユニバ知識クイズ / スパイダーマンの「スパイダー」、 日本語で言うと？"
+  },
+  {
+   "n": 32,
+   "img": "s032.webp",
+   "kind": "answer",
+   "label": "Q14",
+   "stage": "こたえ",
+   "text": "Q14 / こたえ / クモ"
+  },
+  {
+   "n": 33,
+   "img": "s033.webp",
+   "kind": "question",
+   "label": "Q15",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q15 / ユニバ知識クイズ / ハリー・ポッターの おでこの傷の形は？"
+  },
+  {
+   "n": 34,
+   "img": "s034.webp",
+   "kind": "answer",
+   "label": "Q15",
+   "stage": "こたえ",
+   "text": "Q15 / こたえ / 稲妻（いなずま）"
+  },
+  {
+   "n": 35,
+   "img": "s035.webp",
+   "kind": "question",
+   "label": "Q16",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q16 / ユニバ知識クイズ / スヌーピーの犬種は？"
+  },
+  {
+   "n": 36,
+   "img": "s036.webp",
+   "kind": "answer",
+   "label": "Q16",
+   "stage": "こたえ",
+   "text": "Q16 / こたえ / ビーグル"
+  },
+  {
+   "n": 37,
+   "img": "s037.webp",
+   "kind": "question",
+   "label": "Q17",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q17 / ユニバ知識クイズ / マリオの帽子の色は？"
+  },
+  {
+   "n": 38,
+   "img": "s038.webp",
+   "kind": "answer",
+   "label": "Q17",
+   "stage": "こたえ",
+   "text": "Q17 / こたえ / 赤"
+  },
+  {
+   "n": 39,
+   "img": "s039.webp",
+   "kind": "question",
+   "label": "Q18",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q18 / ユニバ知識クイズ / 日本で一番高い山は富士山ですが、 2番目に高い山は？"
+  },
+  {
+   "n": 40,
+   "img": "s040.webp",
+   "kind": "answer",
+   "label": "Q18",
+   "stage": "こたえ",
+   "text": "Q18 / こたえ / 北岳（きただけ） / 山梨県・標高3,193m"
+  },
+  {
+   "n": 41,
+   "img": "s041.webp",
+   "kind": "question",
+   "label": "Q19",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q19 / ユニバ知識クイズ / 世界で一番面積が大きい国はロシアですが、 2番目に大きい国は？"
+  },
+  {
+   "n": 42,
+   "img": "s042.webp",
+   "kind": "answer",
+   "label": "Q19",
+   "stage": "こたえ",
+   "text": "Q19 / こたえ / カナダ"
+  },
+  {
+   "n": 43,
+   "img": "s043.webp",
+   "kind": "question",
+   "label": "Q20",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q20 / ユニバ知識クイズ / 日本の都道府県で、 面積が一番小さいのは？"
+  },
+  {
+   "n": 44,
+   "img": "s044.webp",
+   "kind": "answer",
+   "label": "Q20",
+   "stage": "こたえ",
+   "text": "Q20 / こたえ / 香川県"
+  },
+  {
+   "n": 45,
+   "img": "s045.webp",
+   "kind": "question",
+   "label": "Q21",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q21 / ユニバ知識クイズ / 元素記号「Au」が表す金属は？"
+  },
+  {
+   "n": 46,
+   "img": "s046.webp",
+   "kind": "answer",
+   "label": "Q21",
+   "stage": "こたえ",
+   "text": "Q21 / こたえ / 金"
+  },
+  {
+   "n": 47,
+   "img": "s047.webp",
+   "kind": "question",
+   "label": "Q22",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q22 / ユニバ知識クイズ / 「一石二鳥」と似た意味の四字熟語。 「一挙〇得」の〇に入る漢字は？"
+  },
+  {
+   "n": 48,
+   "img": "s048.webp",
+   "kind": "answer",
+   "label": "Q22",
+   "stage": "こたえ",
+   "text": "Q22 / こたえ / 両（一挙両得）"
+  },
+  {
+   "n": 49,
+   "img": "s049.webp",
+   "kind": "question",
+   "label": "Q23",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q23 / ユニバ知識クイズ / 1ダースは12個。 では1グロスは何個？"
+  },
+  {
+   "n": 50,
+   "img": "s050.webp",
+   "kind": "answer",
+   "label": "Q23",
+   "stage": "こたえ",
+   "text": "Q23 / こたえ / 144個 / 12ダース＝1グロス"
+  },
+  {
+   "n": 51,
+   "img": "s051.webp",
+   "kind": "question",
+   "label": "Q24",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q24 / ユニバ知識クイズ / 大晦日にお寺でつく 除夜の鐘。つく回数は何回？"
+  },
+  {
+   "n": 52,
+   "img": "s052.webp",
+   "kind": "answer",
+   "label": "Q24",
+   "stage": "こたえ",
+   "text": "Q24 / こたえ / 108回 / 人の煩悩の数といわれる"
+  },
+  {
+   "n": 53,
+   "img": "s053.webp",
+   "kind": "question",
+   "label": "Q25",
+   "stage": "ユニバ知識クイズ",
+   "text": "Q25 / ユニバ知識クイズ / 2026年の干支は午（うま）。 では2027年の干支は？"
+  },
+  {
+   "n": 54,
+   "img": "s054.webp",
+   "kind": "answer",
+   "label": "Q25",
+   "stage": "こたえ",
+   "text": "Q25 / こたえ / 未（ひつじ）"
+  },
+  {
+   "n": 55,
+   "img": "s055.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "ここから難問ゾーン！ / ここからはUSJ通・物知り向けの問題です"
+  },
+  {
+   "n": 56,
+   "img": "s056.webp",
+   "kind": "question",
+   "label": "Q26",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q26 / ユニバ知識クイズ　★難問 / 2019年4月に導入された、 人気アニメ映画の世界を楽しめる ミュージカル・アトラクションは？"
+  },
+  {
+   "n": 57,
+   "img": "s057.webp",
+   "kind": "answer",
+   "label": "Q26",
+   "stage": "こたえ",
+   "text": "Q26 / こたえ / シング・オン・ツアー"
+  },
+  {
+   "n": 58,
+   "img": "s058.webp",
+   "kind": "question",
+   "label": "Q27",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q27 / ユニバ知識クイズ　★難問 / 2006年に導入されたエリア 「ランド・オブ・オズ」で上演された ブロードウェイ・ミュージカルは？"
+  },
+  {
+   "n": 59,
+   "img": "s059.webp",
+   "kind": "answer",
+   "label": "Q27",
+   "stage": "こたえ",
+   "text": "Q27 / こたえ / ウィケッド"
+  },
+  {
+   "n": 60,
+   "img": "s060.webp",
+   "kind": "question",
+   "label": "Q28",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q28 / ユニバ知識クイズ　★難問 / 三本の箒の隣にある、 怪しげなムードのパブの名前は？"
+  },
+  {
+   "n": 61,
+   "img": "s061.webp",
+   "kind": "answer",
+   "label": "Q28",
+   "stage": "こたえ",
+   "text": "Q28 / こたえ / ホッグズ・ヘッド・パブ / バタービールも飲めます"
+  },
+  {
+   "n": 62,
+   "img": "s062.webp",
+   "kind": "question",
+   "label": "Q29",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q29 / ユニバ知識クイズ　★難問 / 本場のハリウッドがあるのは、 アメリカの何州？"
+  },
+  {
+   "n": 63,
+   "img": "s063.webp",
+   "kind": "answer",
+   "label": "Q29",
+   "stage": "こたえ",
+   "text": "Q29 / こたえ / カリフォルニア州"
+  },
+  {
+   "n": 64,
+   "img": "s064.webp",
+   "kind": "question",
+   "label": "Q30",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q30 / ユニバ知識クイズ　★難問 / 日本の都道府県で、 人口が一番少ないのは？"
+  },
+  {
+   "n": 65,
+   "img": "s065.webp",
+   "kind": "answer",
+   "label": "Q30",
+   "stage": "こたえ",
+   "text": "Q30 / こたえ / 鳥取県"
+  },
+  {
+   "n": 66,
+   "img": "s066.webp",
+   "kind": "question",
+   "label": "Q31",
+   "stage": "ユニバ知識クイズ　★難問",
+   "text": "Q31 / ユニバ知識クイズ　★難問 / 漢字で「薔薇」。 何と読む？"
+  },
+  {
+   "n": 67,
+   "img": "s067.webp",
+   "kind": "answer",
+   "label": "Q31",
+   "stage": "こたえ",
+   "text": "Q31 / こたえ / ばら"
+  },
+  {
+   "n": 68,
+   "img": "s068.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "STAGE 2 / 名前当てクイズ / バラバラのひらがなを並べ替えると、 ある有名人の名前になります。誰でしょう？"
+  },
+  {
+   "n": 69,
+   "img": "s069.webp",
+   "kind": "question",
+   "label": "Q1",
+   "stage": "名前当てクイズ",
+   "text": "Q1 / 名前当てクイズ / 並べ替えると誰の名前？ / ず / ひ / す / ろ / せ",
+   "frames": [
+    "s069_f0.webp",
+    "s069_f1.webp",
+    "s069_f2.webp",
+    "s069_f3.webp",
+    "s069_f4.webp",
+    "s069.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 70,
+   "img": "s070.webp",
+   "kind": "hint",
+   "label": "Q1",
+   "stage": "ヒント",
+   "text": "Q1 / ヒント / ず ひ す ろ せ / 苗字 3文字 ・ 名前 2文字"
+  },
+  {
+   "n": 71,
+   "img": "s071.webp",
+   "kind": "answer",
+   "label": "Q1",
+   "stage": "こたえ",
+   "text": "Q1 / こたえ / 広瀬すず / ひろせ すず / 俳優"
+  },
+  {
+   "n": 72,
+   "img": "s072.webp",
+   "kind": "question",
+   "label": "Q2",
+   "stage": "名前当てクイズ",
+   "text": "Q2 / 名前当てクイズ / 並べ替えると誰の名前？ / さ / す / き / ま / だ",
+   "frames": [
+    "s072_f0.webp",
+    "s072_f1.webp",
+    "s072_f2.webp",
+    "s072_f3.webp",
+    "s072_f4.webp",
+    "s072.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 73,
+   "img": "s073.webp",
+   "kind": "hint",
+   "label": "Q2",
+   "stage": "ヒント",
+   "text": "Q2 / ヒント / さ す き ま だ / 苗字 2文字 ・ 名前 3文字"
+  },
+  {
+   "n": 74,
+   "img": "s074.webp",
+   "kind": "answer",
+   "label": "Q2",
+   "stage": "こたえ",
+   "text": "Q2 / こたえ / 菅田将暉 / すだ まさき / 俳優"
+  },
+  {
+   "n": 75,
+   "img": "s075.webp",
+   "kind": "question",
+   "label": "Q3",
+   "stage": "名前当てクイズ",
+   "text": "Q3 / 名前当てクイズ / 並べ替えると誰の名前？ / ん / れ / め / ろ / ぐ",
+   "frames": [
+    "s075_f0.webp",
+    "s075_f1.webp",
+    "s075_f2.webp",
+    "s075_f3.webp",
+    "s075_f4.webp",
+    "s075.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 76,
+   "img": "s076.webp",
+   "kind": "hint",
+   "label": "Q3",
+   "stage": "ヒント",
+   "text": "Q3 / ヒント / ん れ め ろ ぐ / 苗字 3文字 ・ 名前 2文字"
+  },
+  {
+   "n": 77,
+   "img": "s077.webp",
+   "kind": "answer",
+   "label": "Q3",
+   "stage": "こたえ",
+   "text": "Q3 / こたえ / 目黒蓮 / めぐろ れん / 俳優"
+  },
+  {
+   "n": 78,
+   "img": "s078.webp",
+   "kind": "question",
+   "label": "Q4",
+   "stage": "名前当てクイズ",
+   "text": "Q4 / 名前当てクイズ / 並べ替えると誰の名前？ / ま / い / お / だ / み",
+   "frames": [
+    "s078_f0.webp",
+    "s078_f1.webp",
+    "s078_f2.webp",
+    "s078_f3.webp",
+    "s078_f4.webp",
+    "s078.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 79,
+   "img": "s079.webp",
+   "kind": "hint",
+   "label": "Q4",
+   "stage": "ヒント",
+   "text": "Q4 / ヒント / ま い お だ み / 苗字 3文字 ・ 名前 2文字"
+  },
+  {
+   "n": 80,
+   "img": "s080.webp",
+   "kind": "answer",
+   "label": "Q4",
+   "stage": "こたえ",
+   "text": "Q4 / こたえ / 今田美桜 / いまだ みお / 俳優"
+  },
+  {
+   "n": 81,
+   "img": "s081.webp",
+   "kind": "question",
+   "label": "Q5",
+   "stage": "名前当てクイズ",
+   "text": "Q5 / 名前当てクイズ / 並べ替えると誰の名前？ / み / べ / み / な / ま / は",
+   "frames": [
+    "s081_f0.webp",
+    "s081_f1.webp",
+    "s081_f2.webp",
+    "s081_f3.webp",
+    "s081_f4.webp",
+    "s081_f5.webp",
+    "s081.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 82,
+   "img": "s082.webp",
+   "kind": "hint",
+   "label": "Q5",
+   "stage": "ヒント",
+   "text": "Q5 / ヒント / み べ み な ま は / 苗字 3文字 ・ 名前 3文字"
+  },
+  {
+   "n": 83,
+   "img": "s083.webp",
+   "kind": "answer",
+   "label": "Q5",
+   "stage": "こたえ",
+   "text": "Q5 / こたえ / 浜辺美波 / はまべ みなみ / 俳優"
+  },
+  {
+   "n": 84,
+   "img": "s084.webp",
+   "kind": "question",
+   "label": "Q6",
+   "stage": "名前当てクイズ",
+   "text": "Q6 / 名前当てクイズ / 並べ替えると誰の名前？ / み / ら / か / あ / す / り / む",
+   "frames": [
+    "s084_f0.webp",
+    "s084_f1.webp",
+    "s084_f2.webp",
+    "s084_f3.webp",
+    "s084_f4.webp",
+    "s084_f5.webp",
+    "s084_f6.webp",
+    "s084.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 85,
+   "img": "s085.webp",
+   "kind": "hint",
+   "label": "Q6",
+   "stage": "ヒント",
+   "text": "Q6 / ヒント / み ら か あ す り む / 苗字 4文字 ・ 名前 3文字"
+  },
+  {
+   "n": 86,
+   "img": "s086.webp",
+   "kind": "answer",
+   "label": "Q6",
+   "stage": "こたえ",
+   "text": "Q6 / こたえ / 有村架純 / ありむら かすみ / 俳優"
+  },
+  {
+   "n": 87,
+   "img": "s087.webp",
+   "kind": "question",
+   "label": "Q7",
+   "stage": "名前当てクイズ",
+   "text": "Q7 / 名前当てクイズ / 並べ替えると誰の名前？ / り / ざ / よ / ょ / わ / う / し",
+   "frames": [
+    "s087_f0.webp",
+    "s087_f1.webp",
+    "s087_f2.webp",
+    "s087_f3.webp",
+    "s087_f4.webp",
+    "s087_f5.webp",
+    "s087_f6.webp",
+    "s087.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 88,
+   "img": "s088.webp",
+   "kind": "hint",
+   "label": "Q7",
+   "stage": "ヒント",
+   "text": "Q7 / ヒント / り ざ よ ょ わ う し / 苗字 4文字 ・ 名前 3文字"
+  },
+  {
+   "n": 89,
+   "img": "s089.webp",
+   "kind": "answer",
+   "label": "Q7",
+   "stage": "こたえ",
+   "text": "Q7 / こたえ / 吉沢亮 / よしざわ りょう / 俳優"
+  },
+  {
+   "n": 90,
+   "img": "s090.webp",
+   "kind": "question",
+   "label": "Q8",
+   "stage": "名前当てクイズ",
+   "text": "Q8 / 名前当てクイズ / 並べ替えると誰の名前？ / ま / き / ん / と / ざ / や / け",
+   "frames": [
+    "s090_f0.webp",
+    "s090_f1.webp",
+    "s090_f2.webp",
+    "s090_f3.webp",
+    "s090_f4.webp",
+    "s090_f5.webp",
+    "s090_f6.webp",
+    "s090.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 91,
+   "img": "s091.webp",
+   "kind": "hint",
+   "label": "Q8",
+   "stage": "ヒント",
+   "text": "Q8 / ヒント / ま き ん と ざ や け / 苗字 4文字 ・ 名前 3文字"
+  },
+  {
+   "n": 92,
+   "img": "s092.webp",
+   "kind": "answer",
+   "label": "Q8",
+   "stage": "こたえ",
+   "text": "Q8 / こたえ / 山﨑賢人 / やまざき けんと / 俳優"
+  },
+  {
+   "n": 93,
+   "img": "s093.webp",
+   "kind": "question",
+   "label": "Q9",
+   "stage": "名前当てクイズ",
+   "text": "Q9 / 名前当てクイズ / 並べ替えると誰の名前？ / せ / り / よ / う / い / ま / ゅ / こ / は",
+   "frames": [
+    "s093_f0.webp",
+    "s093_f1.webp",
+    "s093_f2.webp",
+    "s093_f3.webp",
+    "s093_f4.webp",
+    "s093_f5.webp",
+    "s093_f6.webp",
+    "s093_f7.webp",
+    "s093_f8.webp",
+    "s093.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 94,
+   "img": "s094.webp",
+   "kind": "hint",
+   "label": "Q9",
+   "stage": "ヒント",
+   "text": "Q9 / ヒント / せ り よ う い ま ゅ こ は / 苗字 4文字 ・ 名前 5文字"
+  },
+  {
+   "n": 95,
+   "img": "s095.webp",
+   "kind": "answer",
+   "label": "Q9",
+   "stage": "こたえ",
+   "text": "Q9 / こたえ / 横浜流星 / よこはま りゅうせい / 俳優"
+  },
+  {
+   "n": 96,
+   "img": "s096.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "ここから難問ゾーン！ / 文字数が多くなります。よーく並べ替えて！"
+  },
+  {
+   "n": 97,
+   "img": "s097.webp",
+   "kind": "question",
+   "label": "Q10",
+   "stage": "名前当てクイズ　★難問",
+   "text": "Q10 / 名前当てクイズ　★難問 / 並べ替えると誰の名前？ / さ / み / ま / な / わ / が / さ",
+   "frames": [
+    "s097_f0.webp",
+    "s097_f1.webp",
+    "s097_f2.webp",
+    "s097_f3.webp",
+    "s097_f4.webp",
+    "s097_f5.webp",
+    "s097_f6.webp",
+    "s097.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 98,
+   "img": "s098.webp",
+   "kind": "hint",
+   "label": "Q10",
+   "stage": "ヒント",
+   "text": "Q10 / ヒント / さ み ま な わ が さ / 苗字 4文字 ・ 名前 3文字"
+  },
+  {
+   "n": 99,
+   "img": "s099.webp",
+   "kind": "answer",
+   "label": "Q10",
+   "stage": "こたえ",
+   "text": "Q10 / こたえ / 長澤まさみ / ながさわ まさみ / 俳優"
+  },
+  {
+   "n": 100,
+   "img": "s100.webp",
+   "kind": "question",
+   "label": "Q11",
+   "stage": "名前当てクイズ　★難問",
+   "text": "Q11 / 名前当てクイズ　★難問 / 並べ替えると誰の名前？ / ち / う / ま / け / う / た / り / ょ",
+   "frames": [
+    "s100_f0.webp",
+    "s100_f1.webp",
+    "s100_f2.webp",
+    "s100_f3.webp",
+    "s100_f4.webp",
+    "s100_f5.webp",
+    "s100_f6.webp",
+    "s100_f7.webp",
+    "s100.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 101,
+   "img": "s101.webp",
+   "kind": "hint",
+   "label": "Q11",
+   "stage": "ヒント",
+   "text": "Q11 / ヒント / ち う ま け う た り ょ / 苗字 4文字 ・ 名前 4文字"
+  },
+  {
+   "n": 102,
+   "img": "s102.webp",
+   "kind": "answer",
+   "label": "Q11",
+   "stage": "こたえ",
+   "text": "Q11 / こたえ / 竹内涼真 / たけうち りょうま / 俳優"
+  },
+  {
+   "n": 103,
+   "img": "s103.webp",
+   "kind": "question",
+   "label": "Q12",
+   "stage": "名前当てクイズ　★難問",
+   "text": "Q12 / 名前当てクイズ　★難問 / 並べ替えると誰の名前？ / い / こ / け / き / わ / た / が",
+   "frames": [
+    "s103_f0.webp",
+    "s103_f1.webp",
+    "s103_f2.webp",
+    "s103_f3.webp",
+    "s103_f4.webp",
+    "s103_f5.webp",
+    "s103_f6.webp",
+    "s103.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 104,
+   "img": "s104.webp",
+   "kind": "hint",
+   "label": "Q12",
+   "stage": "ヒント",
+   "text": "Q12 / ヒント / い こ け き わ た が / 苗字 4文字 ・ 名前 3文字"
+  },
+  {
+   "n": 105,
+   "img": "s105.webp",
+   "kind": "answer",
+   "label": "Q12",
+   "stage": "こたえ",
+   "text": "Q12 / こたえ / 北川景子 / きたがわ けいこ / 俳優"
+  },
+  {
+   "n": 106,
+   "img": "s106.webp",
+   "kind": "question",
+   "label": "BOSS",
+   "stage": "ラストは…あの人！",
+   "text": "BOSS / ラストは…あの人！ / 並べ替えると誰の名前？ / う / は / た / ょ / り / や / し",
+   "frames": [
+    "s106_f0.webp",
+    "s106_f1.webp",
+    "s106_f2.webp",
+    "s106_f3.webp",
+    "s106_f4.webp",
+    "s106_f5.webp",
+    "s106_f6.webp",
+    "s106.webp"
+   ],
+   "step_ms": 450,
+   "fade_ms": 300
+  },
+  {
+   "n": 107,
+   "img": "s107.webp",
+   "kind": "hint",
+   "label": "BOSS",
+   "stage": "ヒント",
+   "text": "BOSS / ヒント / う は た ょ り や し / 苗字 3文字 ・ 名前 4文字"
+  },
+  {
+   "n": 108,
+   "img": "s108.webp",
+   "kind": "answer",
+   "label": "BOSS",
+   "stage": "こたえ",
+   "text": "BOSS / こたえ / 林良太 / はやし りょうた / いつもお世話になっています！"
+  },
+  {
+   "n": 109,
+   "img": "s109.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "STAGE 3 / イントロクイズ / 曲が流れたら早押し！ 曲名を答えてください。"
+  },
+  {
+   "n": 110,
+   "img": "s110.webp",
+   "kind": "question",
+   "label": "♪1",
+   "stage": "イントロクイズ",
+   "text": "♪1 / イントロクイズ / ♪ / 第1曲　この曲は？"
+  },
+  {
+   "n": 111,
+   "img": "s111.webp",
+   "kind": "answer",
+   "label": "♪1",
+   "stage": "こたえ",
+   "text": "♪1 / こたえ / アイドル / YOASOBI"
+  },
+  {
+   "n": 112,
+   "img": "s112.webp",
+   "kind": "question",
+   "label": "♪2",
+   "stage": "イントロクイズ",
+   "text": "♪2 / イントロクイズ / ♪ / 第2曲　この曲は？"
+  },
+  {
+   "n": 113,
+   "img": "s113.webp",
+   "kind": "answer",
+   "label": "♪2",
+   "stage": "こたえ",
+   "text": "♪2 / こたえ / Lemon / 米津玄師"
+  },
+  {
+   "n": 114,
+   "img": "s114.webp",
+   "kind": "question",
+   "label": "♪3",
+   "stage": "イントロクイズ",
+   "text": "♪3 / イントロクイズ / ♪ / 第3曲　この曲は？"
+  },
+  {
+   "n": 115,
+   "img": "s115.webp",
+   "kind": "answer",
+   "label": "♪3",
+   "stage": "こたえ",
+   "text": "♪3 / こたえ / Pretender / Official髭男dism"
+  },
+  {
+   "n": 116,
+   "img": "s116.webp",
+   "kind": "question",
+   "label": "♪4",
+   "stage": "イントロクイズ",
+   "text": "♪4 / イントロクイズ / ♪ / 第4曲　この曲は？"
+  },
+  {
+   "n": 117,
+   "img": "s117.webp",
+   "kind": "answer",
+   "label": "♪4",
+   "stage": "こたえ",
+   "text": "♪4 / こたえ / 夜に駆ける / YOASOBI"
+  },
+  {
+   "n": 118,
+   "img": "s118.webp",
+   "kind": "question",
+   "label": "♪5",
+   "stage": "イントロクイズ",
+   "text": "♪5 / イントロクイズ / ♪ / 第5曲　この曲は？"
+  },
+  {
+   "n": 119,
+   "img": "s119.webp",
+   "kind": "answer",
+   "label": "♪5",
+   "stage": "こたえ",
+   "text": "♪5 / こたえ / 紅蓮華 / LiSA"
+  },
+  {
+   "n": 120,
+   "img": "s120.webp",
+   "kind": "question",
+   "label": "♪6",
+   "stage": "イントロクイズ",
+   "text": "♪6 / イントロクイズ / ♪ / 第6曲　この曲は？"
+  },
+  {
+   "n": 121,
+   "img": "s121.webp",
+   "kind": "answer",
+   "label": "♪6",
+   "stage": "こたえ",
+   "text": "♪6 / こたえ / 小さな恋のうた / MONGOL800"
+  },
+  {
+   "n": 122,
+   "img": "s122.webp",
+   "kind": "question",
+   "label": "♪7",
+   "stage": "イントロクイズ",
+   "text": "♪7 / イントロクイズ / ♪ / 第7曲　この曲は？"
+  },
+  {
+   "n": 123,
+   "img": "s123.webp",
+   "kind": "answer",
+   "label": "♪7",
+   "stage": "こたえ",
+   "text": "♪7 / こたえ / うっせぇわ / Ado"
+  },
+  {
+   "n": 124,
+   "img": "s124.webp",
+   "kind": "question",
+   "label": "♪8",
+   "stage": "イントロクイズ",
+   "text": "♪8 / イントロクイズ / ♪ / 第8曲　この曲は？"
+  },
+  {
+   "n": 125,
+   "img": "s125.webp",
+   "kind": "answer",
+   "label": "♪8",
+   "stage": "こたえ",
+   "text": "♪8 / こたえ / マリーゴールド / あいみょん"
+  },
+  {
+   "n": 126,
+   "img": "s126.webp",
+   "kind": "question",
+   "label": "♪9",
+   "stage": "イントロクイズ",
+   "text": "♪9 / イントロクイズ / ♪ / 第9曲　この曲は？"
+  },
+  {
+   "n": 127,
+   "img": "s127.webp",
+   "kind": "answer",
+   "label": "♪9",
+   "stage": "こたえ",
+   "text": "♪9 / こたえ / 白日 / King Gnu"
+  },
+  {
+   "n": 128,
+   "img": "s128.webp",
+   "kind": "question",
+   "label": "♪10",
+   "stage": "イントロクイズ",
+   "text": "♪10 / イントロクイズ / ♪ / 第10曲　この曲は？"
+  },
+  {
+   "n": 129,
+   "img": "s129.webp",
+   "kind": "answer",
+   "label": "♪10",
+   "stage": "こたえ",
+   "text": "♪10 / こたえ / パプリカ / Foorin"
+  },
+  {
+   "n": 130,
+   "img": "s130.webp",
+   "kind": "question",
+   "label": "♪11",
+   "stage": "イントロクイズ",
+   "text": "♪11 / イントロクイズ / ♪ / 第11曲　この曲は？"
+  },
+  {
+   "n": 131,
+   "img": "s131.webp",
+   "kind": "answer",
+   "label": "♪11",
+   "stage": "こたえ",
+   "text": "♪11 / こたえ / 前前前世 / RADWIMPS"
+  },
+  {
+   "n": 132,
+   "img": "s132.webp",
+   "kind": "question",
+   "label": "♪12",
+   "stage": "イントロクイズ",
+   "text": "♪12 / イントロクイズ / ♪ / 第12曲　この曲は？"
+  },
+  {
+   "n": 133,
+   "img": "s133.webp",
+   "kind": "answer",
+   "label": "♪12",
+   "stage": "こたえ",
+   "text": "♪12 / こたえ / ドライフラワー / 優里"
+  },
+  {
+   "n": 134,
+   "img": "s134.webp",
+   "kind": "question",
+   "label": "♪13",
+   "stage": "イントロクイズ",
+   "text": "♪13 / イントロクイズ / ♪ / 第13曲　この曲は？"
+  },
+  {
+   "n": 135,
+   "img": "s135.webp",
+   "kind": "answer",
+   "label": "♪13",
+   "stage": "こたえ",
+   "text": "♪13 / こたえ / Bling-Bang-Bang-Born / Creepy Nuts"
+  },
+  {
+   "n": 136,
+   "img": "s136.webp",
+   "kind": "question",
+   "label": "♪14",
+   "stage": "イントロクイズ",
+   "text": "♪14 / イントロクイズ / ♪ / 第14曲　この曲は？"
+  },
+  {
+   "n": 137,
+   "img": "s137.webp",
+   "kind": "answer",
+   "label": "♪14",
+   "stage": "こたえ",
+   "text": "♪14 / こたえ / 366日 / HY"
+  },
+  {
+   "n": 138,
+   "img": "s138.webp",
+   "kind": "question",
+   "label": "♪15",
+   "stage": "イントロクイズ",
+   "text": "♪15 / イントロクイズ / ♪ / 第15曲　この曲は？"
+  },
+  {
+   "n": 139,
+   "img": "s139.webp",
+   "kind": "answer",
+   "label": "♪15",
+   "stage": "こたえ",
+   "text": "♪15 / こたえ / RPG / SEKAI NO OWARI"
+  },
+  {
+   "n": 140,
+   "img": "s140.webp",
+   "kind": "question",
+   "label": "♪16",
+   "stage": "イントロクイズ",
+   "text": "♪16 / イントロクイズ / ♪ / 第16曲　この曲は？"
+  },
+  {
+   "n": 141,
+   "img": "s141.webp",
+   "kind": "answer",
+   "label": "♪16",
+   "stage": "こたえ",
+   "text": "♪16 / こたえ / 香水 / 瑛人"
+  },
+  {
+   "n": 142,
+   "img": "s142.webp",
+   "kind": "question",
+   "label": "♪17",
+   "stage": "イントロクイズ",
+   "text": "♪17 / イントロクイズ / ♪ / 第17曲　この曲は？"
+  },
+  {
+   "n": 143,
+   "img": "s143.webp",
+   "kind": "answer",
+   "label": "♪17",
+   "stage": "こたえ",
+   "text": "♪17 / こたえ / KICK BACK / 米津玄師"
+  },
+  {
+   "n": 144,
+   "img": "s144.webp",
+   "kind": "question",
+   "label": "♪18",
+   "stage": "イントロクイズ",
+   "text": "♪18 / イントロクイズ / ♪ / 第18曲　この曲は？"
+  },
+  {
+   "n": 145,
+   "img": "s145.webp",
+   "kind": "answer",
+   "label": "♪18",
+   "stage": "こたえ",
+   "text": "♪18 / こたえ / キセキ / GReeeeN"
+  },
+  {
+   "n": 146,
+   "img": "s146.webp",
+   "kind": "question",
+   "label": "♪19",
+   "stage": "イントロクイズ",
+   "text": "♪19 / イントロクイズ / ♪ / 第19曲　この曲は？"
+  },
+  {
+   "n": 147,
+   "img": "s147.webp",
+   "kind": "answer",
+   "label": "♪19",
+   "stage": "こたえ",
+   "text": "♪19 / こたえ / ライラック / Mrs. GREEN APPLE"
+  },
+  {
+   "n": 148,
+   "img": "s148.webp",
+   "kind": "question",
+   "label": "♪20",
+   "stage": "イントロクイズ",
+   "text": "♪20 / イントロクイズ / ♪ / 第20曲　この曲は？"
+  },
+  {
+   "n": 149,
+   "img": "s149.webp",
+   "kind": "answer",
+   "label": "♪20",
+   "stage": "こたえ",
+   "text": "♪20 / こたえ / Love so sweet / 嵐"
+  },
+  {
+   "n": 150,
+   "img": "s150.webp",
+   "kind": "question",
+   "label": "♪21",
+   "stage": "イントロクイズ",
+   "text": "♪21 / イントロクイズ / ♪ / 第21曲　この曲は？"
+  },
+  {
+   "n": 151,
+   "img": "s151.webp",
+   "kind": "answer",
+   "label": "♪21",
+   "stage": "こたえ",
+   "text": "♪21 / こたえ / 怪獣の花唄 / Vaundy"
+  },
+  {
+   "n": 152,
+   "img": "s152.webp",
+   "kind": "question",
+   "label": "♪22",
+   "stage": "イントロクイズ",
+   "text": "♪22 / イントロクイズ / ♪ / 第22曲　この曲は？"
+  },
+  {
+   "n": 153,
+   "img": "s153.webp",
+   "kind": "answer",
+   "label": "♪22",
+   "stage": "こたえ",
+   "text": "♪22 / こたえ / 高嶺の花子さん / back number"
+  },
+  {
+   "n": 154,
+   "img": "s154.webp",
+   "kind": "question",
+   "label": "♪23",
+   "stage": "イントロクイズ",
+   "text": "♪23 / イントロクイズ / ♪ / 第23曲　この曲は？"
+  },
+  {
+   "n": 155,
+   "img": "s155.webp",
+   "kind": "answer",
+   "label": "♪23",
+   "stage": "こたえ",
+   "text": "♪23 / こたえ / 新時代 / Ado"
+  },
+  {
+   "n": 156,
+   "img": "s156.webp",
+   "kind": "question",
+   "label": "♪24",
+   "stage": "イントロクイズ",
+   "text": "♪24 / イントロクイズ / ♪ / 第24曲　この曲は？"
+  },
+  {
+   "n": 157,
+   "img": "s157.webp",
+   "kind": "answer",
+   "label": "♪24",
+   "stage": "こたえ",
+   "text": "♪24 / こたえ / シンデレラガール / King & Prince"
+  },
+  {
+   "n": 158,
+   "img": "s158.webp",
+   "kind": "question",
+   "label": "♪25",
+   "stage": "イントロクイズ",
+   "text": "♪25 / イントロクイズ / ♪ / 第25曲　この曲は？"
+  },
+  {
+   "n": 159,
+   "img": "s159.webp",
+   "kind": "answer",
+   "label": "♪25",
+   "stage": "こたえ",
+   "text": "♪25 / こたえ / 残響散歌 / Aimer"
+  },
+  {
+   "n": 160,
+   "img": "s160.webp",
+   "kind": "question",
+   "label": "♪26",
+   "stage": "イントロクイズ",
+   "text": "♪26 / イントロクイズ / ♪ / 第26曲　この曲は？"
+  },
+  {
+   "n": 161,
+   "img": "s161.webp",
+   "kind": "answer",
+   "label": "♪26",
+   "stage": "こたえ",
+   "text": "♪26 / こたえ / ultra soul / B'z"
+  },
+  {
+   "n": 162,
+   "img": "s162.webp",
+   "kind": "question",
+   "label": "♪27",
+   "stage": "イントロクイズ",
+   "text": "♪27 / イントロクイズ / ♪ / 第27曲　この曲は？"
+  },
+  {
+   "n": 163,
+   "img": "s163.webp",
+   "kind": "answer",
+   "label": "♪27",
+   "stage": "こたえ",
+   "text": "♪27 / こたえ / 青と夏 / Mrs. GREEN APPLE"
+  },
+  {
+   "n": 164,
+   "img": "s164.webp",
+   "kind": "question",
+   "label": "♪28",
+   "stage": "イントロクイズ",
+   "text": "♪28 / イントロクイズ / ♪ / 第28曲　この曲は？"
+  },
+  {
+   "n": 165,
+   "img": "s165.webp",
+   "kind": "answer",
+   "label": "♪28",
+   "stage": "こたえ",
+   "text": "♪28 / こたえ / レット・イット・ゴー / 松たか子（〜ありのままで〜）"
+  },
+  {
+   "n": 166,
+   "img": "s166.webp",
+   "kind": "question",
+   "label": "♪29",
+   "stage": "イントロクイズ",
+   "text": "♪29 / イントロクイズ / ♪ / 第29曲　この曲は？"
+  },
+  {
+   "n": 167,
+   "img": "s167.webp",
+   "kind": "answer",
+   "label": "♪29",
+   "stage": "こたえ",
+   "text": "♪29 / こたえ / 雪の華 / 中島美嘉"
+  },
+  {
+   "n": 168,
+   "img": "s168.webp",
+   "kind": "question",
+   "label": "♪30",
+   "stage": "イントロクイズ",
+   "text": "♪30 / イントロクイズ / ♪ / 第30曲　この曲は？"
+  },
+  {
+   "n": 169,
+   "img": "s169.webp",
+   "kind": "answer",
+   "label": "♪30",
+   "stage": "こたえ",
+   "text": "♪30 / こたえ / クリスマスソング / back number"
+  },
+  {
+   "n": 170,
+   "img": "s170.webp",
+   "kind": "question",
+   "label": "♪31",
+   "stage": "イントロクイズ",
+   "text": "♪31 / イントロクイズ / ♪ / 第31曲　この曲は？"
+  },
+  {
+   "n": 171,
+   "img": "s171.webp",
+   "kind": "answer",
+   "label": "♪31",
+   "stage": "こたえ",
+   "text": "♪31 / こたえ / Destiny Journeys / Vaundy"
+  },
+  {
+   "n": 172,
+   "img": "s172.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "FINAL / 得点2倍ファイナル / ここから正解で得点2倍！ ただし、お手つきは減点です。"
+  },
+  {
+   "n": 173,
+   "img": "s173.webp",
+   "kind": "question",
+   "label": "F1",
+   "stage": "ファイナル（得点2倍）",
+   "text": "F1 / ファイナル（得点2倍） / USJの開業日は 2001年3月何日？"
+  },
+  {
+   "n": 174,
+   "img": "s174.webp",
+   "kind": "answer",
+   "label": "F1",
+   "stage": "こたえ",
+   "text": "F1 / こたえ / 31日 / 2001年3月31日"
+  },
+  {
+   "n": 175,
+   "img": "s175.webp",
+   "kind": "question",
+   "label": "F2",
+   "stage": "ファイナル（得点2倍）",
+   "text": "F2 / ファイナル（得点2倍） / スヌーピーのきょうだいで、 ただ1匹の女の子の名前は？"
+  },
+  {
+   "n": 176,
+   "img": "s176.webp",
+   "kind": "answer",
+   "label": "F2",
+   "stage": "こたえ",
+   "text": "F2 / こたえ / ベル"
+  },
+  {
+   "n": 177,
+   "img": "s177.webp",
+   "kind": "question",
+   "label": "F3",
+   "stage": "ファイナル（得点2倍）",
+   "text": "F3 / ファイナル（得点2倍） / 2017年に、USJの運営会社を 完全子会社にした アメリカのメディア企業は？"
+  },
+  {
+   "n": 178,
+   "img": "s178.webp",
+   "kind": "answer",
+   "label": "F3",
+   "stage": "こたえ",
+   "text": "F3 / こたえ / コムキャストNBCユニバーサル / 「コムキャスト」でも正解"
+  },
+  {
+   "n": 179,
+   "img": "s179.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "結果発表"
+  },
+  {
+   "n": 180,
+   "img": "s180.webp",
+   "kind": "other",
+   "label": null,
+   "stage": null,
+   "text": "おつかれさまでした！ / 今年もありがとうございました"
+  }
+ ]
+}
