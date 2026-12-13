@@ -574,6 +574,7 @@ function startHost(){
   loadSlides().then(list => {
     if (!list) return;
     show("hSlideCard");
+    window.SPOTIFY?.attach(list);                     // イントロ曲の自動再生（spotify.js がある版だけ）
     const stage = makeStage($("hStageBox"), true);   // 運営画面は軽い縮小画像
     let cur = null, openTimer = null;
     const DISP0 = {view:"slide", buzz:true, score:true, pop:true};
@@ -630,6 +631,7 @@ function startHost(){
       const d = disp();
       $("hView").value = d.view; $("hShowBuzz").checked = !!d.buzz; $("hShowScore").checked = !!d.score; $("hPop").checked = !!d.pop;
       paint();
+      window.SPOTIFY?.slide(cur);
     });
   });
   document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{ navigator.clipboard?.writeText($(b.dataset.copy).value); flash(b,"済"); });
@@ -649,6 +651,7 @@ function startHost(){
     $("hCount").textContent = Object.keys(S.players||{}).length;
     renderBuzzList($("hBuzz"), true);
     renderScoreList($("hScore"));
+    window.SPOTIFY?.tick(S);
     if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=S.config.teams.join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
     if (S.config) $("sSnd").querySelectorAll("[data-snd]").forEach(sel=>{ if (document.activeElement!==sel) sel.value = String(sndIdx(sel.dataset.snd)); });
   });

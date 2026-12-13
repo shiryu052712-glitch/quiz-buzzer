@@ -1,0 +1,161 @@
+{
+ "_note": "イントロ問題スライドのラベル（♪1〜）→ Spotifyの曲。start_ms を足すとその位置から再生。",
+ "playlist": "https://open.spotify.com/playlist/2LPvlQQBCOS5l3ba2g8Dg2",
+ "tracks": {
+  "♪1": {
+   "title": "アイドル",
+   "artist": "YOASOBI",
+   "uri": "spotify:track:7ovUcF5uHTBRzUpB6ZOmvt"
+  },
+  "♪2": {
+   "title": "Lemon",
+   "artist": "米津玄師",
+   "uri": "spotify:track:4rvtqOGyTPZJwWtVTNdZbu"
+  },
+  "♪3": {
+   "title": "Pretender",
+   "artist": "Official髭男dism",
+   "uri": "spotify:track:0peJAyrJ03wHnagMFlpgun"
+  },
+  "♪4": {
+   "title": "夜に駆ける",
+   "artist": "YOASOBI",
+   "uri": "spotify:track:6MCjmGYlw6mQVWRFVgBRvB"
+  },
+  "♪5": {
+   "title": "紅蓮華",
+   "artist": "LiSA",
+   "uri": "spotify:track:1hFsEbHxsfflhLEPCq5tzk"
+  },
+  "♪6": {
+   "title": "小さな恋のうた",
+   "artist": "MONGOL800",
+   "uri": "spotify:track:23atyJacJVHvB9RHBNhr35"
+  },
+  "♪7": {
+   "title": "うっせぇわ",
+   "artist": "Ado",
+   "uri": "spotify:track:6EzZn96uOc9JsVGNRpx06n"
+  },
+  "♪8": {
+   "title": "マリーゴールド",
+   "artist": "あいみょん",
+   "uri": "spotify:track:2cKiHG16JBiqHdi7Llq0r7"
+  },
+  "♪9": {
+   "title": "白日",
+   "artist": "King Gnu",
+   "uri": "spotify:track:4wel6DQu0dMVBRVn2ZTPoy"
+  },
+  "♪10": {
+   "title": "パプリカ",
+   "artist": "Foorin",
+   "uri": "spotify:track:2RfsFBkv6ED1ikUSN0qm9u"
+  },
+  "♪11": {
+   "title": "前前前世",
+   "artist": "RADWIMPS",
+   "uri": "spotify:track:23eTkfMmq1LvqiDzeNHdVe"
+  },
+  "♪12": {
+   "title": "ドライフラワー",
+   "artist": "優里",
+   "uri": "spotify:track:7dH0dpi751EoguDDg3xx6J"
+  },
+  "♪13": {
+   "title": "Bling-Bang-Bang-Born",
+   "artist": "Creepy Nuts",
+   "uri": "spotify:track:0kdqcbwei4MDWFEX5f33yG"
+  },
+  "♪14": {
+   "title": "366日",
+   "artist": "HY",
+   "uri": "spotify:track:22aZD7yaGYfhgCYazL4nbc"
+  },
+  "♪15": {
+   "title": "RPG",
+   "artist": "SEKAI NO OWARI",
+   "uri": "spotify:track:7facNrW6VRW8s3ICZ8G1uW"
+  },
+  "♪16": {
+   "title": "香水",
+   "artist": "瑛人",
+   "uri": "spotify:track:786dSB84yrSaICJwCT7VxP"
+  },
+  "♪17": {
+   "title": "KICK BACK",
+   "artist": "米津玄師",
+   "uri": "spotify:track:3khEEPRyBeOUabbmOPJzAG"
+  },
+  "♪18": {
+   "title": "キセキ",
+   "artist": "GReeeeN",
+   "uri": "spotify:track:7ztdl6cnbJgHRdMkKldkts"
+  },
+  "♪19": {
+   "title": "ライラック",
+   "artist": "Mrs. GREEN APPLE",
+   "uri": "spotify:track:78W4mTLIh4qoLu92W4IQhO"
+  },
+  "♪20": {
+   "title": "Love so sweet",
+   "artist": "嵐",
+   "uri": "spotify:track:10G6iBGzoMi9qXgDV9qyBy"
+  },
+  "♪21": {
+   "title": "怪獣の花唄",
+   "artist": "Vaundy",
+   "uri": "spotify:track:4W29WmnGN1FlufURaBt8yw"
+  },
+  "♪22": {
+   "title": "高嶺の花子さん",
+   "artist": "back number",
+   "uri": "spotify:track:2jdbZGFp8KVTuk0YxDNL4l"
+  },
+  "♪23": {
+   "title": "新時代",
+   "artist": "Ado",
+   "uri": "spotify:track:28MATCYDctW5EiBa2repxb"
+  },
+  "♪24": {
+   "title": "シンデレラガール",
+   "artist": "King & Prince",
+   "uri": "spotify:track:3nqKzoptpnyofFLEkTtd1v"
+  },
+  "♪25": {
+   "title": "残響散歌",
+   "artist": "Aimer",
+   "uri": "spotify:track:7v8wKvNQQIxkugCFFjrkaO"
+  },
+  "♪26": {
+   "title": "ultra soul",
+   "artist": "B'z",
+   "uri": "spotify:track:4zz5dSunCrg0pmNT4ZzBf5"
+  },
+  "♪27": {
+   "title": "青と夏",
+   "artist": "Mrs. GREEN APPLE",
+   "uri": "spotify:track:5BC6kr6etk2Y9J62AyI4i3"
+  },
+  "♪28": {
+   "title": "レット・イット・ゴー～ありのままで～",
+   "artist": "松たか子",
+   "uri": "spotify:track:3uQWsXVaSbY6938V3tJQh3"
+  },
+  "♪29": {
+   "title": "雪の華",
+   "artist": "中島美嘉",
+   "uri": "spotify:track:5R73heiC9M9u94jsNrS2BF"
+  },
+  "♪30": {
+   "title": "クリスマスソング",
+   "artist": "back number",
+   "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su"
+  },
+  "♪31": {
+   "title": "Destiny Journeys",
+   "artist": "Vaundy",
+   "uri": "spotify:track:0KW4FOvRBxXSsRBOwHWL42"
+  }
+ }
+}
