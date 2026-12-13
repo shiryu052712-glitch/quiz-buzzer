@@ -751,6 +751,17 @@ function startPlayer(){
 /* ===================== SCREEN ===================== */
 function startScreen(){
   show("screen"); soundButton($("sSound"));
+  /* 最初のタップで全画面＋音ON（ブラウザはタップしないと全画面・音・読み上げを許可しないため） */
+  const tap = document.createElement("div");
+  tap.id = "sTapStart";
+  tap.innerHTML = `<div><div style="font-size:44px;font-weight:900">${esc(BRAND)}</div><div style="font-size:26px;margin-top:16px">画面をタップ（クリック）してスタート</div><div class="mut" style="font-size:16px;margin-top:10px">全画面になり、効果音・読み上げがONになります</div></div>`;
+  tap.onclick = () => {
+    tap.remove();
+    try{ document.documentElement.requestFullscreen?.().catch(()=>{}); }catch(_){}
+    unlockAudio();
+    if (!soundOn) $("sSound").click();
+  };
+  document.body.appendChild(tap);
   let slideOn = false, stage = null, spokenKey = null;
   /* 問題文の読み上げ（ブラウザの音声合成）。問題スライドに切り替わった時、音ONなら読む */
   const speak = (sl, d) => {
