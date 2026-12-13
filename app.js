@@ -574,7 +574,7 @@ function startHost(){
   loadSlides().then(list => {
     if (!list) return;
     show("hSlideCard");
-    window.SPOTIFY?.attach(list);                     // イントロ曲の自動再生（spotify.js がある版だけ）
+    window.SPOTIFY?.attach(list, {DB, R});                     // イントロ曲の自動再生（spotify.js がある版だけ）
     const stage = makeStage($("hStageBox"), true);   // 運営画面は軽い縮小画像
     let cur = null, openTimer = null;
     const DISP0 = {view:"slide", buzz:true, score:true, pop:true};

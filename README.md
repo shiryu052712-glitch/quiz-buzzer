@@ -21,6 +21,7 @@
 
 - `spotify.js` … 運営画面で Spotify を操作（PKCE ログイン、Client Secret 不要、Premium 必須）
 - `slides/spotify.json` … イントロ問題スライドのラベル（`♪1`〜）→ 曲。`start_ms` を足すと途中から再生
-- 問題スライドに進むと自動再生、押されたら一時停止、✕の後は続きを再生、こたえで続きを流す（運営画面の「自動の設定」で切替）
+- 問題スライドに進むと自動再生、押されたら一時停止、✕の後は続きを再生、こたえスライドでサビから再生（未登録なら続き）、出題の効果音が鳴り終わってから再生（運営画面の「自動の設定」で切替）
+- サビの位置：運営画面の「今の位置をサビに登録」で Firebase（rooms/<room>/spotify/chorus/s<番号>）に保存。`spotify.json` の `chorus_ms`（ミリ秒）にも書ける（登録が優先）
 - Spotify Developer のアプリの Redirect URI は `https://quiz-buzzer.shiryu052712.workers.dev/` と `…/idol/`
 - アイドル版は `idol/slides/spotify.json`（♪1〜♪27）
