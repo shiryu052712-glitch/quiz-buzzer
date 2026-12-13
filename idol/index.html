@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>クリスマスクイズ大会 早押し</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="../app.css?v=2">
+<style>
+/* ===== アイドル版：パステルピンク × クリスマス ===== */
+:root{--bg:#fff3f8;--card:#ffffff;--line:#ffd3e4;--tx:#6b2d4f;--mut:#c0789a;--acc:#ff6fa8;--ok:#3cc9a0;--ng:#ff6b81;
+  --well:#fff8fb;--btn:#ffe3ee;--chip:#ffe3ee;--panel:rgba(255,243,248,.97)}
+html,body{font-family:"M PLUS Rounded 1c",system-ui,-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif}
+body{background:
+  radial-gradient(circle,#ffd6e7 2px,transparent 2.5px) 0 0/26px 26px,
+  radial-gradient(circle,#e7dcff 2px,transparent 2.5px) 13px 13px/26px 26px,
+  var(--bg)}
+.card{border:2px solid var(--line);border-radius:22px;box-shadow:0 6px 0 #ffd3e4}
+button{border-radius:999px;color:var(--tx);font-weight:700}
+button.pri{background:linear-gradient(180deg,#ff9cc5,#ff6fa8);color:#fff;box-shadow:0 4px 0 #e5508c}
+button.ok{color:#fff}
+button.ng{color:#fff}
+input,select,textarea{border-radius:14px}
+h1{color:#ff5c9a}
+.status{background:var(--chip);color:var(--tx)}
+.status.open{background:var(--ng);color:#fff}
+.buzz{border-radius:16px;border-color:#ffe3ee}
+.buzz.first{border-color:var(--acc);box-shadow:0 0 0 4px #ffe3ee}
+.bar{border-radius:99px}
+.banner{background:#fff1c9;color:#7a5600}
+.err{background:#ffe0e4;color:#a3243a}
+.kind{background:var(--chip)}
+.kind.answer{color:#fff}
+/* プロジェクター */
+.scrBrand{display:block;text-align:center;font-size:44px;font-weight:800;color:#ff5c9a;letter-spacing:.04em;margin:8px 0 14px;
+  text-shadow:0 3px 0 #fff,0 6px 0 #ffd3e4}
+.scrBrand::before{content:"🎄 "}.scrBrand::after{content:" 🎀"}
+#screen .huge{color:#ff5c9a}
+#screen .card{border-width:3px}
+#sSlideView,#hStageBox{background:#fff3f8}
+#sOverlay{box-shadow:0 8px 24px rgba(255,111,168,.25)}
+
+/* ===== 参加者画面 ===== */
+body.pl{overflow-x:hidden}
+.pl #player h1{font-size:26px;font-weight:800;text-align:center;margin-top:0}
+.pl .brand{text-align:center;font-weight:800;color:#ff5c9a;font-size:15px;letter-spacing:.08em;margin:12px 0 4px}
+.pl .brand::before{content:"🎄 "}.pl .brand::after{content:" 🎀"}
+.pl #player .teamPick .pick{background:#fff;color:var(--tx);border:3px solid #ffc2da;box-shadow:0 5px 0 #ffc2da;border-radius:20px}
+.pl #player .teamPick .pick:active{transform:translateY(4px);box-shadow:0 1px 0 #ffc2da}
+.pl #player .teamPick .pick.cur{outline:4px solid var(--acc)}
+.pl #pMsg{color:#ff5c9a}
+/* ボタンのまわりのキラキラ */
+.pl .goggle{position:relative;margin:28px 0;align-self:center}
+.pl .goggle::before,.pl .goggle::after{position:absolute;font-size:34px;z-index:2;pointer-events:none;animation:twinkle 2.4s ease-in-out infinite}
+.pl .goggle::before{content:"✦";color:#ffb3d1;left:-6px;top:6px}
+.pl .goggle::after{content:"♡";color:#c9b5ff;right:-4px;bottom:10px;animation-delay:1.2s}
+@keyframes twinkle{50%{transform:scale(1.35) rotate(12deg);opacity:.55}}
+.pl #bigbtn{position:relative;z-index:1;margin:0 auto;border:12px solid #fff;
+  background:linear-gradient(180deg,#fff7fb,#ffe6f0);color:#e7a2bf;font-size:38px;
+  box-shadow:0 0 0 6px #ffd3e4,0 12px 0 6px #ffc2da}
+.pl #bigbtn.armed{background:radial-gradient(circle at 35% 28%,#ffc4dc,#ff7eb0 55%,#ff4f93);color:#fff;font-size:52px;
+  text-shadow:0 3px 0 #e23c7f;box-shadow:0 0 0 6px #ffb3d1,0 12px 0 6px #e5508c;animation:idolPulse 1s infinite}
+.pl #bigbtn.armed:active{transform:translateY(8px);box-shadow:0 0 0 6px #ffb3d1,0 4px 0 6px #e5508c;animation:none}
+.pl #bigbtn.done{background:radial-gradient(circle at 35% 28%,#fff,#ffe9f2 60%,#ffd3e4);color:#ff4f93;font-size:46px;
+  box-shadow:0 0 0 6px #c9b5ff,0 12px 0 6px #a993f0}
+.pl #bigbtn:disabled{opacity:1}
+@keyframes idolPulse{50%{box-shadow:0 0 0 16px rgba(255,111,168,.35),0 12px 0 6px #e5508c}}
+</style>
+</head>
+<body>
+<!-- アイドル版（クリスマス会用）。ルームはUSJ版と別（xmas-idol）。画面の部品と動きは ../app.js（USJ版と共通） -->
+<script>window.APP = {
+  brand: "クリスマスクイズ大会",
+  room: "xmas-idol",
+  colors: ["#ff8fb8","#8ec5ff","#9be3b5","#ffd36e","#c9a7ff","#ffb08a","#7fdcd4","#f59fe0"]
+};</script>
+<script src="../sounds.js?v=1"></script>
+<script src="../app.js?v=3"></script>
+</body>
+</html>

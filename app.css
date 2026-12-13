@@ -1,0 +1,108 @@
+/* 早押しアプリ 共通のスタイル（各版の index.html で色・デザインを上書きする） */
+:root{--bg:#0f1220;--card:#1a1f35;--line:#2c3354;--tx:#eef0f8;--mut:#9aa3c7;--acc:#ffcc33;--ok:#2ecc71;--ng:#ff5a5f;--well:var(--well);--btn:#3a4166;--chip:var(--chip);--panel:var(--panel)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:16px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--btn);color:var(--tx);cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc);color:#111;font-weight:700}
+button.ok{background:var(--ok);color:#06240f;font-weight:700}
+button.ng{background:var(--ng);color:#2a0607;font-weight:700}
+button.sm{padding:6px 10px;font-size:13px}
+button:disabled{opacity:.4}
+input,select,textarea{font:inherit;background:var(--well);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.hidden{display:none!important}
+.status{font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--chip)}
+.status.open{background:var(--ng);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+/* buzz list */
+.buzz{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--well);margin-bottom:6px;border:2px solid transparent}
+.buzz .rank{font-size:22px;font-weight:800;width:40px;text-align:center}
+.buzz .nm{font-size:18px;font-weight:700}
+.buzz.first{border-color:var(--acc)}
+.buzz.okd{border-color:var(--ok)}
+.buzz.ngd{opacity:.45;text-decoration:line-through}
+.buzz .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:middle}
+.scrBrand{display:none}
+.mark{font-size:24px;font-weight:900;width:30px;text-align:center}
+/* scoreboard */
+.team{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.team:last-child{border:0}
+.team .sw{width:14px;height:14px;border-radius:4px}
+.team .pts{font-size:24px;font-weight:800;min-width:70px;text-align:right}
+.bar{height:8px;border-radius:4px;background:var(--acc);margin-top:4px;transition:width .4s}
+/* player */
+#player{min-height:100vh;display:flex;flex-direction:column}
+#bigbtn{width:min(78vw,380px);height:min(78vw,380px);border-radius:50%;font-size:44px;font-weight:900;margin:24px auto;display:block;background:#444a6b;color:#aab;box-shadow:0 12px 0 #22263d;transition:background .15s}
+#bigbtn.armed{background:radial-gradient(circle at 35% 30%,#ff8a8d,#e0262c);color:#fff;box-shadow:0 12px 0 #8a1216}
+#bigbtn.armed:active{transform:translateY(8px);box-shadow:0 4px 0 #8a1216}
+#bigbtn.done{background:var(--acc);color:#111;box-shadow:0 12px 0 #8a6d10}
+.center{text-align:center}
+.huge{font-size:56px;font-weight:900}
+/* screen */
+#screen .huge{font-size:72px}
+#screen .buzz .nm{font-size:34px}
+#screen .buzz .rank{font-size:36px;width:70px}
+#screen .team .pts{font-size:40px}
+#screen .team{font-size:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+#qr canvas,#qr img{background:#fff;padding:8px;border-radius:8px}
+.banner{background:#4a3b00;color:#ffe08a;padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.err{background:#4a0d10;color:#ffc2c4}
+
+/* slides */
+.spStage{position:relative;width:100%;height:100%;overflow:hidden}
+.spStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity var(--fade,0ms) linear}
+.spStage img.on{opacity:1}
+#hStageBox{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.slgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;align-items:start}
+.slgrid>*,.grid2>*{min-width:0}
+.kind:empty{display:none}
+#hJump{text-overflow:ellipsis}
+.slnav button{padding:14px 18px;font-size:18px}
+#hNavStatus{display:none}
+.chk{display:flex!important;gap:8px;align-items:center;color:var(--tx)!important;font-size:15px!important;margin:8px 0!important}
+.chk input{width:auto;transform:scale(1.3)}
+@media(max-width:720px){
+  #host.wrap{padding:10px 10px 96px}
+  #host h1{font-size:17px}
+  .slgrid{grid-template-columns:1fr;gap:8px;margin-top:8px}
+  /* スマホ：送りボタンを画面下に固定 */
+  #hSlNav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--panel);padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:nowrap}
+  #hSlNav button{padding:16px 14px;font-size:18px}
+  #hNavStatus{display:inline-block;white-space:nowrap}
+  .pc-only{display:none}
+  #hBuzz .buzz button{padding:12px 16px;font-size:18px}
+  #conn{bottom:90px}
+}
+#hNextInfo{font-size:13px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--chip)}
+.kind.question{background:var(--ng);color:#fff}.kind.answer{background:var(--ok);color:#06240f}.kind.hint{background:var(--acc);color:#111}
+#sSlideView{position:fixed;inset:0;z-index:5;background:#000;display:flex}
+#sStageBox{flex:1;min-width:0;height:100%}
+#sSide{width:340px;flex:none;background:var(--bg);padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+#sSide h2{margin:8px 0 4px}
+#sSide .buzz{padding:6px 8px;margin-bottom:4px}
+#sSide .buzz .nm{font-size:20px}
+#sSide .buzz .rank{font-size:20px;width:28px}
+#sSide .team{padding:4px 0;font-size:16px}
+#sSide .team .pts{font-size:22px;min-width:50px}
+#sOverlay{position:absolute;right:16px;bottom:16px;width:360px;background:var(--panel);border-radius:14px;padding:10px;display:none}
+#sSlideView.pop #sOverlay.has{display:block}
+#sOverlay .buzz .nm{font-size:22px}
+#sSound{position:fixed;left:8px;bottom:8px;z-index:9;opacity:.3}
+#sSound:hover{opacity:1}
+/* 参加者：チーム選択ボタン */
+.teamPick{display:grid;gap:10px;margin-top:8px}
+.teamPick .pick{padding:16px;font-size:20px;font-weight:800;text-align:left;display:flex;align-items:center;width:100%}
+.teamPick .pick .sw{width:20px;height:20px;border-radius:6px;margin-right:12px;flex:none}
+.teamPick .pick.cur{outline:3px solid var(--acc)}
