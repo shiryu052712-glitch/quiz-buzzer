@@ -1,0 +1,824 @@
+"use strict";
+/* 早押しアプリ本体（USJ版 / アイドル版で共通）。
+   各版の index.html で window.APP = {brand, room, colors} を決めてから sounds.js → app.js を読む。 */
+const APP = window.APP || {};
+const BRAND = APP.brand || "早押しクイズ";
+/* ===================== utilities ===================== */
+const $ = id => document.getElementById(id);
+const show = (id, on=true) => $(id).classList.toggle("hidden", !on);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS = APP.colors || ["#ff6b6b","#4dabf7","#51cf66","#fcc419","#cc5de8","#ff922b","#20c997","#f06595"];
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const params = new URLSearchParams(location.hash.slice(1));
+const VIEW = params.get("v") || "player";
+const BASE = location.href.split("#")[0];
+/* 本番用の接続先（4エリア合同レク用 Firebase）。ここが入っていればURLに設定を付けなくても動く */
+const EMBED_CFG = { apiKey:"AIzaSyCmn3JUqr49YMmpmtjhGtPx1k7BYlLRygE", databaseURL:"https://marumaru-ea540-default-rtdb.asia-southeast1.firebasedatabase.app", projectId:"marumaru-ea540" };
+/* ルーム名は版ごとに別（Firebase のデータが混ざらないように） */
+const DEFAULT_ROOM = APP.room || "rec2027";
+/* 画面の部品（各版で共通。文言の一部は BRAND で切り替え） */
+document.body.insertAdjacentHTML("afterbegin", `
+
+<!-- ============ SETUP (host first time) ============ -->
+<div id="setup" class="wrap hidden">
+  <h1>早押しクイズ：運営セットアップ</h1>
+  <div class="card">
+    <h2>① 接続先</h2>
+    <p class="mut">スマホ同士をつなぐには無料の Firebase Realtime Database が必要です。作成後に表示される <b>firebaseConfig</b> をそのまま貼り付けてください。<br>まず動きを見たいだけなら「デモモード」で、同じブラウザの別タブ同士で試せます。</p>
+    <label>firebaseConfig（貼り付け）</label>
+    <textarea id="cfgIn" rows="5" placeholder='const firebaseConfig = { apiKey: "...", databaseURL: "https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app", ... };'></textarea>
+    <label>ルーム名（英数字。リハーサルと本番で変えると混ざりません）</label>
+    <input id="roomIn" value="${esc(DEFAULT_ROOM)}">
+    <div class="row" style="margin-top:12px">
+      <button class="pri" id="goFb">Firebaseで開始</button>
+      <button id="goDemo">デモモードで試す</button>
+    </div>
+    <div id="setupErr" class="banner err hidden" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ============ HOST ============ -->
+<div id="host" class="wrap hidden">
+  <div class="row" style="justify-content:space-between">
+    <h1 id="hTitle">${esc(BRAND)} 運営画面</h1>
+    <div class="row"><button class="sm" id="hSound">🔇 音OFF</button><span id="hStatus" class="status">待機中</span></div>
+  </div>
+  <div id="demoBanner" class="banner hidden">デモモード：このブラウザの別タブでしか届きません。参加者用・スクリーン用リンクを別タブで開いて試してください。</div>
+
+  <div id="hSlideCard" class="card hidden">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">スライド <span id="hSlNo"></span> <span id="hSlKind" class="kind"></span></h2>
+    </div>
+    <div class="slgrid">
+      <div id="hStageBox"></div>
+      <div>
+        <div class="row slnav" id="hSlNav">
+          <button id="bSlPrev">◀ 前</button>
+          <span id="hNavStatus" class="status">待機中</span>
+          <button class="pri grow" id="bSlNext">次のスライド ▶</button>
+        </div>
+        <div id="hNextInfo"></div>
+        <div class="row" style="margin-top:10px">
+          <select id="hJump" class="grow" style="min-width:0"></select>
+          <button class="sm" id="bSlReplay">アニメ再生</button>
+        </div>
+        <details id="hSlOpts" style="margin-top:10px">
+          <summary class="mut">表示の設定（プロジェクター）</summary>
+          <label class="chk"><input type="checkbox" id="hAuto" checked>問題スライドで自動で受付開始</label>
+          <label>プロジェクターの画面</label>
+          <select id="hView"><option value="slide">スライドを表示</option><option value="board">押した順・得点だけ（従来の画面）</option></select>
+          <label>スライドの隣に出すもの</label>
+          <label class="chk"><input type="checkbox" id="hShowBuzz" checked>押した順</label>
+          <label class="chk"><input type="checkbox" id="hShowScore" checked>チーム得点</label>
+          <label class="chk"><input type="checkbox" id="hPop" checked>押した順を隣に出さない時は、押されたら右下に小さく表示</label>
+          <p class="mut pc-only" style="margin-bottom:0">パソコンでは → / スペース / PageDown で次、← / PageUp で前（プレゼン用リモコンも使えます）。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0" id="hQ">第 1 問</h2>
+          <span class="mut">参加中 <b id="hCount">0</b> 人</span>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="pri grow" id="bOpen" style="padding:16px;font-size:18px">受付開始</button>
+          <button id="bClose">締切</button>
+          <button id="bNext">次の問題へ ▶</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="sm" id="bReset">この問題の押下をクリア</button>
+          <button class="sm" id="bPrev">◀ 前の問題</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>押した順</h2>
+        <div id="hBuzz"><p class="mut">まだ誰も押していません</p></div>
+        <p class="mut" style="margin-bottom:0">○＝正解（そのチームに加点して締切）／✕＝不正解（減点して次へ）</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 style="margin:0">得点</h2>
+          <button class="sm" id="bUndo">↶ 1つ戻す</button>
+        </div>
+        <div id="hScore" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <h2>リンク</h2>
+        <div id="qr" class="center"></div>
+        <label>参加者用（QRと同じ）</label>
+        <div class="row"><input id="lPlayer" readonly class="grow"><button class="sm" data-copy="lPlayer">コピー</button></div>
+        <label>プロジェクター用</label>
+        <div class="row"><input id="lScreen" readonly class="grow"><button class="sm" data-copy="lScreen">コピー</button></div>
+        <label>運営用（別端末で同じ画面を開く）</label>
+        <div class="row"><input id="lHost" readonly class="grow"><button class="sm" data-copy="lHost">コピー</button></div>
+      </div>
+      <div class="card">
+        <h2>設定</h2>
+        <label>チーム（1行に1つ）</label>
+        <textarea id="sTeams" rows="4"></textarea>
+        <div class="row">
+          <div class="grow"><label>正解の点</label><input id="sPlus" type="number"></div>
+          <div class="grow"><label>不正解の点（減点は -5 など）</label><input id="sMinus" type="number"></div>
+        </div>
+        <label>効果音（選ぶとすぐ保存され、プロジェクター画面・参加者のスマホにも反映）</label>
+        <div id="sSnd"></div>
+        <div class="row" style="margin-top:12px">
+          <button id="bSave">設定を保存</button>
+          <button class="sm ng" id="bKick">参加者を全員退出させる</button>
+          <button class="sm ng" id="bWipe">得点と記録を全部リセット</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PLAYER ============ -->
+<div id="player" class="hidden">
+  <div id="pJoin" class="wrap">
+    <div class="brand">${esc(BRAND)}</div>
+    <h1>早押しボタンに参加</h1>
+    <div class="card">
+      <label>自分のチームをタップしてください</label>
+      <div id="pTeams" class="teamPick"></div>
+    </div>
+  </div>
+  <div id="pPlay" class="wrap hidden" style="flex:1;display:flex;flex-direction:column">
+    <div class="row" style="justify-content:space-between">
+      <div><span id="pMyTeam" class="pill"></span></div>
+      <button class="sm" id="pEdit">チーム変更</button>
+    </div>
+    <div class="center" style="margin-top:12px">
+      <div class="mut" id="pQ">第 1 問</div>
+      <div id="pMsg" style="font-size:22px;font-weight:800;margin-top:6px">待機中</div>
+    </div>
+    <div class="goggle"><button id="bigbtn" disabled>待機中</button></div>
+    <div class="center mut" id="pSub"></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN (projector) ============ -->
+<div id="screen" class="wrap hidden" style="max-width:1400px">
+  <div class="scrBrand">${esc(BRAND)}</div>
+  <button class="sm" id="sSound">🔇 音OFF</button>
+  <div id="sSlideView" class="hidden">
+    <div id="sStageBox"></div>
+    <aside id="sSide">
+      <div class="row" style="justify-content:space-between"><b id="sQ2" style="font-size:20px"></b><span id="sStatus2" class="status" style="font-size:20px;padding:6px 16px">待機中</span></div>
+      <div id="sSideBuzz"><h2>押した順</h2><div id="sBuzz2"></div></div>
+      <div id="sSideScore"><h2>チーム得点</h2><div id="sScore2"></div></div>
+    </aside>
+    <div id="sOverlay"><div id="sBuzz3"></div></div>
+  </div>
+  <div class="row" style="justify-content:space-between">
+    <div class="huge" id="sQ">第 1 問</div>
+    <div class="row"><span id="sStatus" class="status" style="font-size:28px;padding:10px 24px">待機中</span></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h2>押した順</h2><div id="sBuzz"></div></div>
+    <div class="card"><h2>チーム得点</h2><div id="sScore"></div></div>
+  </div>
+</div>
+
+<p class="mut center" style="font-size:11px;opacity:.6">効果音：OtoLogic（CC BY 4.0）</p>
+<div id="conn" class="banner err hidden" style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9"></div>
+`);
+/* 運営画面の合言葉（ハッシュのみ保持。運営URLの &k=合言葉 が一致しないと運営画面は開かない） */
+const HOST_HASH = "66b75cd5e1d95d685890511b6687c258981d0ee9ed460e6d7e4eba96d2f493d3";
+const HOSTKEY = params.get("k") || "";
+async function hostKeyOk(){
+  try{
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(HOSTKEY));
+    return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("") === HOST_HASH;
+  }catch(_){ return false; }
+}
+const EMBED_STR = EMBED_CFG ? b64e(EMBED_CFG) : null;
+
+function linkFor(v, cfgStr, room){
+  const p = new URLSearchParams();
+  if (v !== "player") p.set("v", v);
+  if (room !== DEFAULT_ROOM || cfgStr !== EMBED_STR) p.set("r", room);
+  if (cfgStr !== EMBED_STR) p.set("c", cfgStr);
+  if (v === "host" && HOSTKEY) p.set("k", HOSTKEY);
+  const h = p.toString();
+  return BASE + (h ? "#" + h : "");
+}
+
+/* ===================== sound（効果音：OtoLogic CC BY 4.0） ===================== */
+const SND_LABEL = {start:"出題（受付開始）", buzz:"回答（押した人のスマホ）", ok:"正解（○）", ng:"不正解（✕）"};
+let AC = null, soundOn = false;
+const BUF = {};
+const ac = () => {
+  if (!AC){
+    // iPhone: マナーモードでも鳴らす（Safari 16.4+）
+    try{ if (navigator.audioSession) navigator.audioSession.type = "playback"; }catch(_){}
+    AC = new (window.AudioContext||window.webkitAudioContext)();
+  }
+  if (AC.state !== "running") AC.resume().catch(()=>{});
+  return AC;
+};
+/* iPhoneは touchstart では音が解禁されないので、最初のタップ（touchend/click）で無音を1回鳴らして解禁する */
+let audioUnlocked = false;
+function unlockAudio(){
+  try{
+    const c = ac();
+    if (!audioUnlocked){ const b=c.createBuffer(1,1,22050), src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.start(0); }
+    if (c.state === "running") audioUnlocked = true;
+  }catch(_){}
+}
+function decode(cat, i){
+  const key = cat+i; if (BUF[key]) return BUF[key];
+  const bin = atob(SND[cat][i].b64), u = new Uint8Array(bin.length); for (let j=0;j<bin.length;j++) u[j]=bin.charCodeAt(j);
+  return BUF[key] = new Promise((ok,ng)=>ac().decodeAudioData(u.buffer, ok, ng));
+}
+/* 選択中の番号（設定に無ければ1番目、-1 は鳴らさない） */
+const sndIdx = cat => { const v = S.config?.snd?.[cat]; return (typeof v === "number" && v >= -1 && v < SND[cat].length) ? v : 0; };
+async function playSnd(cat, i = sndIdx(cat)){
+  if (i < 0 || !SND[cat]?.[i]) return;
+  try{ const c = ac(), b = await decode(cat, i), src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(); }catch(_){}
+}
+function preload(){ for (const cat in SND){ const i = sndIdx(cat); if (i >= 0) decode(cat, i).catch(()=>{}); } }
+function soundButton(btn){
+  const paint=()=>btn.textContent = soundOn ? "🔔 音ON" : "🔇 音OFF";
+  btn.onclick=()=>{ ac(); preload(); soundOn=!soundOn; paint(); if(soundOn) playSnd("start"); };
+  paint();
+}
+/* 運営・プロジェクター画面：受付開始で出題音、○✕で正解音・不正解音 */
+let lastRang = null, seenJudge = null, wasOpen = null;
+function ringOnFirstBuzz(){
+  const open = !!S.state?.open, n = Object.keys(S.buzzes||{}).length, key = S.state?.round;
+  if (wasOpen !== null && open && !wasOpen && soundOn) playSnd("start");
+  wasOpen = open;
+  if (lastRang === null){ lastRang = n ? key : "none"; }
+  else {
+    if (n && lastRang !== key && open){ lastRang = key; }  // 回答音は押した本人のスマホだけで鳴らす
+    if (!n && lastRang === key) lastRang = "none";
+  }
+  const prev = seenJudge; seenJudge = {key, j:{...(S.judge||{})}};
+  if (!prev || prev.key !== key || !soundOn) return;
+  for (const [pid,v] of Object.entries(S.judge||{})) if (prev.j[pid] !== v){ playSnd(v); break; }
+}
+
+/* ===================== バイブ =====================
+   Android: Vibration API。iPhone(Safari)は非対応なので、iOS 18以降で
+   スイッチ型チェックボックスを切り替えた時に出る軽い振動(触覚フィードバック)を代わりに使う */
+let hapticLabel = null;
+function haptic(){
+  try{
+    if (navigator.vibrate && navigator.vibrate(150)) return;
+    if (!hapticLabel){
+      hapticLabel = document.createElement("label");
+      hapticLabel.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.setAttribute("switch", "");
+      hapticLabel.appendChild(cb); document.body.appendChild(hapticLabel);
+    }
+    hapticLabel.click();
+  }catch(_){}
+}
+
+/* ===================== backend: Firebase or local demo ===================== */
+const SERVER_TS = {".sv":"timestamp"};
+function loadScript(src){return new Promise((ok,ng)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ng(new Error("load "+src));document.head.appendChild(s);});}
+
+async function makeFirebase(cfg){
+  const v = "10.12.2";
+  await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);
+  await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
+  const app = firebase.initializeApp(cfg);
+  const db = app.database();
+  let offset = 0;
+  db.ref(".info/serverTimeOffset").on("value", s => offset = s.val() || 0);
+  db.ref(".info/connected").on("value", s => {
+    const on = !!s.val();
+    $("conn").textContent = "サーバーとの接続が切れています。電波の良い場所で待つと自動で再接続します。";
+    // delay the warning a bit so first load doesn't flash it
+    clearTimeout(window.__connT);
+    if (on && window.__onConn) window.__onConn();
+    if (on) show("conn", false); else window.__connT = setTimeout(()=>show("conn", true), 2500);
+  });
+  return {
+    demo:false,
+    on(path, cb){ const r=db.ref(path); const f=s=>cb(s.val()); r.on("value", f); return ()=>r.off("value", f); },
+    set:(p,v)=>db.ref(p).set(v),
+    update:(p,v)=>db.ref(p).update(v),
+    remove:p=>db.ref(p).remove(),
+    push:(p,v)=>db.ref(p).push(v),
+    txn:(p,fn)=>db.ref(p).transaction(fn).then(r=>r.committed),
+    now:()=>Date.now()+offset,
+    onDisconnectRemove:p=>db.ref(p).onDisconnect().remove(),
+  };
+}
+
+function makeLocal(){
+  const KEY="buzzdemo-tree";
+  const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("buzzdemo") : null;
+  const read = () => { try{return JSON.parse(localStorage.getItem(KEY)) || {};}catch(e){return {};} };
+  const parts = p => p.split("/").filter(Boolean);
+  const get = (t,p) => parts(p).reduce((o,k)=>o==null?null:(o[k]??null), t);
+  const fix = v => { if (v && typeof v==="object"){ if (v[".sv"]==="timestamp") return Date.now(); const o=Array.isArray(v)?[]:{}; for(const k in v){const x=fix(v[k]); if(x!=null) o[k]=x;} return o;} return v; };
+  const put = (t,p,v) => { const ks=parts(p); let o=t; for(let i=0;i<ks.length-1;i++){ if(typeof o[ks[i]]!=="object"||o[ks[i]]==null) o[ks[i]]={}; o=o[ks[i]]; } const k=ks[ks.length-1]; if(v==null) delete o[k]; else o[k]=fix(v); };
+  const listeners = new Set();
+  const fire = () => { const t=read(); for(const l of listeners){ const v=get(t,l.p); const s=JSON.stringify(v); if(s!==l.last){ l.last=s; l.cb(v==null?null:JSON.parse(s)); } } };
+  const write = fn => { const t=read(); fn(t); localStorage.setItem(KEY, JSON.stringify(t)); fire(); ch&&ch.postMessage(1); return Promise.resolve(); };
+  ch && (ch.onmessage = fire);
+  window.addEventListener("storage", e => e.key===KEY && fire());
+  let n=0;
+  return {
+    demo:true,
+    on(p,cb){ const l={p,cb,last:undefined}; listeners.add(l); setTimeout(fire,0); return ()=>listeners.delete(l); },
+    set:(p,v)=>write(t=>put(t,p,v)),
+    update:(p,v)=>write(t=>{for(const k in v) put(t,p+"/"+k,v[k]);}),
+    remove:p=>write(t=>put(t,p,null)),
+    push:(p,v)=>write(t=>put(t,p+"/"+Date.now().toString(36)+(n++).toString(36).padStart(3,"0"),v)),
+    txn:(p,fn)=>{ let ok=false; return write(t=>{ const r=fn(get(t,p)); if(r!==undefined){ put(t,p,r); ok=true; } }).then(()=>ok); },
+    now:()=>Date.now(),
+    onDisconnectRemove:()=>{},
+  };
+}
+
+/* ===================== shared state ===================== */
+let DB, ROOM, CFGSTR;
+const R = p => `rooms/${ROOM}/${p}`;
+const S = { config:null, state:null, players:{}, buzzes:{}, judge:{}, scores:{}, pscores:{}, log:{} };
+const DEFAULT_CONFIG = { teams:["Aチーム","Bチーム","Cチーム","Dチーム"], plus:10, minus:0 };
+const teamsOf = () => (S.config?.teams?.length ? S.config.teams : DEFAULT_CONFIG.teams);
+const teamColor = i => COLORS[i % COLORS.length];
+
+function buzzOrder(){
+  const arr = Object.entries(S.buzzes||{}).map(([pid,b])=>({pid,...b}));
+  // sort by press time corrected to server clock; tie-break by server arrival
+  arr.sort((a,b)=> (a.t-b.t) || ((a.ts||0)-(b.ts||0)));
+  return arr;
+}
+
+function renderScoreList(el, big){
+  const teams = teamsOf();
+  const vals = teams.map((n,i)=>S.scores?.["t"+i]||0);
+  const max = Math.max(1, ...vals.map(v=>Math.abs(v)));
+  const order = teams.map((n,i)=>i).sort((a,b)=>vals[b]-vals[a]);
+  el.innerHTML = order.map((i,rank)=>`
+    <div class="team"><div class="mut" style="width:28px">${rank+1}位</div>
+      <div class="sw" style="background:${teamColor(i)}"></div>
+      <div class="grow"><div>${esc(teams[i])}</div><div class="bar" style="width:${Math.max(2,vals[i]/max*100)}%;background:${teamColor(i)}"></div></div>
+      <div class="pts">${vals[i]}</div>
+      ${el.id==="hScore"?`<button class="sm" data-adj="${i}" data-d="1">＋</button><button class="sm" data-adj="${i}" data-d="-1">－</button>`:""}
+    </div>`).join("");
+}
+
+function renderBuzzList(el, host){
+  const list = buzzOrder();
+  if (!list.length){ el.innerHTML = `<p class="mut">${S.state?.open?"受付中…":"まだ誰も押していません"}</p>`; return; }
+  const t0 = list[0].t;
+  const teams = teamsOf();
+  const solved = list.some(b=>S.judge?.[b.pid]==="ok");
+  const firstPending = solved ? null : list.find(b=>!S.judge?.[b.pid]);
+  el.innerHTML = list.map((b,i)=>{
+    const j = S.judge?.[b.pid];
+    const cls = ["buzz", j==="ok"?"okd":"", j==="ng"?"ngd":"", (!j && b===firstPending)?"first":""].join(" ");
+    const mark = j==="ok"?`<span class="mark" style="color:var(--ok)">○</span>`:j==="ng"?`<span class="mark" style="color:var(--ng)">✕</span>`:"";
+    return `<div class="${cls}"><div class="rank">${i+1}</div>
+      <div class="grow"><div class="nm"><span class="sw" style="background:${teamColor(b.team)}"></span>${esc(teams[b.team]??"?")}</div>
+      <div class="mut">${i?`+${((b.t-t0)/1000).toFixed(2)}秒`:"一番乗り！"}</div></div>
+      ${mark}
+      ${host && !j ? `<button class="ok" data-j="ok" data-pid="${esc(b.pid)}">○</button><button class="ng" data-j="ng" data-pid="${esc(b.pid)}">✕</button>`:""}
+      ${host && j ? `<button class="sm" data-j="" data-pid="${esc(b.pid)}">取消</button>`:""}
+    </div>`;
+  }).join("");
+}
+
+/* ===================== slides（スライド表示） =====================
+   slides/slides.json と画像は tools/export_slides.py で NYクイズ大会.pptx から作る。
+   slides.json が無ければスライド機能は出さず、従来どおり動く。
+   kind: question（問題）/ hint / answer（こたえ）/ other
+   第N問（round）= 何個目の問題スライドか。ヒント・こたえは直前の問題と同じ round。 */
+const SLIDES_BASE = "slides/";
+let SLIDES = null, QOF = [], QLABEL = [];
+async function loadSlides(){
+  try{
+    const r = await fetch(SLIDES_BASE + "slides.json", {cache:"no-cache"});
+    if (!r.ok) return null;
+    SLIDES = (await r.json()).slides;
+  }catch(_){ return null; }
+  let q = 0, lab = "";
+  SLIDES.forEach((s,i)=>{
+    if (s.kind === "question"){ q++; lab = `${(s.stage||"").replace(/[\s　]*★.*$/,"")} ${s.label}`.trim(); }
+    QOF[i] = q; QLABEL[i] = (s.kind==="other") ? "" : lab;
+  });
+  return SLIDES;
+}
+const animMs = s => s?.frames ? (s.frames.length-2)*s.step_ms + s.fade_ms : 0;  // 最後の文字が出きるまで
+/* 画像の先読み：一度読み込んでデコードした画像を持っておき、切り替えを待たせない */
+const IMG = new Map();
+function fetchImg(f){
+  let p = IMG.get(f);
+  if (!p){
+    const im = new Image(); im.src = SLIDES_BASE + f;
+    p = (im.decode ? im.decode() : new Promise(ok=>{ im.onload = ok; im.onerror = ok; })).catch(()=>{}).then(()=>im);
+    IMG.set(f, p);
+  }
+  return p;
+}
+/* 現在のスライドから近い順に、全スライドを同時4本ずつ読み込む */
+function preloadAll(files){
+  const q = files.slice(); let run = 0;
+  const pump = () => { while (run < 4 && q.length){ run++; fetchImg(q.shift()).then(()=>{ run--; pump(); }); } };
+  pump();
+}
+const slideFiles = (s, thumb) => thumb ? ["t/" + s.img] : (s.frames || [s.img]);
+function orderFrom(i, thumb){
+  const out = [];
+  for (let d = 0; d < SLIDES.length; d++){ for (const j of d ? [i+d, i-d] : [i]) if (SLIDES[j]) out.push(...slideFiles(SLIDES[j], thumb)); }
+  return out;
+}
+function makeStage(box, thumb=false){
+  const st = document.createElement("div"); st.className = "spStage"; box.appendChild(st);
+  let timers = [], key = null, gen = 0;
+  const layer = (f, fade, g) => fetchImg(f).then(() => {
+    if (g !== gen) return;               // もう別のスライドに進んでいる
+    const img = document.createElement("img"); img.src = SLIDES_BASE + f; img.alt = "";
+    img.style.setProperty("--fade", (fade||0)+"ms"); st.appendChild(img);
+    if (fade) requestAnimationFrame(()=>requestAnimationFrame(()=>img.classList.add("on")));
+    else img.classList.add("on");
+    // 新しい画像が出てから古い層を消す（切り替え時に黒くならないように）
+    setTimeout(()=>{ while (st.children.length > 1 && st.firstChild !== img && g === gen && st.lastChild === img) st.firstChild.remove(); }, (fade||0) + 50);
+  });
+  return {
+    show(i, k, animate=true){
+      if (!SLIDES?.[i] || k === key) return; key = k;
+      const g = ++gen;
+      timers.forEach(clearTimeout); timers = [];
+      const s = SLIDES[i];
+      if (s.frames && animate && !thumb){
+        // 文字なしの画面を出してから、1文字ずつフェードイン（画像は先に全部読んでおく）
+        Promise.all(s.frames.map(fetchImg)).then(()=>{
+          if (g !== gen) return;
+          layer(s.frames[0], 0, g);
+          s.frames.slice(1).forEach((f,n)=>timers.push(setTimeout(()=>layer(f, s.fade_ms, g), n*s.step_ms)));
+        });
+      } else layer(slideFiles(s, thumb)[slideFiles(s, thumb).length-1], 0, g);
+      if (!this.started){ this.started = true; preloadAll(orderFrom(i, thumb)); }
+      else for (const j of [i+1, i+2]) if (SLIDES[j]) slideFiles(SLIDES[j], thumb).forEach(fetchImg);
+    }
+  };
+}
+const qText = () => S.state?.label || `第 ${S.state?.round || 1} 問`;
+
+function statusText(){ return S.state?.open ? "受付中！" : "待機中"; }
+function setStatus(el){ el.textContent = statusText(); el.classList.toggle("open", !!S.state?.open); }
+
+/* subscribe to everything a view needs; re-subscribe buzz/judge when round changes */
+function subscribe(onChange){
+  let round = null, unsubs = [];
+  DB.on(R("config"), v=>{S.config=v; onChange();});
+  DB.on(R("scores"), v=>{S.scores=v||{}; onChange();});
+  DB.on(R("pscores"), v=>{S.pscores=v||{}; onChange();});
+  DB.on(R("players"), v=>{S.players=v||{}; onChange();});
+  DB.on(R("log"), v=>{S.log=v||{}; onChange();});
+  DB.on(R("state"), v=>{
+    S.state = v || {round:1, open:false};
+    if (S.state.round !== round){
+      round = S.state.round; unsubs.forEach(f=>f()); S.buzzes={}; S.judge={};
+      unsubs = [
+        DB.on(R(`buzzes/${round}`), b=>{S.buzzes=b||{}; onChange();}),
+        DB.on(R(`judge/${round}`), j=>{S.judge=j||{}; onChange();}),
+      ];
+    }
+    onChange();
+  });
+}
+
+/* ===================== HOST ===================== */
+function startHost(){
+  show("host"); show("demoBanner", DB.demo); soundButton($("hSound"));
+  const round = () => S.state?.round || 1;
+  const setState = patch => DB.set(R("state"), {round:round(), open:false, ...S.state, ...patch});
+
+  DB.txn(R("config"), c => c ? undefined : DEFAULT_CONFIG);
+  DB.txn(R("state"), s => s ? undefined : {round:1, open:false});
+
+  $("bOpen").onclick = () => setState({open:true});
+  $("bClose").onclick = () => setState({open:false});
+  $("bNext").onclick = () => setState({round:round()+1, open:false, label:null});
+  $("bPrev").onclick = () => round()>1 && setState({round:round()-1, open:false, label:null});
+  $("bReset").onclick = () => { if(confirm("この問題の押下記録と○✕を消します（得点はそのまま）")){ DB.remove(R(`buzzes/${round()}`)); DB.remove(R(`judge/${round()}`)); } };
+
+  async function addPoints(team, pid, delta, why){
+    if (!delta) return;
+    await DB.txn(R(`scores/t${team}`), v => (v||0)+delta);
+    await DB.push(R("log"), {team, pid:pid||null, delta, why, round:round(), at:SERVER_TS});
+  }
+
+  $("hBuzz").onclick = async e => {
+    const btn = e.target.closest("[data-j]"); if(!btn) return;
+    const pid = btn.dataset.pid, j = btn.dataset.j, b = S.buzzes[pid]; if(!b) return;
+    const prev = S.judge?.[pid];
+    const cfg = S.config || DEFAULT_CONFIG;
+    const val = x => x==="ok" ? Number(cfg.plus)||0 : x==="ng" ? Number(cfg.minus)||0 : 0;
+    // reverse previous judgement's points, apply new
+    if (prev) await addPoints(b.team, pid, -val(prev), "取消");
+    if (j) await addPoints(b.team, pid, val(j), j==="ok"?"正解":"不正解");
+    await (j ? DB.set(R(`judge/${round()}/${pid}`), j) : DB.remove(R(`judge/${round()}/${pid}`)));
+    if (j==="ok") setState({open:false});
+  };
+
+  $("hScore").onclick = e => {
+    const btn = e.target.closest("[data-adj]"); if(!btn) return;
+    const step = Number(S.config?.plus)||10;
+    addPoints(Number(btn.dataset.adj), null, step*Number(btn.dataset.d), "手動");
+  };
+
+  $("bUndo").onclick = async () => {
+    const entries = Object.entries(S.log||{}); if(!entries.length) return;
+    const [k, l] = entries.sort((a,b)=>a[0]<b[0]?-1:1).pop();
+    if (!confirm(`直前の「${teamsOf()[l.team]??""} ${l.delta>0?"+":""}${l.delta}（${l.why}）」を取り消しますか？`)) return;
+    await DB.txn(R(`scores/t${l.team}`), v => (v||0)-l.delta);
+    await DB.remove(R(`log/${k}`));
+  };
+
+  $("sSnd").innerHTML = Object.keys(SND).map(cat=>`<div class="row" style="margin-bottom:6px">
+      <span style="width:170px;font-size:13px">${SND_LABEL[cat]}</span>
+      <select class="grow" data-snd="${cat}"><option value="-1">鳴らさない</option>${SND[cat].map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join("")}</select>
+      <button class="sm" data-try="${cat}">▶</button></div>`).join("");
+  $("sSnd").onchange = e => { const sel=e.target.closest("[data-snd]"); if(!sel) return;
+    const snd = {...(S.config?.snd||{}), [sel.dataset.snd]: Number(sel.value)}; DB.update(R("config"), {snd}); playSnd(sel.dataset.snd, Number(sel.value)); };
+  $("sSnd").onclick = e => { const b=e.target.closest("[data-try]"); if(!b) return; const c=b.dataset.try; playSnd(c, Number($("sSnd").querySelector(`[data-snd=${c}]`).value)); };
+  $("bSave").onclick = () => {
+    const teams = $("sTeams").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8);
+    if (!teams.length) return alert("チームを1つ以上入れてください");
+    const old = S.config?.teams || [];
+    const changed = old.length !== teams.length || old.some((t,i)=>teams[i]!==t);
+    const hasData = Object.keys(S.scores||{}).length || Object.keys(S.players||{}).length;
+    if (changed && hasData && !confirm("チーム名や並び・数を変えると、すでに登録・加点済みの人や得点のチームがずれることがあります（名前の言い換えだけなら問題ありません）。保存しますか？")) return;
+    DB.update(R("config"), {teams, plus:Number($("sPlus").value)||0, minus:Number($("sMinus").value)||0}).then(()=>flash($("bSave"),"保存しました"));
+  };
+  $("bKick").onclick = async () => {
+    if (!confirm("参加者全員を退出させます（得点は残ります）。各スマホはチーム選択の画面に戻ります。よろしいですか？")) return;
+    await DB.remove(R("players"));
+    await DB.set(R("kick"), Date.now());
+    flash($("bKick"), "退出させました");
+  };
+  $("bWipe").onclick = () => {
+    if (!confirm("全チーム・全員の得点と押下記録を消して第1問に戻します。よろしいですか？")) return;
+    ["scores","pscores","log","buzzes","judge"].forEach(p=>DB.remove(R(p)));
+    DB.set(R("state"), {round:1, open:false});
+    if (SLIDES) DB.update(R("slide"), {i:0, at:Date.now()});
+  };
+
+  /* ---- スライド操作 ---- */
+  loadSlides().then(list => {
+    if (!list) return;
+    show("hSlideCard");
+    const stage = makeStage($("hStageBox"), true);   // 運営画面は軽い縮小画像
+    let cur = null, openTimer = null;
+    const DISP0 = {view:"slide", buzz:true, score:true, pop:true};
+    const disp = () => ({...DISP0, ...(S.slide?.disp||{})});
+    $("hJump").innerHTML = list.map((s,i)=>`<option value="${i}">${i+1}. ${s.kind==="question"?"【問題】":s.kind==="answer"?"【こたえ】":s.kind==="hint"?"【ヒント】":""}${esc(s.text)}</option>`).join("");
+    const paint = () => {
+      if (cur == null) return;
+      const s = list[cur], nx = list[cur+1];
+      stage.show(cur, `${cur}:${S.slide?.at||0}`);
+      $("hSlNo").textContent = `${cur+1} / ${list.length}`;
+      const k = $("hSlKind"); k.className = "kind " + s.kind;
+      k.textContent = {question:"問題（受付）", answer:"こたえ（締切）", hint:"ヒント", other:""}[s.kind];
+      if (document.activeElement !== $("hJump")) $("hJump").value = String(cur);
+      $("hNextInfo").textContent = nx ? `次：${nx.kind==="question"?"【問題】":nx.kind==="answer"?"【こたえ】":""}${nx.text}` : "次：（最後のスライドです）";
+      $("bSlPrev").disabled = cur <= 0; $("bSlNext").disabled = cur >= list.length-1;
+    };
+    function go(i, dir){
+      if (i < 0 || i >= list.length) return;
+      clearTimeout(openTimer);
+      const prev = cur;
+      const s = list[i], round = QOF[i] || 1, label = QLABEL[i];
+      const at = Date.now();
+      DB.update(R("slide"), {i, at});
+      const auto = $("hAuto").checked;
+      if (s.kind === "question"){
+        const fresh = dir > 0 && QOF[prev] !== QOF[i];   // 前に進んで新しい問題に入った時だけ自動で開く
+        const ms = animMs(s);
+        setState({round, label, open: auto && fresh && !ms});
+        if (auto && fresh && ms) openTimer = setTimeout(()=>{ if (S.slide?.at === at) setState({open:true}); }, ms);
+      } else if (s.kind === "hint"){
+        setState({round, label});           // ヒントでは受付状態はそのまま
+      } else {
+        setState({round, label, open:false}); // こたえ・その他は締切
+      }
+    }
+    // ボタンを押した後にフォーカスが残ると、スペースキーでそのボタンが押されてしまうので外す
+    document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTimeout(()=>b.blur(), 0); });
+    $("bSlNext").onclick = () => go(cur+1, 1);
+    $("bSlPrev").onclick = () => go(cur-1, -1);
+    $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
+    $("bSlReplay").onclick = () => DB.update(R("slide"), {at:Date.now()});
+    const saveDisp = () => DB.set(R("slide/disp"), {view:$("hView").value, buzz:$("hShowBuzz").checked, score:$("hShowScore").checked, pop:$("hPop").checked});
+    ["hView","hShowBuzz","hShowScore","hPop"].forEach(id => $(id).onchange = saveDisp);
+    const AUTO_KEY = "buzz-auto-open"; $("hAuto").checked = localStorage.getItem(AUTO_KEY) !== "0";
+    $("hAuto").onchange = () => localStorage.setItem(AUTO_KEY, $("hAuto").checked ? "1" : "0");
+    document.addEventListener("keydown", e => {
+      if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); go(cur+1, 1); }
+      else if (["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); go(cur-1, -1); }
+    });
+    DB.on(R("slide"), v => {
+      S.slide = v || {i:0, at:0};
+      cur = Math.min(Math.max(0, S.slide.i||0), list.length-1);
+      const d = disp();
+      $("hView").value = d.view; $("hShowBuzz").checked = !!d.buzz; $("hShowScore").checked = !!d.score; $("hPop").checked = !!d.pop;
+      paint();
+    });
+  });
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{ navigator.clipboard?.writeText($(b.dataset.copy).value); flash(b,"済"); });
+
+  const lp = linkFor("player", CFGSTR, ROOM);
+  $("lPlayer").value = lp; $("lScreen").value = linkFor("screen", CFGSTR, ROOM); $("lHost").value = linkFor("host", CFGSTR, ROOM);
+  loadScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js").then(()=>{
+    const q = qrcode(0,"M"); q.addData(lp); q.make(); $("qr").innerHTML = q.createImgTag(5, 8);
+  }).catch(()=>{ $("qr").innerHTML = `<p class="mut">QRコードを作れませんでした（リンクを共有してください）</p>`; });
+
+  let cfgShown = false;
+  subscribe(() => {
+    ringOnFirstBuzz();
+    $("hQ").textContent = qText();
+    setStatus($("hStatus")); setStatus($("hNavStatus"));
+    $("bOpen").disabled = !!S.state?.open;
+    $("hCount").textContent = Object.keys(S.players||{}).length;
+    renderBuzzList($("hBuzz"), true);
+    renderScoreList($("hScore"));
+    if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=S.config.teams.join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
+    if (S.config) $("sSnd").querySelectorAll("[data-snd]").forEach(sel=>{ if (document.activeElement!==sel) sel.value = String(sndIdx(sel.dataset.snd)); });
+  });
+}
+function flash(btn, txt){ const o=btn.textContent; btn.textContent=txt; setTimeout(()=>btn.textContent=o, 1200); }
+
+/* ===================== PLAYER ===================== */
+function startPlayer(){
+  show("player"); document.body.classList.add("pl");
+  const LS = `buzz-me-${ROOM}`;
+  const store = DB.demo ? sessionStorage : localStorage; // demo: each tab = separate phone
+  let me = null; try{ me = JSON.parse(store.getItem(LS)); }catch(e){}
+  if (!me || !me.pid) me = { pid: "p"+Math.random().toString(36).slice(2,10), team:0, joined:false };
+  if (me.name && me.joined === undefined) me.joined = true;   // 名前入力があった頃の登録はそのまま参加中扱い
+  const save = () => store.setItem(LS, JSON.stringify(me));
+
+  /* 運営の「全員退出」：kick の値が参加時と変わったら登録を解除して登録画面へ戻す */
+  let kick = 0, kickLoaded = false;
+  function checkKick(){
+    if (!kickLoaded || !me.joined || (me.kick||0) === kick) return;
+    DB.remove(R(`players/${me.pid}`));
+    me.joined = false; me.kick = kick; save();
+    $("pPlay").classList.add("hidden"); show("pJoin"); fillTeams();
+  }
+  DB.on(R("kick"), v => { kick = v || 0; kickLoaded = true; checkKick(); });
+  /* チームを選ぶボタン（タップでそのまま参加） */
+  let teamsDrawn = "";
+  function fillTeams(){
+    const key = JSON.stringify([teamsOf(), me.joined && me.team]);
+    if (key === teamsDrawn) return; teamsDrawn = key;
+    $("pTeams").innerHTML = teamsOf().map((t,i)=>`<button class="pick${me.joined && me.team===i?" cur":""}" data-team="${i}"><span class="sw" style="background:${teamColor(i)}"></span>${esc(t)}</button>`).join("");
+  }
+  $("pTeams").onclick = e => {
+    const b = e.target.closest("[data-team]"); if (!b) return;
+    me.team = Number(b.dataset.team); me.joined = true; me.kick = kick; save(); teamsDrawn = ""; enter(); render();
+  };
+  function enter(){
+    show("pJoin", false); $("pPlay").classList.remove("hidden");
+    try{ preload(); }catch(_){}
+    window.__onConn = joinNode; joinNode();
+  }
+  function joinNode(){
+    if (!me.joined) return;
+    const path = R(`players/${me.pid}`);
+    DB.onDisconnectRemove(path);
+    DB.set(path, {team:me.team, at:SERVER_TS});
+  }
+  $("pEdit").onclick = () => { $("pPlay").classList.add("hidden"); show("pJoin"); fillTeams(); };
+  if (me.joined) enter(); else { $("pPlay").classList.add("hidden"); }
+
+  const big = $("bigbtn");
+  let pressing = false;
+  const press = async e => {
+    e.preventDefault();
+    if (!S.state?.open || S.buzzes?.[me.pid] || pressing) return;
+    pressing = true;
+    const t = DB.now();
+    haptic();
+    if (ac().state === "running") playSnd("buzz"); else pendingBuzz = true;
+    big.className="done"; big.textContent="送信中…";
+    const round = S.state.round;
+    await DB.txn(R(`buzzes/${round}/${me.pid}`), cur => cur ? undefined : {team:me.team, t, ts:SERVER_TS}).catch(()=>{});
+    pressing = false; render();
+  };
+  let pendingBuzz = false;
+  // 音の解禁：画面のどこかをタップした時点で。押した瞬間に未解禁なら指を離した時に鳴らす
+  const onRelease = () => { unlockAudio(); if (pendingBuzz){ pendingBuzz = false; playSnd("buzz"); } };
+  document.addEventListener("touchend", onRelease, true);
+  document.addEventListener("click", onRelease, true);
+  big.addEventListener("touchstart", press, {passive:false});
+  big.addEventListener("mousedown", press);
+
+  function render(){
+    fillTeams();
+    if (!me.joined) return;
+    const tm=$("pMyTeam"); tm.textContent = teamsOf()[me.team] ?? ""; tm.style.background = teamColor(me.team); tm.style.color="#111";
+    $("pQ").textContent = qText();
+    const list = buzzOrder(); const idx = list.findIndex(b=>b.pid===me.pid);
+    const j = S.judge?.[me.pid];
+    if (pressing) return;
+    if (idx>=0){
+      big.className="done"; big.disabled=true; big.textContent = `${idx+1}番目`;
+      $("pMsg").textContent = j==="ok" ? "正解！ ○" : j==="ng" ? "残念… ✕" : (idx===0 ? "一番乗り！" : `${idx+1}番目に押しました`);
+      $("pSub").textContent = idx>0 ? `1位との差 ${((list[idx].t-list[0].t)/1000).toFixed(2)}秒` : "";
+    } else if (S.state?.open){
+      big.className="armed"; big.disabled=false; big.textContent="押す！";
+      $("pMsg").textContent = "受付中！"; $("pSub").textContent = list.length ? `すでに ${list.length} 人が押しています` : "";
+    } else {
+      big.className=""; big.disabled=true; big.textContent="待機中";
+      $("pMsg").textContent = "問題を待っています"; $("pSub").textContent = "";
+    }
+  }
+  subscribe(render);
+}
+
+/* ===================== SCREEN ===================== */
+function startScreen(){
+  show("screen"); soundButton($("sSound"));
+  let slideOn = false, stage = null;
+  const draw = () => {
+    ringOnFirstBuzz();
+    $("sQ").textContent = qText();
+    setStatus($("sStatus"));
+    renderBuzzList($("sBuzz"), false);
+    // show only top 8 on the projector
+    [...$("sBuzz").children].slice(8).forEach(n=>n.remove());
+    renderScoreList($("sScore"), true);
+    if (!slideOn) return;
+    const sl = S.slide || {i:0, at:0};
+    const d = {view:"slide", buzz:true, score:true, pop:true, ...(sl.disp||{})};
+    show("sSlideView", d.view !== "board");
+    show("sSide", d.buzz || d.score); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
+    $("sSlideView").classList.toggle("pop", !d.buzz && !!d.pop);
+    stage.show(sl.i||0, `${sl.i||0}:${sl.at||0}`);
+    $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
+    setStatus($("sStatus2"));
+    renderBuzzList($("sBuzz2"), false);
+    [...$("sBuzz2").children].slice(5).forEach(n=>n.remove());
+    renderScoreList($("sScore2"), true);
+    renderBuzzList($("sBuzz3"), false);
+    [...$("sBuzz3").children].slice(3).forEach(n=>n.remove());
+    $("sOverlay").classList.toggle("has", Object.keys(S.buzzes||{}).length > 0);
+  };
+  subscribe(draw);
+  loadSlides().then(list => {
+    if (!list) return;
+    slideOn = true; stage = makeStage($("sStageBox"));
+    DB.on(R("slide"), v => { S.slide = v; draw(); });
+    // ダブルクリックで全画面
+    $("sSlideView").ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  });
+}
+
+/* ===================== boot ===================== */
+async function boot(cfgStr, room){
+  CFGSTR = cfgStr; ROOM = room.replace(/[^A-Za-z0-9_-]/g,"") || DEFAULT_ROOM;
+  try{
+    DB = cfgStr === "demo" ? makeLocal() : await makeFirebase(b64d(cfgStr));
+  }catch(e){
+    document.body.innerHTML = `<div class="wrap"><div class="banner err">接続の準備に失敗しました：${esc(e.message)}<br>リンクが正しいか、電波状況を確認してください。</div></div>`;
+    return;
+  }
+  if (VIEW==="host" && !DB.demo && !(await hostKeyOk())){
+    document.body.innerHTML = `<div class="wrap"><div class="banner err">運営用の合言葉が正しくありません。運営用リンク（&amp;k=… 付き）から開いてください。</div></div>`;
+    return;
+  }
+  if (VIEW==="host") startHost(); else if (VIEW==="screen") startScreen(); else startPlayer();
+}
+
+function parseCfg(txt){
+  const pick = k => (txt.match(new RegExp(k+"\\s*[\"']?\\s*:\\s*[\"']([^\"']+)[\"']"))||[])[1];
+  const cfg = { apiKey:pick("apiKey"), databaseURL:pick("databaseURL"), projectId:pick("projectId") };
+  if (!cfg.databaseURL) throw new Error("databaseURL が見つかりません。Realtime Database を作成してから設定をコピーし直してください。");
+  if (!cfg.apiKey) throw new Error("apiKey が見つかりません。");
+  return cfg;
+}
+
+(function init(){
+  const c = params.get("c") || EMBED_STR, r = params.get("r") || (params.get("c") ? null : DEFAULT_ROOM);
+  if (params.get("setup") === null && c && r) return boot(c, r);
+  if (VIEW === "player" || VIEW === "screen"){
+    document.body.innerHTML = `<div class="wrap"><div class="card"><h1>リンクが不完全です</h1><p class="mut">運営から配られたQRコードかリンクから開いてください。</p><p><a href="#v=host" style="color:var(--acc)">運営の方はこちら</a></p></div></div>`;
+    $("conn")||0; window.addEventListener("hashchange",()=>location.reload()); return;
+  }
+  show("setup");
+  const saved = localStorage.getItem("buzz-host-cfg"); if (saved) $("cfgIn").value = saved;
+  const go = cfgStr => { const room=$("roomIn").value.trim()||DEFAULT_ROOM; location.hash = new URLSearchParams({v:"host", r:room, c:cfgStr}).toString(); location.reload(); };
+  $("goDemo").onclick = () => go("demo");
+  $("goFb").onclick = () => {
+    try{ const cfg=parseCfg($("cfgIn").value); localStorage.setItem("buzz-host-cfg",$("cfgIn").value); go(b64e(cfg)); }
+    catch(e){ const el=$("setupErr"); el.textContent=e.message; show("setupErr"); }
+  };
+})();
