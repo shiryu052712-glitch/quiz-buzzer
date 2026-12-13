@@ -84,7 +84,7 @@ function errText(e){
 /* ---- 状態 ---- */
 let MAP = null, list = null, $ui = null;
 let cur = null, curLabel = null, songLabel = null, playing = false, pausedByBuzz = false, busy = Promise.resolve();
-let CTX = null, CHORUS = {}, chorusDone = null;
+let CTX = null, CHORUS = {}, chorusDone = null, pending = null, notStarted = null;
 /* サビの位置（ミリ秒）。運営画面で登録したもの（Firebase）を優先し、なければ spotify.json の chorus_ms */
 const ckey = label => "s" + String(label).replace(/[^0-9]/g, "");
 const chorusOf = label => CHORUS[ckey(label)] ?? song(label)?.chorus_ms ?? null;
@@ -106,7 +106,25 @@ function chorus(label){
   chorusDone = label;
   const c = chorusOf(label);
   if (c != null) return play(label, c);
+  if (label !== songLabel) return play(label);
   if (!playing) resume();
+}
+/* 出題の効果音（運営画面の設定で選んだもの）の長さ。鳴らさない設定なら 0 */
+async function startSoundMs(){
+  try{
+    const i = sndIdx("start"); if (i < 0) return 0;
+    const b = await decode("start", i); return Math.round(b.duration * 1000) + 200;
+  }catch(_){ return 1500; }
+}
+function cancelPending(){ if (pending){ clearTimeout(pending.t); pending = null; } }
+async function playAfterSound(label){
+  cancelPending();
+  if (playing) pause();   // 前の曲（こたえのサビなど）は先に止める
+  songLabel = label; playing = false; pausedByBuzz = false; chorusDone = null; notStarted = null;
+  const ms = opt("wait") ? await startSoundMs() : 0;
+  if (!ms) return play(label);
+  const me = pending = {t: setTimeout(() => { if (pending === me){ pending = null; play(label); } }, ms)};
+  setMsg(`効果音のあと（${(ms/1000).toFixed(1)}秒後）に ${label} を流します`); draw();
 }
 async function saveChorus(label){
   const s = song(label); if (!s || !CTX) return;
@@ -158,10 +176,10 @@ function build(){
     else if (a === "login") login();
     else if (a === "logout"){ if (confirm("Spotify からログアウトしますか？")){ logout(); render(); } }
     else if (a === "devs") loadDevices();
-    else if (a === "play" && lab) play(lab);
-    else if (a === "pause") { playing = true; pause(); }
+    else if (a === "play" && lab){ cancelPending(); play(lab); }
+    else if (a === "pause") { cancelPending(); playing = true; pause(); }
     else if (a === "resume") { if (!songLabel && lab) play(lab); else { playing = false; resume(); } }
-    else if (a === "chorus" && lab) chorus(lab);
+    else if (a === "chorus" && lab){ cancelPending(); chorus(lab); }
     else if (a === "setchorus" && lab) saveChorus(lab);
     else if (a === "clrchorus" && lab && CTX){ if (confirm(`${lab} のサビ登録を消しますか？`)) CTX.DB.remove(CTX.R(`spotify/chorus/${ckey(lab)}`)); }
     else if (a === "chgid"){ if (confirm("Client ID を入れ直しますか？（ログインもやり直しになります）")){ logout(); put("client", null); render(); } }
@@ -197,8 +215,8 @@ function render(){
         ${chk("auto","イントロの問題スライドに進んだら自動で再生")}
         ${chk("buzz","誰かが押したら一時停止")}
         ${chk("ng","✕（不正解）の後、受付中なら続きを再生")}
-        ${chk("ok","○（正解）にしたらサビを流す（サビ未登録なら続きから）")}
-        ${chk("ans","こたえスライドで続きを流す")}
+        ${chk("ans","こたえスライドでサビを流す（サビ未登録なら続きから）")}
+        ${chk("wait","出題の効果音が鳴り終わってから曲を流す")}
         ${chk("stop","イントロ以外のスライドに進んだら止める")}
         <div class="row" style="margin-top:8px"><button class="sm" data-sp="chgid">Client ID を変更</button><button class="sm" data-sp="logout">ログアウト</button></div>
       </details>`;
@@ -221,7 +239,7 @@ function draw(){
   const ch = $ui.querySelector("#spChorus");
   if (ch) ch.innerHTML = s ? (chorusOf(lab) != null ? `サビ：${fmt(chorusOf(lab))} から <button class="sm" data-sp="clrchorus">登録を消す</button>` : "サビ：未登録（リハーサルでサビの所まで流して「今の位置をサビに登録」）") : "";
   const st = $ui.querySelector("#spState");
-  st.textContent = !loggedIn() ? "未接続" : playing ? `再生中 ${songLabel||""}` : songLabel ? `停止中 ${songLabel}` : "待機中";
+  st.textContent = !loggedIn() ? "未接続" : pending ? `まもなく ${songLabel||""}` : playing ? `再生中 ${songLabel||""}` : songLabel ? `停止中 ${songLabel}` : "待機中";
   st.classList.toggle("open", playing);
 }
 
@@ -244,11 +262,12 @@ window.SPOTIFY = {
     const s = list[i], lab = song(s.label) ? s.label : null;
     if (loggedIn()){
       if (s.kind === "question" && lab){
-        if (lab !== songLabel && i > prev && opt("auto")) play(lab);   // 新しいイントロ問題に進んだ
-      } else if (s.kind === "answer" && lab && lab === songLabel){
-        if (opt("ans")) resume();
+        if (lab !== songLabel && i > prev && opt("auto")) playAfterSound(lab);   // 新しいイントロ問題に進んだ
+      } else if (s.kind === "answer" && lab){
+        cancelPending(); notStarted = null;
+        if (opt("ans") && chorusDone !== lab) chorus(lab);
       } else if (!lab && opt("stop")){
-        pause();
+        cancelPending(); pause();
       }
     }
     draw();
@@ -257,15 +276,17 @@ window.SPOTIFY = {
   tick(S){
     if (!MAP || !list || !loggedIn() || cur == null) return;
     const s = list[cur];
-    if (s.kind !== "question" || s.label !== songLabel || chorusDone === s.label) return;
+    if (s.kind !== "question" || s.label !== songLabel) return;
     if (!String(S.state?.label || "").endsWith(s.label)) return;   // 前の問題の押下がまだ残っている間は見ない
     const pids = Object.keys(S.buzzes || {});
     const judge = S.judge || {};
     const waiting = pids.filter(p => !judge[p]).length;
     const solved = pids.some(p => judge[p] === "ok");
-    if (solved && opt("ok")) chorus(s.label);
+    if (waiting && pending && opt("buzz")){ cancelPending(); notStarted = s.label; pausedByBuzz = true; setMsg("⏸ 曲が始まる前に押されました"); draw(); }
     else if (waiting && playing && opt("buzz")) pause(true);
-    else if (!waiting && !solved && pausedByBuzz && S.state?.open && opt("ng")) resume();
+    else if (!waiting && !solved && pausedByBuzz && S.state?.open && opt("ng")){
+      if (notStarted === s.label){ notStarted = null; play(s.label); } else resume();
+    }
   },
 };
 })();
