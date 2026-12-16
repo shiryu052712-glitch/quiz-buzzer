@@ -1,30 +1,35 @@
 {
- "_note": "アイドル版イントロ（♪1〜♪27）→ Spotifyの曲。",
+ "_note": "アイドル版イントロ（♪1〜♪27）→ Spotifyの曲。chorus_ms＝サビの位置（歌詞の同期データから推定、運営画面で登録した位置が優先）。",
  "tracks": {
   "♪1": {
    "title": "わたしの一番かわいいところ",
    "artist": "FRUITS ZIPPER",
-   "uri": "spotify:track:0YFMapfLahq8cxBIEy70Z2"
+   "uri": "spotify:track:0YFMapfLahq8cxBIEy70Z2",
+   "chorus_ms": 51750
   },
   "♪2": {
    "title": "アイドル",
    "artist": "YOASOBI",
-   "uri": "spotify:track:7ovUcF5uHTBRzUpB6ZOmvt"
+   "uri": "spotify:track:7ovUcF5uHTBRzUpB6ZOmvt",
+   "chorus_ms": 54790
   },
   "♪3": {
    "title": "絶対アイドル辞めないで",
    "artist": "=LOVE",
-   "uri": "spotify:track:2iFegucLSbIncYLOJVxnSU"
+   "uri": "spotify:track:2iFegucLSbIncYLOJVxnSU",
+   "chorus_ms": 71720
   },
   "♪4": {
    "title": "恋するフォーチュンクッキー",
    "artist": "AKB48",
-   "uri": "spotify:track:3Tw2WaAaeRj0YKtTUogJVz"
+   "uri": "spotify:track:3Tw2WaAaeRj0YKtTUogJVz",
+   "chorus_ms": 79230
   },
   "♪5": {
    "title": "倍倍FIGHT!",
    "artist": "CANDY TUNE",
-   "uri": "spotify:track:6v1pCoeCJjphsCyh148icW"
+   "uri": "spotify:track:6v1pCoeCJjphsCyh148icW",
+   "chorus_ms": 47410
   },
   "♪6": {
    "title": "アイドルライフスターターパック",
@@ -34,7 +39,8 @@
   "♪7": {
    "title": "ヘビーローテーション",
    "artist": "AKB48",
-   "uri": "spotify:track:4M8ymIlXycNgTuAdqISAxy"
+   "uri": "spotify:track:4M8ymIlXycNgTuAdqISAxy",
+   "chorus_ms": 69490
   },
   "♪8": {
    "title": "LOVEマシーン",
@@ -44,7 +50,8 @@
   "♪9": {
    "title": "かわいいだけじゃだめですか？",
    "artist": "CUTIE STREET",
-   "uri": "spotify:track:6njCYAgcQgHAmbN7VChcrI"
+   "uri": "spotify:track:6njCYAgcQgHAmbN7VChcrI",
+   "chorus_ms": 69820
   },
   "♪10": {
    "title": "インフルエンサー",
@@ -54,17 +61,20 @@
   "♪11": {
    "title": "青春\"サブリミナル\"",
    "artist": "=LOVE",
-   "uri": "spotify:track:2lpHfe1D2HQIM2C4ASG7h9"
+   "uri": "spotify:track:2lpHfe1D2HQIM2C4ASG7h9",
+   "chorus_ms": 63340
   },
   "♪12": {
    "title": "サイレントマジョリティー",
    "artist": "欅坂46",
-   "uri": "spotify:track:6aZfTPxaGl5BayfBGqdmC2"
+   "uri": "spotify:track:6aZfTPxaGl5BayfBGqdmC2",
+   "chorus_ms": 67530
   },
   "♪13": {
    "title": "NEW KAWAII",
    "artist": "FRUITS ZIPPER",
-   "uri": "spotify:track:5cyv0C8sidO5KhQiK7ErQ8"
+   "uri": "spotify:track:5cyv0C8sidO5KhQiK7ErQ8",
+   "chorus_ms": 71230
   },
   "♪14": {
    "title": "会いにKiTE!",
@@ -74,27 +84,32 @@
   "♪15": {
    "title": "行くぜっ!怪盗少女",
    "artist": "ももいろクローバーZ",
-   "uri": "spotify:track:7H6LXMHH7EFesfQxeBHafZ"
+   "uri": "spotify:track:7H6LXMHH7EFesfQxeBHafZ",
+   "chorus_ms": 51520
   },
   "♪16": {
    "title": "Love so sweet",
    "artist": "嵐",
-   "uri": "spotify:track:10G6iBGzoMi9qXgDV9qyBy"
+   "uri": "spotify:track:10G6iBGzoMi9qXgDV9qyBy",
+   "chorus_ms": 73630
   },
   "♪17": {
    "title": "シンデレラガール",
    "artist": "King & Prince",
-   "uri": "spotify:track:3nqKzoptpnyofFLEkTtd1v"
+   "uri": "spotify:track:3nqKzoptpnyofFLEkTtd1v",
+   "chorus_ms": 74650
   },
   "♪18": {
    "title": "TT",
    "artist": "TWICE",
-   "uri": "spotify:track:0x3fUdLjlYlO35v979kI3q"
+   "uri": "spotify:track:0x3fUdLjlYlO35v979kI3q",
+   "chorus_ms": 75160
   },
   "♪19": {
    "title": "Dynamite",
    "artist": "BTS",
-   "uri": "spotify:track:5QDLhrAOJJdNAmCTJ8xMyW"
+   "uri": "spotify:track:5QDLhrAOJJdNAmCTJ8xMyW",
+   "chorus_ms": 41420
   },
   "♪20": {
    "title": "Snow halation",
@@ -109,17 +124,20 @@
   "♪22": {
    "title": "All I Want for Christmas Is You",
    "artist": "マライア・キャリー",
-   "uri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn"
+   "uri": "spotify:track:0bYg9bo50gSsH3LtXe2SQn",
+   "chorus_ms": 57120
   },
   "♪23": {
    "title": "Last Christmas",
    "artist": "Wham!",
-   "uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78"
+   "uri": "spotify:track:2FRnf9qhLbvw8fu4IBXx78",
+   "chorus_ms": 17980
   },
   "♪24": {
    "title": "クリスマスソング",
    "artist": "back number",
-   "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su"
+   "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su",
+   "chorus_ms": 98720
   },
   "♪25": {
    "title": "白い恋人達",
