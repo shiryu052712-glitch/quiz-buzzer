@@ -129,3 +129,13 @@ html,body{overflow-x:hidden;max-width:100%}
 #host .card{overflow-wrap:anywhere;max-width:100%}
 #host select,#host input,#host textarea,#host img{max-width:100%;min-width:0}
 #host .row>span,#host .row>select{min-width:0}
+/* 運営：出題する問題を選ぶ */
+#hQSelCount{font-weight:700;color:var(--tx)}
+.qsel{margin:6px 0;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.qsel summary{cursor:pointer;font-size:15px}
+.qrow{align-items:flex-start!important;margin:6px 0!important;font-size:14px!important}
+.qrow .qlab{flex:none;min-width:44px;font-weight:800}
+.qrow .qtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hNextRow{flex-wrap:nowrap;margin-top:6px}
+#hNextRow #hNextInfo{margin-top:0;min-width:0}
+.qrow input{flex:none;margin-top:3px}
