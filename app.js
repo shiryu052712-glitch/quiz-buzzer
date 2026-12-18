@@ -58,7 +58,7 @@ document.body.insertAdjacentHTML("afterbegin", `
           <span id="hNavStatus" class="status">待機中</span>
           <button class="pri grow" id="bSlNext">次へ ▶</button>
         </div>
-        <div id="hNextInfo"></div>
+        <div class="row" id="hNextRow"><div id="hNextInfo" class="grow"></div><button class="sm hidden" id="bSkipNext">この問題を飛ばす</button></div>
         <div class="row" style="margin-top:10px">
           <select id="hJump" class="grow" style="min-width:0"></select>
           <button class="sm" id="bSlReplay">アニメ再生</button>
@@ -74,6 +74,11 @@ document.body.insertAdjacentHTML("afterbegin", `
           <label class="chk"><input type="checkbox" id="hShowScore" checked>チーム得点</label>
           <label class="chk"><input type="checkbox" id="hPop" checked>押した順を隣に出さない時は、押されたら右下に小さく表示</label>
           <p class="mut pc-only" style="margin-bottom:0">パソコンでは → / スペース / PageDown で次、← / PageUp で前（プレゼン用リモコンも使えます）。</p>
+        </details>
+        <details id="hQSel" style="margin-top:10px">
+          <summary class="mut">出題する問題を選ぶ（当日の調整） <span id="hQSelCount"></span></summary>
+          <p class="mut" style="margin:8px 0">チェックを外した問題は「次へ／前」で飛ばします（問題・ヒント・こたえごと）。すべての運営画面で共有され、あとから戻せます。</p>
+          <div id="hQSelList"></div>
         </details>
       </div>
     </div>
@@ -415,6 +420,16 @@ async function loadSlides(){
   });
   return SLIDES;
 }
+/* 当日の調整：出題しない問題（rooms/<room>/slide/skip に {問題のキー: true}）。
+   キーは「コーナー名 + ラベル」（例「ユニバ知識クイズ Q3」）なので、スライドの枚数が変わってもずれない。 */
+const qKey = i => QLABEL[i] ? QLABEL[i].replace(/[.#$\[\]\/]/g, "_") : null;
+const isSkipped = i => { const k = qKey(i); return !!(k && S.slide?.skip?.[k]); };
+/* 飛ばす問題を除いて、dir 方向の次のスライド */
+function stepFrom(i, dir){
+  let j = i + dir;
+  while (SLIDES?.[j] && isSkipped(j)) j += dir;
+  return SLIDES?.[j] ? j : -1;
+}
 const animMs = s => s?.frames ? (s.frames.length-2)*s.step_ms + s.fade_ms : 0;  // 最後の文字が出きるまで
 /* 画像の先読み：一度読み込んでデコードした画像を持っておき、切り替えを待たせない */
 const IMG = new Map();
@@ -583,17 +598,23 @@ function startHost(){
     let cur = null, openTimer = null;
     const DISP0 = {view:"slide", buzz:true, score:true, pop:true};
     const disp = () => ({...DISP0, ...(S.slide?.disp||{})});
-    $("hJump").innerHTML = list.map((s,i)=>`<option value="${i}">${i+1}. ${s.kind==="question"?"【問題】":s.kind==="answer"?"【こたえ】":s.kind==="hint"?"【ヒント】":""}${esc(s.text)}</option>`).join("");
+    const jumpHtml = () => list.map((s,i)=>`<option value="${i}">${i+1}. ${isSkipped(i)?"（出さない）":""}${s.kind==="question"?"【問題】":s.kind==="answer"?"【こたえ】":s.kind==="hint"?"【ヒント】":""}${esc(s.text)}</option>`).join("");
+    let jumpDrawn = null;
     const paint = () => {
       if (cur == null) return;
-      const s = list[cur], nx = list[cur+1];
+      const s = list[cur], nxi = stepFrom(cur, 1), nx = list[nxi];
       stage.show(cur, `${cur}:${S.slide?.at||0}`);
       $("hSlNo").textContent = `${cur+1} / ${list.length}`;
       const k = $("hSlKind"); k.className = "kind " + s.kind;
       k.textContent = {question:"問題（受付）", answer:"こたえ（締切）", hint:"ヒント", other:""}[s.kind];
+      const jh = jumpHtml(); if (jh !== jumpDrawn && document.activeElement !== $("hJump")){ jumpDrawn = jh; $("hJump").innerHTML = jh; }
       if (document.activeElement !== $("hJump")) $("hJump").value = String(cur);
       $("hNextInfo").textContent = nx ? `次：${nx.kind==="question"?"【問題】":nx.kind==="answer"?"【こたえ】":""}${nx.text}` : "次：（最後のスライドです）";
-      $("bSlPrev").disabled = cur <= 0; $("bSlNext").disabled = cur >= list.length-1;
+      // 次が新しい問題なら、その場で飛ばせるボタンを出す
+      $("bSkipNext").classList.toggle("hidden", !(nx && nx.kind === "question" && QOF[nxi] !== QOF[cur]));
+      $("bSkipNext").dataset.i = nxi;
+      if (isSkipped(cur)) k.textContent += "（出題しない設定）";
+      $("bSlPrev").disabled = stepFrom(cur, -1) < 0; $("bSlNext").disabled = nxi < 0;
     };
     function go(i, dir){
       if (i < 0 || i >= list.length) return;
@@ -616,7 +637,7 @@ function startHost(){
     }
     // ボタンを押した後にフォーカスが残ると、スペースキーでそのボタンが押されてしまうので外す
     document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTimeout(()=>b.blur(), 0); });
-    $("bSlNext").onclick = () => go(cur+1, 1);
+    $("bSlNext").onclick = () => go(stepFrom(cur, 1), 1);
     /* 正解（○）で、問題（ヒント）スライドから次のこたえスライドへ進む */
     okNext = () => {
       if (!$("hOkNext").checked || cur == null) return;
@@ -626,9 +647,45 @@ function startHost(){
       if (ans < 0) return;
       setTimeout(() => go(ans, 1), 600);   // ○の効果音を少し聞かせてから
     };
-    $("bSlPrev").onclick = () => go(cur-1, -1);
+    $("bSlPrev").onclick = () => go(stepFrom(cur, -1), -1);
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
     $("bSlReplay").onclick = () => DB.update(R("slide"), {at:Date.now()});
+
+    /* ---- 出題する問題を選ぶ（当日の調整） ---- */
+    const body = t => (t||"").split(" / ").slice(2).join(" ");   // 「Q3 / コーナー名 / 本文」の本文
+    const units = list.map((sl,i) => {
+      if (sl.kind !== "question" || (i > 0 && QOF[i-1] === QOF[i])) return null;
+      const ans = list.find((x,k) => k > i && x.kind === "answer" && QOF[k] === QOF[i]);
+      const q = body(sl.text);
+      return {i, key:qKey(i), label:sl.label, stage:(sl.stage||"").replace(/[\s　]*★.*$/,""), hard:/★/.test(sl.stage||""),
+              q: sl.frames || /この曲は/.test(q) ? "" : q, a: body(ans?.text)};
+    }).filter(Boolean);
+    units.forEach((u,n) => { if (u.label === "BOSS" && n) u.stage = units[n-1].stage; });   // ラストの「あの人」は名前当ての中に
+    const openStages = new Set();
+    const setSkip = (key, off) => off ? DB.set(R(`slide/skip/${key}`), true) : DB.remove(R(`slide/skip/${key}`));
+    let selDrawn = "";
+    function drawSel(){
+      const skip = S.slide?.skip || {};
+      const st = JSON.stringify(skip);
+      const on = units.filter(u => !skip[u.key]).length;
+      $("hQSelCount").textContent = `出題 ${on} / ${units.length} 問`;
+      if (st === selDrawn) return; selDrawn = st;
+      const stages = [...new Set(units.map(u => u.stage))];
+      $("hQSelList").innerHTML = stages.map(stg => {
+        const us = units.filter(u => u.stage === stg), n = us.filter(u => !skip[u.key]).length;
+        return `<details class="qsel" data-stg="${esc(stg)}"${openStages.has(stg) ? " open" : ""}><summary><b>${esc(stg)}</b>　<span class="mut">${n} / ${us.length} 問</span></summary>
+          <div class="row" style="margin:6px 0"><button class="sm" data-qall="${esc(stg)}" data-on="1">全部出す</button><button class="sm" data-qall="${esc(stg)}" data-on="0">全部外す</button></div>
+          ${us.map(u => `<label class="chk qrow"><input type="checkbox" data-qkey="${esc(u.key)}"${skip[u.key] ? "" : " checked"}>
+            <span class="qlab">${esc(u.label)}${u.hard ? "★" : ""}</span><span class="qtx">${esc(u.a)}${u.q ? `<span class="mut">　${esc(u.q)}</span>` : ""}</span></label>`).join("")}</details>`;
+      }).join("");
+    }
+    $("hQSelList").addEventListener("toggle", e => { const d = e.target; if (d.dataset?.stg != null) d.open ? openStages.add(d.dataset.stg) : openStages.delete(d.dataset.stg); }, true);
+    $("hQSelList").onchange = e => { const c = e.target.closest("[data-qkey]"); if (c) setSkip(c.dataset.qkey, !c.checked); };
+    $("hQSelList").onclick = e => {
+      const b = e.target.closest("[data-qall]"); if (!b) return;
+      units.filter(u => u.stage === b.dataset.qall).forEach(u => setSkip(u.key, b.dataset.on !== "1"));
+    };
+    $("bSkipNext").onclick = () => { const k = qKey(Number($("bSkipNext").dataset.i)); if (k) setSkip(k, true); };
     const saveDisp = () => DB.set(R("slide/disp"), {view:$("hView").value, buzz:$("hShowBuzz").checked, score:$("hShowScore").checked, pop:$("hPop").checked});
     ["hView","hShowBuzz","hShowScore","hPop"].forEach(id => $(id).onchange = saveDisp);
     const OKN_KEY = "buzz-ok-next"; $("hOkNext").checked = localStorage.getItem(OKN_KEY) !== "0";
@@ -637,15 +694,15 @@ function startHost(){
     $("hAuto").onchange = () => localStorage.setItem(AUTO_KEY, $("hAuto").checked ? "1" : "0");
     document.addEventListener("keydown", e => {
       if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); go(cur+1, 1); }
-      else if (["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); go(cur-1, -1); }
+      if (["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); go(stepFrom(cur, 1), 1); }
+      else if (["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); go(stepFrom(cur, -1), -1); }
     });
     DB.on(R("slide"), v => {
       S.slide = v || {i:0, at:0};
       cur = Math.min(Math.max(0, S.slide.i||0), list.length-1);
       const d = disp();
       $("hView").value = d.view; $("hShowBuzz").checked = !!d.buzz; $("hShowScore").checked = !!d.score; $("hPop").checked = !!d.pop;
-      paint();
+      paint(); drawSel();
       window.SPOTIFY?.slide(cur);
     });
   });
