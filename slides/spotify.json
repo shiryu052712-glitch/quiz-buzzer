@@ -196,27 +196,32 @@
   "♪33": {
    "title": "ベテルギウス",
    "artist": "優里",
-   "uri": "spotify:track:4JK1kDUdH9RTBQrrSO1QfR"
+   "uri": "spotify:track:4JK1kDUdH9RTBQrrSO1QfR",
+   "chorus_ms": 43200
   },
   "♪34": {
    "title": "ケセラセラ",
    "artist": "Mrs. GREEN APPLE",
-   "uri": "spotify:track:7LFmbnj5NNdsNFTQgW4lGI"
+   "uri": "spotify:track:7LFmbnj5NNdsNFTQgW4lGI",
+   "chorus_ms": 67560
   },
   "♪35": {
    "title": "SPECIALZ",
    "artist": "King Gnu",
-   "uri": "spotify:track:5oQpH1uuZte4axR411rIlN"
+   "uri": "spotify:track:5oQpH1uuZte4axR411rIlN",
+   "chorus_ms": 19120
   },
   "♪36": {
    "title": "Subtitle",
    "artist": "Official髭男dism",
-   "uri": "spotify:track:5ZkHkXPHrIM8K5twCe78i9"
+   "uri": "spotify:track:5ZkHkXPHrIM8K5twCe78i9",
+   "chorus_ms": 68410
   },
   "♪37": {
    "title": "ミックスナッツ",
    "artist": "Official髭男dism",
-   "uri": "spotify:track:4JAAPHvBxmRsSXeu9gVdxc"
+   "uri": "spotify:track:4JAAPHvBxmRsSXeu9gVdxc",
+   "chorus_ms": 56940
   },
   "♪38": {
    "title": "Yes! 東京",
@@ -226,12 +231,14 @@
   "♪39": {
    "title": "しわあわせ",
    "artist": "Vaundy",
-   "uri": "spotify:track:4GvJskA0Jn4NorP2YWxuaf"
+   "uri": "spotify:track:4GvJskA0Jn4NorP2YWxuaf",
+   "chorus_ms": 47820
   },
   "♪40": {
    "title": "結び",
    "artist": "Ayumu Imazu",
-   "uri": "spotify:track:2j0mQg77Ivev2aIksyiiqc"
+   "uri": "spotify:track:2j0mQg77Ivev2aIksyiiqc",
+   "chorus_ms": 44600
   }
  }
 }

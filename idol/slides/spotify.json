@@ -157,17 +157,20 @@
   "♪28": {
    "title": "フルーツバスケット",
    "artist": "FRUITS ZIPPER",
-   "uri": "spotify:track:3g1ybLuXM0DpbiVe6mvWzn"
+   "uri": "spotify:track:3g1ybLuXM0DpbiVe6mvWzn",
+   "chorus_ms": 54200
   },
   "♪29": {
    "title": "君の名は希望",
    "artist": "乃木坂46",
-   "uri": "spotify:track:7laS9tE1cqcPOwVHbDhHIe"
+   "uri": "spotify:track:7laS9tE1cqcPOwVHbDhHIe",
+   "chorus_ms": 84970
   },
   "♪30": {
    "title": "いつかのメリークリスマス",
    "artist": "B'z",
-   "uri": "spotify:track:3Ro8jrbsWu0VSk1odLLYuo"
+   "uri": "spotify:track:3Ro8jrbsWu0VSk1odLLYuo",
+   "chorus_ms": 75980
   },
   "♪31": {
    "title": "Yes! 東京",
@@ -177,22 +180,26 @@
   "♪32": {
    "title": "しわあわせ",
    "artist": "Vaundy",
-   "uri": "spotify:track:4GvJskA0Jn4NorP2YWxuaf"
+   "uri": "spotify:track:4GvJskA0Jn4NorP2YWxuaf",
+   "chorus_ms": 47820
   },
   "♪33": {
    "title": "ほんまやで☆なんでやねん☆しらんけど",
    "artist": "モナキ",
-   "uri": "spotify:track:4ufk3YG63bwSLIqZ8vdgFx"
+   "uri": "spotify:track:4ufk3YG63bwSLIqZ8vdgFx",
+   "chorus_ms": 49590
   },
   "♪34": {
    "title": "超最強",
    "artist": "超ときめき♡宣伝部",
-   "uri": "spotify:track:3JhFppgZ0ed5RTm4xT5vJH"
+   "uri": "spotify:track:3JhFppgZ0ed5RTm4xT5vJH",
+   "chorus_ms": 48090
   },
   "♪35": {
    "title": "モブノデレラ",
    "artist": "≠ME",
-   "uri": "spotify:track:5qdTi6i3G7iM0PbwuqqkTT"
+   "uri": "spotify:track:5qdTi6i3G7iM0PbwuqqkTT",
+   "chorus_ms": 63510
   },
   "♪36": {
    "title": "愛♡スクリ～ム！",
@@ -202,22 +209,26 @@
   "♪37": {
    "title": "結び",
    "artist": "Ayumu Imazu",
-   "uri": "spotify:track:2j0mQg77Ivev2aIksyiiqc"
+   "uri": "spotify:track:2j0mQg77Ivev2aIksyiiqc",
+   "chorus_ms": 44600
   },
   "♪38": {
    "title": "ブルーアンバー",
    "artist": "back number",
-   "uri": "spotify:track:35MeePbBnryubkVG0v8GbI"
+   "uri": "spotify:track:35MeePbBnryubkVG0v8GbI",
+   "chorus_ms": 49630
   },
   "♪39": {
    "title": "好きすぎて滅！",
    "artist": "M!LK",
-   "uri": "spotify:track:0vDqNzQqEhl7boeRS3Joli"
+   "uri": "spotify:track:0vDqNzQqEhl7boeRS3Joli",
+   "chorus_ms": 58850
   },
   "♪40": {
    "title": "運命さがし",
    "artist": "マカロニえんぴつ",
-   "uri": "spotify:track:76lukrvGiAM7GBcjE4Gx4h"
+   "uri": "spotify:track:76lukrvGiAM7GBcjE4Gx4h",
+   "chorus_ms": 69560
   }
  }
 }
