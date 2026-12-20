@@ -158,3 +158,9 @@ html,body{overflow-x:hidden;max-width:100%}
 #hNextRow{flex-wrap:nowrap;margin-top:6px}
 #hNextRow #hNextInfo{margin-top:0;min-width:0}
 .qrow input{flex:none;margin-top:3px}
+/* プロジェクター：問題文を1文字ずつ */
+#sStageBox{position:relative}
+.qtype{position:absolute;display:none;align-items:center;justify-content:center;text-align:center;font-family:var(--qfont, "Noto Sans JP", sans-serif);font-weight:700;line-height:1.2;pointer-events:none}
+.qtype.show{display:flex}
+.qtype span{opacity:0;transition:opacity 90ms linear}
+.qtype span.on{opacity:1}
