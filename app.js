@@ -451,14 +451,37 @@ function preloadAll(files){
   const pump = () => { while (run < 4 && q.length){ run++; fetchImg(q.shift()).then(()=>{ run--; pump(); }); } };
   pump();
 }
-const slideFiles = (s, thumb) => thumb ? ["t/" + s.img] : (s.frames || [s.img]);
+const slideFiles = (s, thumb) => thumb ? ["t/" + s.img] : s.qtext ? [s.qtext.bg, s.img] : (s.frames || [s.img]);
 function orderFrom(i, thumb){
   const out = [];
   for (let d = 0; d < SLIDES.length; d++){ for (const j of d ? [i+d, i-d] : [i]) if (SLIDES[j]) out.push(...slideFiles(SLIDES[j], thumb)); }
   return out;
 }
+/* 問題文を1文字ずつ出す（プロジェクター）。export_slides.py が出す qtext＝問題文の位置・大きさと、文字なしの背景画像 */
+const TYPE_MS = 120;
+function makeTyper(box){
+  const ov = document.createElement("div"); ov.className = "qtype"; box.appendChild(ov);
+  let q = null, spans = [], n = 0, timer = null, paused = false;
+  const fit = () => {
+    if (!q) return;
+    const W = box.clientWidth, H = box.clientHeight, w = Math.min(W, H*16/9), h = w*9/16;
+    const l = (W-w)/2, t = (H-h)/2;
+    Object.assign(ov.style, {left:`${l + q.x*w}px`, top:`${t + q.y*h}px`, width:`${q.w*w}px`, height:`${q.h*h}px`, fontSize:`${q.pt*w/720}px`, color:q.color});
+  };
+  window.addEventListener("resize", fit);
+  const tick = () => { timer = null; if (paused || !q || n >= spans.length) return; spans[n++].classList.add("on"); timer = setTimeout(tick, TYPE_MS); };
+  return {
+    start(qt){ this.clear(); q = qt; fit();
+      ov.innerHTML = `<div class="qin">${[...qt.text].map(c => c === "\n" ? "<br>" : `<span>${esc(c)}</span>`).join("")}</div>`;
+      spans = [...ov.querySelectorAll("span")]; n = 0; ov.classList.add("show"); if (!paused) timer = setTimeout(tick, 200); },
+    clear(){ clearTimeout(timer); timer = null; q = null; spans = []; ov.classList.remove("show"); ov.innerHTML = ""; },
+    /* 誰かが押したら止める（✕で受付が再開されたら続きから） */
+    pause(p){ if (p === paused) return; paused = p; if (!p && q && !timer) timer = setTimeout(tick, TYPE_MS); else if (p){ clearTimeout(timer); timer = null; } },
+  };
+}
 function makeStage(box, thumb=false){
   const st = document.createElement("div"); st.className = "spStage"; box.appendChild(st);
+  const typer = thumb ? null : makeTyper(box);
   let timers = [], key = null, gen = 0;
   const layer = (f, fade, g) => fetchImg(f).then(() => {
     if (g !== gen) return;               // もう別のスライドに進んでいる
@@ -475,7 +498,10 @@ function makeStage(box, thumb=false){
       const g = ++gen;
       timers.forEach(clearTimeout); timers = [];
       const s = SLIDES[i];
-      if (s.frames && animate && !thumb){
+      typer?.clear();
+      if (s.qtext && animate && typer){
+        layer(s.qtext.bg, 0, g).then(() => { if (g === gen) typer.start(s.qtext); });
+      } else if (s.frames && animate && !thumb){
         // 文字なしの画面を出してから、1文字ずつフェードイン（画像は先に全部読んでおく）
         Promise.all(s.frames.map(fetchImg)).then(()=>{
           if (g !== gen) return;
@@ -484,8 +510,10 @@ function makeStage(box, thumb=false){
         });
       } else layer(slideFiles(s, thumb)[slideFiles(s, thumb).length-1], 0, g);
       if (!this.started){ this.started = true; preloadAll(orderFrom(i, thumb)); }
+      if (s.qtext && typer) fetchImg(s.qtext.bg);
       else for (const j of [i+1, i+2]) if (SLIDES[j]) slideFiles(SLIDES[j], thumb).forEach(fetchImg);
-    }
+    },
+    pause(p){ typer?.pause(p); },
   };
 }
 const qText = () => S.state?.label || `第 ${S.state?.round || 1} 問`;
@@ -853,6 +881,7 @@ function startScreen(){
     $("sSlideView").classList.toggle("withScore", !!d.score);
     $("sSlideView").classList.toggle("pop", !d.buzz && !!d.pop);
     stage.show(sl.i||0, `${sl.i||0}:${sl.at||0}`);
+    stage.pause(buzzOrder().some(b => !S.judge?.[b.pid]));   // 押されたら問題文の表示を止める
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
     setStatus($("sStatus2"));
     renderBuzzList($("sBuzz2"), false);
