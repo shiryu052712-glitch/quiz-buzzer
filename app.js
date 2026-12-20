@@ -176,12 +176,15 @@ document.body.insertAdjacentHTML("afterbegin", `
   <div class="scrBrand">${esc(BRAND)}</div>
   <button class="sm" id="sSound">🔇 音OFF</button>
   <div id="sSlideView" class="hidden">
-    <div id="sStageBox"></div>
-    <aside id="sSide">
-      <div class="row" style="justify-content:space-between"><b id="sQ2" style="font-size:20px"></b><span id="sStatus2" class="status" style="font-size:20px;padding:6px 16px">待機中</span></div>
-      <div id="sSideBuzz"><h2>押した順</h2><div id="sBuzz2"></div></div>
-      <div id="sSideScore"><h2>チーム得点</h2><div id="sScore2"></div></div>
-    </aside>
+    <div id="sMain">
+      <div id="sStageBox"></div>
+      <aside id="sSide">
+        <div id="sSideHd"><b id="sQ2"></b><span id="sStatus2" class="status">待機中</span></div>
+        <div id="sSideBuzz"><h2>押した順</h2><div id="sBuzz2"></div></div>
+      </aside>
+    </div>
+    <!-- チーム得点はスライドの下に横並びで大きく -->
+    <div id="sSideScore"><div id="sScore2"></div></div>
     <div id="sOverlay"><div id="sBuzz3"></div></div>
   </div>
   <div class="row" style="justify-content:space-between">
@@ -846,7 +849,8 @@ function startScreen(){
     const sl = S.slide || {i:0, at:0};
     const d = {view:"slide", buzz:true, score:true, pop:true, ...(sl.disp||{})};
     show("sSlideView", d.view !== "board");
-    show("sSide", d.buzz || d.score); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
+    show("sSide", !!d.buzz); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
+    $("sSlideView").classList.toggle("withScore", !!d.score);
     $("sSlideView").classList.toggle("pop", !d.buzz && !!d.pop);
     stage.show(sl.i||0, `${sl.i||0}:${sl.at||0}`);
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
@@ -854,6 +858,7 @@ function startScreen(){
     renderBuzzList($("sBuzz2"), false);
     [...$("sBuzz2").children].slice(5).forEach(n=>n.remove());
     renderScoreList($("sScore2"), true);
+    $("sScore2").querySelectorAll(".team").forEach(t => t.style.setProperty("--tc", t.querySelector(".sw")?.style.background || ""));
     renderBuzzList($("sBuzz3"), false);
     [...$("sBuzz3").children].slice(3).forEach(n=>n.remove());
     $("sOverlay").classList.toggle("has", Object.keys(S.buzzes||{}).length > 0);

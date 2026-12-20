@@ -87,15 +87,34 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 #hNextInfo{font-size:13px;color:var(--mut);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--chip)}
 .kind.question{background:var(--ng);color:#fff}.kind.answer{background:var(--ok);color:#06240f}.kind.hint{background:var(--acc);color:#111}
-#sSlideView{position:fixed;inset:0;z-index:5;background:#000;display:flex}
+#sSlideView{position:fixed;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;--barH:0vh}
+#sSlideView.withScore{--barH:17vh}
+#sMain{flex:1;min-height:0;display:flex}
 #sStageBox{flex:1;min-width:0;height:100%}
-#sSide{width:340px;flex:none;background:var(--bg);padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
-#sSide h2{margin:8px 0 4px}
-#sSide .buzz{padding:6px 8px;margin-bottom:4px}
-#sSide .buzz .nm{font-size:20px}
-#sSide .buzz .rank{font-size:20px;width:28px}
-#sSide .team{padding:4px 0;font-size:16px}
-#sSide .team .pts{font-size:22px;min-width:50px}
+/* 押した順：スライドの右の余り（16:9のスライドの横）を使って大きく */
+#sSide{padding-left:1vw!important;width:max(19.5vw, calc(100vw - (100vh - var(--barH)) * 16 / 9));flex:none;background:var(--bg);padding:1.6vh 1.4vw;overflow:hidden;display:flex;flex-direction:column;gap:1vh}
+#sSideHd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#sSideHd b{font-size:3vh}
+#sSideHd .status{font-size:2.6vh;padding:.6vh 1.4vw}
+#sSide h2{margin:.6vh 0;font-size:2.8vh}
+#sSide .buzz{gap:.8vw;padding:1.2vh .8vw;margin-bottom:1vh;border-width:4px}
+#sSide .buzz .nm{font-size:4.4vh;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sSide .buzz .grow{min-width:0}
+#sSide .buzz .rank{font-size:4.2vh;width:3.4vh;flex:none}
+#sSide .buzz .mut{font-size:2.4vh}
+#sSide .buzz .sw{width:1.8vh;height:4vh;border-radius:4px;margin-right:.4vw}
+#sSide .buzz .mark{font-size:5vh}
+#sSide .buzz.first{background:color-mix(in srgb, var(--acc) 22%, var(--well))}
+#sSide p.mut{font-size:3vh}
+/* チーム得点：スライドの下に横並び */
+#sSideScore{height:var(--barH);flex:none;background:var(--bg);padding:1.2vh 1.2vw;display:flex}
+#sScore2{flex:1;display:flex;gap:1.2vw;min-width:0}
+#sScore2 .team{flex:1;min-width:0;display:flex;align-items:center;gap:1vw;padding:0 1.4vw;border:0;border-radius:14px;background:var(--well);border-bottom:1vh solid var(--tc, var(--line))}
+#sScore2 .team>.mut{font-size:2.4vh;width:auto!important;flex:none}
+#sScore2 .team .sw{width:3.4vh;height:3.4vh;border-radius:8px;flex:none}
+#sScore2 .team .grow{min-width:0;font-size:3.4vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sScore2 .team .bar{display:none}
+#sScore2 .team .pts{font-size:7.4vh;font-weight:900;min-width:0;line-height:1}
 #sOverlay{position:absolute;right:16px;bottom:16px;width:360px;background:var(--panel);border-radius:14px;padding:10px;display:none}
 #sSlideView.pop #sOverlay.has{display:block}
 #sOverlay .buzz .nm{font-size:22px}
