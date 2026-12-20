@@ -1,5 +1,5 @@
 {
- "count": 250,
+ "count": 258,
  "slides": [
   {
    "n": 1,
@@ -1934,14 +1934,78 @@
   {
    "n": 211,
    "img": "s211.webp",
+   "kind": "question",
+   "label": "♪37",
+   "stage": "イントロクイズ",
+   "text": "♪37 / イントロクイズ / ♪ / 第37曲　この曲は？"
+  },
+  {
+   "n": 212,
+   "img": "s212.webp",
+   "kind": "answer",
+   "label": "♪37",
+   "stage": "こたえ",
+   "text": "♪37 / こたえ / 結び / Ayumu Imazu"
+  },
+  {
+   "n": 213,
+   "img": "s213.webp",
+   "kind": "question",
+   "label": "♪38",
+   "stage": "イントロクイズ",
+   "text": "♪38 / イントロクイズ / ♪ / 第38曲　この曲は？"
+  },
+  {
+   "n": 214,
+   "img": "s214.webp",
+   "kind": "answer",
+   "label": "♪38",
+   "stage": "こたえ",
+   "text": "♪38 / こたえ / ブルーアンバー / back number"
+  },
+  {
+   "n": 215,
+   "img": "s215.webp",
+   "kind": "question",
+   "label": "♪39",
+   "stage": "イントロクイズ",
+   "text": "♪39 / イントロクイズ / ♪ / 第39曲　この曲は？"
+  },
+  {
+   "n": 216,
+   "img": "s216.webp",
+   "kind": "answer",
+   "label": "♪39",
+   "stage": "こたえ",
+   "text": "♪39 / こたえ / 好きすぎて滅！ / M!LK"
+  },
+  {
+   "n": 217,
+   "img": "s217.webp",
+   "kind": "question",
+   "label": "♪40",
+   "stage": "イントロクイズ",
+   "text": "♪40 / イントロクイズ / ♪ / 第40曲　この曲は？"
+  },
+  {
+   "n": 218,
+   "img": "s218.webp",
+   "kind": "answer",
+   "label": "♪40",
+   "stage": "こたえ",
+   "text": "♪40 / こたえ / 運命さがし / マカロニえんぴつ"
+  },
+  {
+   "n": 219,
+   "img": "s219.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "STAGE 5 / クリスマスクイズ / メリークリスマス！ クリスマスの豆知識クイズです。"
   },
   {
-   "n": 212,
-   "img": "s212.webp",
+   "n": 220,
+   "img": "s220.webp",
    "kind": "question",
    "label": "Q1",
    "stage": "クリスマスクイズ",
@@ -1949,16 +2013,16 @@
    "read": "「クリスマスイブ」の「イブ」の意味は？"
   },
   {
-   "n": 213,
-   "img": "s213.webp",
+   "n": 221,
+   "img": "s221.webp",
    "kind": "answer",
    "label": "Q1",
    "stage": "こたえ",
    "text": "Q1 / こたえ / 夜 / evening＝前の晩"
   },
   {
-   "n": 214,
-   "img": "s214.webp",
+   "n": 222,
+   "img": "s222.webp",
    "kind": "question",
    "label": "Q2",
    "stage": "クリスマスクイズ",
@@ -1966,16 +2030,16 @@
    "read": "「Xmas」の「X」は誰をあらわす？"
   },
   {
-   "n": 215,
-   "img": "s215.webp",
+   "n": 223,
+   "img": "s223.webp",
    "kind": "answer",
    "label": "Q2",
    "stage": "こたえ",
    "text": "Q2 / こたえ / キリスト / ギリシャ文字の頭文字"
   },
   {
-   "n": 216,
-   "img": "s216.webp",
+   "n": 224,
+   "img": "s224.webp",
    "kind": "question",
    "label": "Q3",
    "stage": "クリスマスクイズ",
@@ -1983,16 +2047,16 @@
    "read": "「ジングルベル」の「ジングル」は何が鳴る音？"
   },
   {
-   "n": 217,
-   "img": "s217.webp",
+   "n": 225,
+   "img": "s225.webp",
    "kind": "answer",
    "label": "Q3",
    "stage": "こたえ",
    "text": "Q3 / こたえ / 鈴"
   },
   {
-   "n": 218,
-   "img": "s218.webp",
+   "n": 226,
+   "img": "s226.webp",
    "kind": "question",
    "label": "Q4",
    "stage": "クリスマスクイズ",
@@ -2000,16 +2064,16 @@
    "read": "サンタのソリを引くトナカイのうち、赤い鼻で有名なのは？"
   },
   {
-   "n": 219,
-   "img": "s219.webp",
+   "n": 227,
+   "img": "s227.webp",
    "kind": "answer",
    "label": "Q4",
    "stage": "こたえ",
    "text": "Q4 / こたえ / ルドルフ"
   },
   {
-   "n": 220,
-   "img": "s220.webp",
+   "n": 228,
+   "img": "s228.webp",
    "kind": "question",
    "label": "Q5",
    "stage": "クリスマスクイズ",
@@ -2017,16 +2081,16 @@
    "read": "サンタクロースのモデルといわれる4世紀の聖人は？"
   },
   {
-   "n": 221,
-   "img": "s221.webp",
+   "n": 229,
+   "img": "s229.webp",
    "kind": "answer",
    "label": "Q5",
    "stage": "こたえ",
    "text": "Q5 / こたえ / 聖ニコラウス / セント・ニコラス"
   },
   {
-   "n": 222,
-   "img": "s222.webp",
+   "n": 230,
+   "img": "s230.webp",
    "kind": "question",
    "label": "Q6",
    "stage": "クリスマスクイズ",
@@ -2034,16 +2098,16 @@
    "read": "ポインセチアの赤い部分は花びらではありません。では何？"
   },
   {
-   "n": 223,
-   "img": "s223.webp",
+   "n": 231,
+   "img": "s231.webp",
    "kind": "answer",
    "label": "Q6",
    "stage": "こたえ",
    "text": "Q6 / こたえ / 葉 / 苞（ほう）という葉の一種"
   },
   {
-   "n": 224,
-   "img": "s224.webp",
+   "n": 232,
+   "img": "s232.webp",
    "kind": "question",
    "label": "Q7",
    "stage": "クリスマスクイズ",
@@ -2051,16 +2115,16 @@
    "read": "日本で「クリスマスにチキン」を広めたといわれるファストフードのチェーンは？"
   },
   {
-   "n": 225,
-   "img": "s225.webp",
+   "n": 233,
+   "img": "s233.webp",
    "kind": "answer",
    "label": "Q7",
    "stage": "こたえ",
    "text": "Q7 / こたえ / ケンタッキー / ケンタッキー・フライド・チキン"
   },
   {
-   "n": 226,
-   "img": "s226.webp",
+   "n": 234,
+   "img": "s234.webp",
    "kind": "question",
    "label": "Q8",
    "stage": "クリスマスクイズ",
@@ -2068,16 +2132,16 @@
    "read": "南半球のオーストラリアでは、クリスマスはどの季節？"
   },
   {
-   "n": 227,
-   "img": "s227.webp",
+   "n": 235,
+   "img": "s235.webp",
    "kind": "answer",
    "label": "Q8",
    "stage": "こたえ",
    "text": "Q8 / こたえ / 夏"
   },
   {
-   "n": 228,
-   "img": "s228.webp",
+   "n": 236,
+   "img": "s236.webp",
    "kind": "question",
    "label": "Q9",
    "stage": "クリスマスクイズ",
@@ -2085,16 +2149,16 @@
    "read": "サンタのソリを引くトナカイは、ルドルフを入れて何頭？"
   },
   {
-   "n": 229,
-   "img": "s229.webp",
+   "n": 237,
+   "img": "s237.webp",
    "kind": "answer",
    "label": "Q9",
    "stage": "こたえ",
    "text": "Q9 / こたえ / 9頭 / ダッシャー、ダンサーなど8頭＋ルドルフ"
   },
   {
-   "n": 230,
-   "img": "s230.webp",
+   "n": 238,
+   "img": "s238.webp",
    "kind": "question",
    "label": "Q10",
    "stage": "クリスマスクイズ",
@@ -2102,16 +2166,16 @@
    "read": "「サンタクロース村」がある、フィンランドの都市は？"
   },
   {
-   "n": 231,
-   "img": "s231.webp",
+   "n": 239,
+   "img": "s239.webp",
    "kind": "answer",
    "label": "Q10",
    "stage": "こたえ",
    "text": "Q10 / こたえ / ロヴァニエミ"
   },
   {
-   "n": 232,
-   "img": "s232.webp",
+   "n": 240,
+   "img": "s240.webp",
    "kind": "question",
    "label": "Q11",
    "stage": "クリスマスクイズ",
@@ -2119,16 +2183,16 @@
    "read": "ドイツのクリスマスの定番。ドライフルーツが入った、粉砂糖がかかったパンを何という？"
   },
   {
-   "n": 233,
-   "img": "s233.webp",
+   "n": 241,
+   "img": "s241.webp",
    "kind": "answer",
    "label": "Q11",
    "stage": "こたえ",
    "text": "Q11 / こたえ / シュトーレン"
   },
   {
-   "n": 234,
-   "img": "s234.webp",
+   "n": 242,
+   "img": "s242.webp",
    "kind": "question",
    "label": "Q12",
    "stage": "クリスマスクイズ",
@@ -2136,24 +2200,24 @@
    "read": "トナカイを英語でいうと？"
   },
   {
-   "n": 235,
-   "img": "s235.webp",
+   "n": 243,
+   "img": "s243.webp",
    "kind": "answer",
    "label": "Q12",
    "stage": "こたえ",
    "text": "Q12 / こたえ / レインディア / reindeer"
   },
   {
-   "n": 236,
-   "img": "s236.webp",
+   "n": 244,
+   "img": "s244.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "FINAL / 得点2倍ファイナル / ここから正解で得点2倍！ ただし、お手つきは減点です。"
   },
   {
-   "n": 237,
-   "img": "s237.webp",
+   "n": 245,
+   "img": "s245.webp",
    "kind": "question",
    "label": "F1",
    "stage": "ファイナル（得点2倍）",
@@ -2161,16 +2225,16 @@
    "read": "【アイドル】CANDY TUNEの愛称は？"
   },
   {
-   "n": 238,
-   "img": "s238.webp",
+   "n": 246,
+   "img": "s246.webp",
    "kind": "answer",
    "label": "F1",
    "stage": "こたえ",
    "text": "F1 / こたえ / きゃんちゅー"
   },
   {
-   "n": 239,
-   "img": "s239.webp",
+   "n": 247,
+   "img": "s247.webp",
    "kind": "question",
    "label": "F2",
    "stage": "ファイナル（得点2倍）",
@@ -2178,16 +2242,16 @@
    "read": "【常識】国会議事堂がある、東京の地名は？"
   },
   {
-   "n": 240,
-   "img": "s240.webp",
+   "n": 248,
+   "img": "s248.webp",
    "kind": "answer",
    "label": "F2",
    "stage": "こたえ",
    "text": "F2 / こたえ / 永田町"
   },
   {
-   "n": 241,
-   "img": "s241.webp",
+   "n": 249,
+   "img": "s249.webp",
    "kind": "question",
    "label": "F3",
    "stage": "ファイナル（得点2倍）",
@@ -2195,16 +2259,16 @@
    "read": "【クリスマス】「きよしこの夜」が生まれた国は？"
   },
   {
-   "n": 242,
-   "img": "s242.webp",
+   "n": 250,
+   "img": "s250.webp",
    "kind": "answer",
    "label": "F3",
    "stage": "こたえ",
    "text": "F3 / こたえ / オーストリア"
   },
   {
-   "n": 243,
-   "img": "s243.webp",
+   "n": 251,
+   "img": "s251.webp",
    "kind": "question",
    "label": "F4",
    "stage": "ファイナル（得点2倍）",
@@ -2212,16 +2276,16 @@
    "read": "【アイドル】指原莉乃が所属していた、福岡を拠点にするAKB48の姉妹グループは？"
   },
   {
-   "n": 244,
-   "img": "s244.webp",
+   "n": 252,
+   "img": "s252.webp",
    "kind": "answer",
    "label": "F4",
    "stage": "こたえ",
    "text": "F4 / こたえ / HKT48"
   },
   {
-   "n": 245,
-   "img": "s245.webp",
+   "n": 253,
+   "img": "s253.webp",
    "kind": "question",
    "label": "F5",
    "stage": "ファイナル（得点2倍）",
@@ -2229,16 +2293,16 @@
    "read": "【クリスマス】切り株の形をした、フランスのクリスマスケーキは？"
   },
   {
-   "n": 246,
-   "img": "s246.webp",
+   "n": 254,
+   "img": "s254.webp",
    "kind": "answer",
    "label": "F5",
    "stage": "こたえ",
    "text": "F5 / こたえ / ブッシュ・ド・ノエル"
   },
   {
-   "n": 247,
-   "img": "s247.webp",
+   "n": 255,
+   "img": "s255.webp",
    "kind": "question",
    "label": "F6",
    "stage": "ファイナル（得点2倍）",
@@ -2246,24 +2310,24 @@
    "read": "【アイドル】KAWAII LAB.を手がける、原宿の芸能事務所の名前は？"
   },
   {
-   "n": 248,
-   "img": "s248.webp",
+   "n": 256,
+   "img": "s256.webp",
    "kind": "answer",
    "label": "F6",
    "stage": "こたえ",
    "text": "F6 / こたえ / アソビシステム"
   },
   {
-   "n": 249,
-   "img": "s249.webp",
+   "n": 257,
+   "img": "s257.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "結果発表"
   },
   {
-   "n": 250,
-   "img": "s250.webp",
+   "n": 258,
+   "img": "s258.webp",
    "kind": "other",
    "label": null,
    "stage": null,
