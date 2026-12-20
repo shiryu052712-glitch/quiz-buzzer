@@ -98,9 +98,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 #sSideHd .status{font-size:2.6vh;padding:.6vh 1.4vw}
 #sSide h2{margin:.6vh 0;font-size:2.8vh}
 #sSide .buzz{gap:.8vw;padding:1.2vh .8vw;margin-bottom:1vh;border-width:4px}
-#sSide .buzz .nm{font-size:4.4vh;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sSide .buzz .nm{font-size:min(4.4vh,2.3vw);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sSide .buzz .grow{min-width:0}
-#sSide .buzz .rank{font-size:4.2vh;width:3.4vh;flex:none}
+#sSide .buzz .rank{font-size:min(4.2vh,2.2vw);width:min(3.4vh,1.8vw);flex:none}
 #sSide .buzz .mut{font-size:2.4vh}
 #sSide .buzz .sw{width:1.8vh;height:4vh;border-radius:4px;margin-right:.4vw}
 #sSide .buzz .mark{font-size:5vh}
@@ -109,12 +109,12 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 /* チーム得点：スライドの下に横並び */
 #sSideScore{height:var(--barH);flex:none;background:var(--bg);padding:1.2vh 1.2vw;display:flex}
 #sScore2{flex:1;display:flex;gap:1.2vw;min-width:0}
-#sScore2 .team{flex:1;min-width:0;display:flex;align-items:center;gap:1vw;padding:0 1.4vw;border:0;border-radius:14px;background:var(--well);border-bottom:1vh solid var(--tc, var(--line))}
-#sScore2 .team>.mut{font-size:2.4vh;width:auto!important;flex:none}
-#sScore2 .team .sw{width:3.4vh;height:3.4vh;border-radius:8px;flex:none}
-#sScore2 .team .grow{min-width:0;font-size:3.4vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sScore2 .team{flex:1;min-width:0;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;column-gap:.8vw;padding:.8vh 1.2vw;border:0;border-radius:14px;background:var(--well);border-bottom:1vh solid var(--tc, var(--line))}
+#sScore2 .team>.mut{font-size:min(2.4vh,1.3vw);width:auto!important}
+#sScore2 .team .sw{width:min(2.6vh,1.4vw);height:min(2.6vh,1.4vw);border-radius:6px}
+#sScore2 .team .grow{min-width:0;font-size:min(3.2vh,1.7vw);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sScore2 .team .bar{display:none}
-#sScore2 .team .pts{font-size:7.4vh;font-weight:900;min-width:0;line-height:1}
+#sScore2 .team .pts{grid-column:1/-1;justify-self:end;font-size:min(7.6vh,4.2vw);font-weight:900;min-width:0;line-height:1}
 #sOverlay{position:absolute;right:16px;bottom:16px;width:360px;background:var(--panel);border-radius:14px;padding:10px;display:none}
 #sSlideView.pop #sOverlay.has{display:block}
 #sOverlay .buzz .nm{font-size:22px}
