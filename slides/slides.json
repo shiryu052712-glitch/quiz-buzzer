@@ -1,5 +1,5 @@
 {
- "count": 275,
+ "count": 281,
  "slides": [
   {
    "n": 1,
@@ -2458,14 +2458,62 @@
   {
    "n": 263,
    "img": "s263.webp",
+   "kind": "question",
+   "label": "♪38",
+   "stage": "イントロクイズ",
+   "text": "♪38 / イントロクイズ / ♪ / 第38曲　この曲は？"
+  },
+  {
+   "n": 264,
+   "img": "s264.webp",
+   "kind": "answer",
+   "label": "♪38",
+   "stage": "こたえ",
+   "text": "♪38 / こたえ / Yes! 東京 / EBiDAN"
+  },
+  {
+   "n": 265,
+   "img": "s265.webp",
+   "kind": "question",
+   "label": "♪39",
+   "stage": "イントロクイズ",
+   "text": "♪39 / イントロクイズ / ♪ / 第39曲　この曲は？"
+  },
+  {
+   "n": 266,
+   "img": "s266.webp",
+   "kind": "answer",
+   "label": "♪39",
+   "stage": "こたえ",
+   "text": "♪39 / こたえ / しわあわせ / Vaundy"
+  },
+  {
+   "n": 267,
+   "img": "s267.webp",
+   "kind": "question",
+   "label": "♪40",
+   "stage": "イントロクイズ",
+   "text": "♪40 / イントロクイズ / ♪ / 第40曲　この曲は？"
+  },
+  {
+   "n": 268,
+   "img": "s268.webp",
+   "kind": "answer",
+   "label": "♪40",
+   "stage": "こたえ",
+   "text": "♪40 / こたえ / 結び / Ayumu Imazu"
+  },
+  {
+   "n": 269,
+   "img": "s269.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "FINAL / 得点2倍ファイナル / ここから正解で得点2倍！ ただし、お手つきは減点です。"
   },
   {
-   "n": 264,
-   "img": "s264.webp",
+   "n": 270,
+   "img": "s270.webp",
    "kind": "question",
    "label": "F1",
    "stage": "ファイナル（得点2倍）",
@@ -2473,16 +2521,16 @@
    "read": "USJの開業日は2001年3月何日？"
   },
   {
-   "n": 265,
-   "img": "s265.webp",
+   "n": 271,
+   "img": "s271.webp",
    "kind": "answer",
    "label": "F1",
    "stage": "こたえ",
    "text": "F1 / こたえ / 31日 / 2001年3月31日"
   },
   {
-   "n": 266,
-   "img": "s266.webp",
+   "n": 272,
+   "img": "s272.webp",
    "kind": "question",
    "label": "F2",
    "stage": "ファイナル（得点2倍）",
@@ -2490,16 +2538,16 @@
    "read": "スヌーピーのきょうだいで、ただ1匹の女の子の名前は？"
   },
   {
-   "n": 267,
-   "img": "s267.webp",
+   "n": 273,
+   "img": "s273.webp",
    "kind": "answer",
    "label": "F2",
    "stage": "こたえ",
    "text": "F2 / こたえ / ベル"
   },
   {
-   "n": 268,
-   "img": "s268.webp",
+   "n": 274,
+   "img": "s274.webp",
    "kind": "question",
    "label": "F3",
    "stage": "ファイナル（得点2倍）",
@@ -2507,16 +2555,16 @@
    "read": "2017年に、USJの運営会社を完全子会社にしたアメリカのメディア企業は？"
   },
   {
-   "n": 269,
-   "img": "s269.webp",
+   "n": 275,
+   "img": "s275.webp",
    "kind": "answer",
    "label": "F3",
    "stage": "こたえ",
    "text": "F3 / こたえ / コムキャストNBCユニバーサル / 「コムキャスト」でも正解"
   },
   {
-   "n": 270,
-   "img": "s270.webp",
+   "n": 276,
+   "img": "s276.webp",
    "kind": "question",
    "label": "F4",
    "stage": "ファイナル（得点2倍）",
@@ -2524,16 +2572,16 @@
    "read": "ハリー・ポッターの親友ロンと妹のジニー。2人の名字は？"
   },
   {
-   "n": 271,
-   "img": "s271.webp",
+   "n": 277,
+   "img": "s277.webp",
    "kind": "answer",
    "label": "F4",
    "stage": "こたえ",
    "text": "F4 / こたえ / ウィーズリー"
   },
   {
-   "n": 272,
-   "img": "s272.webp",
+   "n": 278,
+   "img": "s278.webp",
    "kind": "question",
    "label": "F5",
    "stage": "ファイナル（得点2倍）",
@@ -2541,24 +2589,24 @@
    "read": "1月7日に食べる、7種類の野菜や野草が入ったおかゆは？"
   },
   {
-   "n": 273,
-   "img": "s273.webp",
+   "n": 279,
+   "img": "s279.webp",
    "kind": "answer",
    "label": "F5",
    "stage": "こたえ",
    "text": "F5 / こたえ / 七草がゆ / 春の七草"
   },
   {
-   "n": 274,
-   "img": "s274.webp",
+   "n": 280,
+   "img": "s280.webp",
    "kind": "other",
    "label": null,
    "stage": null,
    "text": "結果発表"
   },
   {
-   "n": 275,
-   "img": "s275.webp",
+   "n": 281,
+   "img": "s281.webp",
    "kind": "other",
    "label": null,
    "stage": null,
