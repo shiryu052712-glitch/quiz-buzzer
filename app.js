@@ -390,7 +390,9 @@ let DB, ROOM, CFGSTR;
 const R = p => `rooms/${ROOM}/${p}`;
 const S = { config:null, state:null, players:{}, buzzes:{}, judge:{}, scores:{}, pscores:{}, log:{}, hw:{} };
 const DEFAULT_CONFIG = { teams:["Aチーム","Bチーム","Cチーム"], plus:10, minus:0 };
-const teamsOf = () => (S.config?.teams?.length ? S.config.teams : DEFAULT_CONFIG.teams);
+/* チーム数の上限（各版の window.APP.maxTeams）。保存設定にそれより多いチームが残っていても、先頭からこの数だけ使う */
+const MAX_TEAMS = Math.max(1, Number(window.APP?.maxTeams) || 8);
+const teamsOf = () => (S.config?.teams?.length ? S.config.teams : DEFAULT_CONFIG.teams).slice(0, MAX_TEAMS);
 const teamColor = i => COLORS[i % COLORS.length];
 
 function buzzOrder(){
@@ -663,7 +665,7 @@ function startHost(){
     const snd = {...(S.config?.snd||{}), [sel.dataset.snd]: Number(sel.value)}; DB.update(R("config"), {snd}); playSnd(sel.dataset.snd, Number(sel.value)); };
   $("sSnd").onclick = e => { const b=e.target.closest("[data-try]"); if(!b) return; const c=b.dataset.try; playSnd(c, Number($("sSnd").querySelector(`[data-snd=${c}]`).value)); };
   $("bSave").onclick = () => {
-    const teams = $("sTeams").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8);
+    const teams = $("sTeams").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,MAX_TEAMS);
     if (!teams.length) return alert("チームを1つ以上入れてください");
     const old = S.config?.teams || [];
     const changed = old.length !== teams.length || old.some((t,i)=>teams[i]!==t);
@@ -884,7 +886,7 @@ function startHost(){
     renderScoreList($("hScore"));
     drawHw();
     window.SPOTIFY?.tick(S);
-    if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=S.config.teams.join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
+    if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=teamsOf().join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
     if (S.config) $("sSnd").querySelectorAll("[data-snd]").forEach(sel=>{ if (document.activeElement!==sel) sel.value = String(sndIdx(sel.dataset.snd)); });
   });
 }
@@ -1004,6 +1006,10 @@ function startPlayer(){
   }
 
   function render(){
+    if (me.joined && S.config && me.team >= teamsOf().length){   // 使わなくなったチーム（例：D）で参加していたらチーム選択へ戻す
+      DB.remove(R(`players/${me.pid}`)); me.joined = false; save();
+      $("pPlay").classList.add("hidden"); show("pJoin");
+    }
     fillTeams();
     if (!me.joined) return;
     const tm=$("pMyTeam"); tm.textContent = teamsOf()[me.team] ?? ""; tm.style.background = teamColor(me.team); tm.style.color="#111";
