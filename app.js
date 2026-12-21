@@ -53,6 +53,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <div class="slgrid">
       <div id="hStageBox"></div>
       <div>
+        <div id="hAns" class="hidden"></div>
         <div class="row slnav" id="hSlNav">
           <button id="bSlPrev">◀ 前</button>
           <span id="hNavStatus" class="status">待機中</span>
@@ -249,10 +250,18 @@ function decode(cat, i){
   return BUF[key] = new Promise((ok,ng)=>ac().decodeAudioData(u.buffer, ok, ng));
 }
 /* 選択中の番号（設定に無ければ1番目、-1 は鳴らさない） */
+/* 音量の補正（倍）。正解のピンポンは素材が小さめ（最大 -15dB）なので3倍（+9.5dB、最大でも約 -5dB で割れない） */
+const SND_GAIN = {ok: 3};
 const sndIdx = cat => { const v = S.config?.snd?.[cat]; return (typeof v === "number" && v >= -1 && v < SND[cat].length) ? v : 0; };
 async function playSnd(cat, i = sndIdx(cat)){
   if (i < 0 || !SND[cat]?.[i]) return;
-  try{ const c = ac(), b = await decode(cat, i), src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(); }catch(_){}
+  try{
+    const c = ac(), b = await decode(cat, i), src = c.createBufferSource(); src.buffer = b;
+    const g = SND_GAIN[cat];
+    if (g){ const gn = c.createGain(); gn.gain.value = g; src.connect(gn); gn.connect(c.destination); }   // 小さい音だけ持ち上げる
+    else src.connect(c.destination);
+    src.start();
+  }catch(_){}
 }
 function preload(){ for (const cat in SND){ const i = sndIdx(cat); if (i >= 0) decode(cat, i).catch(()=>{}); } }
 function soundButton(btn){
@@ -682,6 +691,18 @@ function startHost(){
       $("bSkipNext").dataset.i = nxi;
       if (isSkipped(cur)) k.textContent += "（出題しない設定）";
       $("bSlPrev").disabled = stepFrom(cur, -1) < 0; $("bSlNext").disabled = nxi < 0;
+      paintAns(s);
+    };
+    /* いまの問題の答え（運営だけに見える）。こたえスライドの文字「Q1 / こたえ / 答え / 補足… / Q. 問題文」から作る */
+    const paintAns = s => {
+      const el = $("hAns");
+      const ai = s.kind === "other" ? -1 : list.findIndex((x,k) => k >= cur && x.kind === "answer" && QOF[k] === QOF[cur]);
+      const parts = ai < 0 ? [] : (list[ai].text||"").split(" / ").slice(2).filter(t => t && !/^Q\. /.test(t));
+      el.classList.toggle("hidden", !parts.length);
+      el.classList.toggle("shown", s.kind === "answer");
+      if (!parts.length) return;
+      const html = `<span class="ansLab">こたえ</span><b class="ansMain">${esc(parts[0])}</b>${parts.length > 1 ? `<span class="ansSub">${esc(parts.slice(1).join(" ／ "))}</span>` : ""}`;
+      if (el.innerHTML !== html) el.innerHTML = html;
     };
     function go(i, dir, upd){
       if (i < 0 || i >= list.length) return;
