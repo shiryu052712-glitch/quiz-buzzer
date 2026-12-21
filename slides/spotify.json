@@ -30,7 +30,7 @@
    "title": "紅蓮華",
    "artist": "LiSA",
    "uri": "spotify:track:1hFsEbHxsfflhLEPCq5tzk",
-   "chorus_ms": 46750
+   "chorus_ms": 59950
   },
   "♪6": {
    "title": "小さな恋のうた",
@@ -42,7 +42,7 @@
    "title": "うっせぇわ",
    "artist": "Ado",
    "uri": "spotify:track:6EzZn96uOc9JsVGNRpx06n",
-   "chorus_ms": 67850
+   "chorus_ms": 50940
   },
   "♪8": {
    "title": "マリーゴールド",
@@ -84,7 +84,7 @@
    "title": "366日",
    "artist": "HY",
    "uri": "spotify:track:22aZD7yaGYfhgCYazL4nbc",
-   "chorus_ms": 37650
+   "chorus_ms": 88600
   },
   "♪15": {
    "title": "RPG",
@@ -191,7 +191,8 @@
   "♪32": {
    "title": "勇者",
    "artist": "YOASOBI",
-   "uri": "spotify:track:0YTM7bCx451c6LQbkddy4Q"
+   "uri": "spotify:track:0YTM7bCx451c6LQbkddy4Q",
+   "chorus_ms": 57890
   },
   "♪33": {
    "title": "ベテルギウス",
@@ -209,7 +210,7 @@
    "title": "SPECIALZ",
    "artist": "King Gnu",
    "uri": "spotify:track:5oQpH1uuZte4axR411rIlN",
-   "chorus_ms": 19120
+   "chorus_ms": 51330
   },
   "♪36": {
    "title": "Subtitle",
@@ -226,7 +227,8 @@
   "♪38": {
    "title": "Yes! 東京",
    "artist": "EBiDAN",
-   "uri": "spotify:track:7L1UsUbSqowTKwrgT0v8AS"
+   "uri": "spotify:track:7L1UsUbSqowTKwrgT0v8AS",
+   "chorus_ms": 72160
   },
   "♪39": {
    "title": "しわあわせ",
