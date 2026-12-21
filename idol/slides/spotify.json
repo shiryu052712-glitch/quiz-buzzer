@@ -34,7 +34,8 @@
   "♪6": {
    "title": "アイドルライフスターターパック",
    "artist": "iLiFE!",
-   "uri": "spotify:track:4eAyUljpUlTBjhkLRCVo9T"
+   "uri": "spotify:track:4eAyUljpUlTBjhkLRCVo9T",
+   "chorus_ms": 53380
   },
   "♪7": {
    "title": "ヘビーローテーション",
@@ -45,7 +46,8 @@
   "♪8": {
    "title": "LOVEマシーン",
    "artist": "モーニング娘。",
-   "uri": "spotify:track:1GjXKOwnvRbdQaJRtf2L41"
+   "uri": "spotify:track:1GjXKOwnvRbdQaJRtf2L41",
+   "chorus_ms": 94920
   },
   "♪9": {
    "title": "かわいいだけじゃだめですか？",
@@ -56,7 +58,8 @@
   "♪10": {
    "title": "インフルエンサー",
    "artist": "乃木坂46",
-   "uri": "spotify:track:7fzvkkYGczeSI1Etap3N14"
+   "uri": "spotify:track:7fzvkkYGczeSI1Etap3N14",
+   "chorus_ms": 69460
   },
   "♪11": {
    "title": "青春\"サブリミナル\"",
@@ -74,12 +77,13 @@
    "title": "NEW KAWAII",
    "artist": "FRUITS ZIPPER",
    "uri": "spotify:track:5cyv0C8sidO5KhQiK7ErQ8",
-   "chorus_ms": 71230
+   "chorus_ms": 55950
   },
   "♪14": {
    "title": "会いにKiTE!",
    "artist": "iLiFE!",
-   "uri": "spotify:track:1Y7uCOrivL1x4wMUpnMqUn"
+   "uri": "spotify:track:1Y7uCOrivL1x4wMUpnMqUn",
+   "chorus_ms": 68580
   },
   "♪15": {
    "title": "行くぜっ!怪盗少女",
@@ -114,12 +118,14 @@
   "♪20": {
    "title": "Snow halation",
    "artist": "μ's",
-   "uri": "spotify:track:4K65wBvHQPmnD6bTdN6BHt"
+   "uri": "spotify:track:4K65wBvHQPmnD6bTdN6BHt",
+   "chorus_ms": 51670
   },
   "♪21": {
    "title": "恋人がサンタクロース",
    "artist": "松任谷由実",
-   "uri": "spotify:track:7K1w8pMu2MeXgU3FPqwxbR"
+   "uri": "spotify:track:7K1w8pMu2MeXgU3FPqwxbR",
+   "chorus_ms": 71260
   },
   "♪22": {
    "title": "All I Want for Christmas Is You",
@@ -142,7 +148,8 @@
   "♪25": {
    "title": "白い恋人達",
    "artist": "桑田佳祐",
-   "uri": "spotify:track:5wfKPYODAr3aCGpOAopNZK"
+   "uri": "spotify:track:5wfKPYODAr3aCGpOAopNZK",
+   "chorus_ms": 68370
   },
   "♪26": {
    "title": "Merry Christmas Mr. Lawrence（戦場のメリークリスマス）",
@@ -152,7 +159,8 @@
   "♪27": {
    "title": "Jingle Bells",
    "artist": "Frank Sinatra",
-   "uri": "spotify:track:0lRoGQKC4oPY9hbPEoVVoH"
+   "uri": "spotify:track:0lRoGQKC4oPY9hbPEoVVoH",
+   "chorus_ms": 27500
   },
   "♪28": {
    "title": "フルーツバスケット",
@@ -175,7 +183,8 @@
   "♪31": {
    "title": "Yes! 東京",
    "artist": "EBiDAN",
-   "uri": "spotify:track:7L1UsUbSqowTKwrgT0v8AS"
+   "uri": "spotify:track:7L1UsUbSqowTKwrgT0v8AS",
+   "chorus_ms": 72160
   },
   "♪32": {
    "title": "しわあわせ",
@@ -204,7 +213,8 @@
   "♪36": {
    "title": "愛♡スクリ～ム！",
    "artist": "AiScReam",
-   "uri": "spotify:track:2BBIUV8wIBbqc7HXObzdgH"
+   "uri": "spotify:track:2BBIUV8wIBbqc7HXObzdgH",
+   "chorus_ms": 73510
   },
   "♪37": {
    "title": "結び",
