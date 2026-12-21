@@ -84,6 +84,16 @@ document.body.insertAdjacentHTML("afterbegin", `
     </div>
   </div>
 
+  <!-- 手書きクイズ（hw の問題スライドの時だけ出る）：全チームの手書きの答え → せーので一斉オープン → 正解チームをまとめて加点 -->
+  <div class="card hidden" id="hHwCard">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">手書きクイズ</h2><span class="mut" id="hHwCount"></span></div>
+    <div id="hHwGrid" class="hwGrid"></div>
+    <button class="pri" id="bHwOpen" style="width:100%;padding:16px;font-size:18px;margin-top:10px">せーの！ 全チームの答えをオープン</button>
+    <button class="ok hidden" id="bHwScore" style="width:100%;padding:14px;font-size:17px;margin-top:10px">選んだチームに加点して こたえへ ▶</button>
+    <p class="mut" id="hHwHelp" style="margin:8px 0 0">オープンしたら、正解のチームをタップして選び（複数可）、「加点して こたえへ」。正解なしなら選ばずに押すと、加点なしで こたえへ進みます。</p>
+    <div class="row" style="margin-top:8px"><button class="sm" id="bHwHide">オープンを戻す</button><button class="sm ng" id="bHwClear">この問題の答えを消す</button></div>
+  </div>
+
   <!-- 押した順はスライドのすぐ下（スマホで○✕をすぐ押せるように） -->
   <div class="card" id="hBuzzCard">
     <h2>押した順</h2>
@@ -167,7 +177,13 @@ document.body.insertAdjacentHTML("afterbegin", `
       <div class="mut" id="pQ">第 1 問</div>
       <div id="pMsg" style="font-size:22px;font-weight:800;margin-top:6px">待機中</div>
     </div>
-    <div class="goggle"><button id="bigbtn" disabled>待機中</button></div>
+    <div class="goggle" id="pGoggle"><button id="bigbtn" disabled>待機中</button></div>
+    <!-- 手書きクイズ：チームの答えを指で書いて送る（チームの誰が送ってもOK。最後に送った答えがチームの答え） -->
+    <div id="pHw" class="hidden">
+      <div class="hwPad"><canvas id="pHwCanvas" width="800" height="480"></canvas><div id="pHwLock" class="hidden">オープン！<br>スクリーンを見てね</div></div>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="sm" id="pHwClear" style="flex:1;padding:12px">消す</button><button class="pri" id="pHwSend" style="flex:2;padding:12px">送信</button></div>
+      <div id="pHwMine" class="hidden"><div class="mut">チームの今の答え（最後に送ったもの）</div><img id="pHwImg" alt=""></div>
+    </div>
     <div class="center mut" id="pSub"></div>
   </div>
 </div>
@@ -372,7 +388,7 @@ function makeLocal(){
 /* ===================== shared state ===================== */
 let DB, ROOM, CFGSTR;
 const R = p => `rooms/${ROOM}/${p}`;
-const S = { config:null, state:null, players:{}, buzzes:{}, judge:{}, scores:{}, pscores:{}, log:{} };
+const S = { config:null, state:null, players:{}, buzzes:{}, judge:{}, scores:{}, pscores:{}, log:{}, hw:{} };
 const DEFAULT_CONFIG = { teams:["Aチーム","Bチーム","Cチーム"], plus:10, minus:0 };
 const teamsOf = () => (S.config?.teams?.length ? S.config.teams : DEFAULT_CONFIG.teams);
 const teamColor = i => COLORS[i % COLORS.length];
@@ -567,10 +583,12 @@ function subscribe(onChange){
   DB.on(R("state"), v=>{
     S.state = v || {round:1, open:false};
     if (S.state.round !== round){
-      round = S.state.round; unsubs.forEach(f=>f()); S.buzzes={}; S.judge={};
+      round = S.state.round; unsubs.forEach(f=>f()); S.buzzes={}; S.judge={}; S.hw={};
       unsubs = [
         DB.on(R(`buzzes/${round}`), b=>{S.buzzes=b||{}; onChange();}),
         DB.on(R(`judge/${round}`), j=>{S.judge=j||{}; onChange();}),
+        // 手書きクイズの答え（hw/<round>/t<チーム> = {img, at}）と、一斉オープン（hw/<round>/open）
+        DB.on(R(`hw/${round}`), h=>{S.hw=h||{}; onChange();}),
       ];
     }
     onChange();
@@ -579,6 +597,7 @@ function subscribe(onChange){
 
 /* ===================== HOST ===================== */
 let okNext = null;   // スライド機能がある時だけ入る（正解で次へ）
+let hwNext = null;   // 手書きクイズの加点 → こたえへ
 function startHost(){
   show("host"); show("demoBanner", DB.demo); soundButton($("hSound"));
   const round = () => S.state?.round || 1;
@@ -659,10 +678,50 @@ function startHost(){
     flash($("bKick"), "退出させました");
   };
   $("bWipe").onclick = () => {
-    if (!confirm("全チーム・全員の得点と押下記録を消して第1問に戻します。よろしいですか？")) return;
-    ["scores","pscores","log","buzzes","judge"].forEach(p=>DB.remove(R(p)));
+    if (!confirm("全チーム・全員の得点と押下記録（手書きクイズの答えも）を消して第1問に戻します。よろしいですか？")) return;
+    ["scores","pscores","log","buzzes","judge","hw"].forEach(p=>DB.remove(R(p)));
     DB.set(R("state"), {round:1, open:false});
     if (SLIDES) DB.update(R("slide"), {i:0, at:Date.now()});
+  };
+
+  /* ---- 手書きクイズ ---- */
+  const hwSel = new Set(); let hwSelRound = null, hwDrawn = "";
+  function drawHw(){
+    const on = !!S.state?.hw;
+    show("hHwCard", on); show("hBuzzCard", !on);
+    if (!on) return;
+    const card = $("hHwCard"); if (card.previousElementSibling !== $("hSlideCard")) $("hSlideCard").after(card);   // スライドのすぐ下に（Spotify の欄より上）
+    if (hwSelRound !== round()){ hwSelRound = round(); hwSel.clear(); }
+    const teams = teamsOf(), hw = S.hw || {}, opened = !!hw.open;
+    const n = teams.filter((t,i) => hw["t"+i]?.img).length;
+    $("hHwCount").textContent = `提出 ${n} / ${teams.length} チーム`;
+    show("bHwOpen", !opened); show("bHwScore", opened); show("bHwHide", opened);
+    $("bHwScore").textContent = hwSel.size ? `${[...hwSel].sort().map(i=>teams[i]).join("・")} に +${Number(S.config?.plus)||0} して こたえへ ▶` : "正解なしで こたえへ ▶";
+    const key = JSON.stringify([teams, opened, [...hwSel].sort(), teams.map((t,i)=>hw["t"+i]?.at||0)]);
+    if (key === hwDrawn) return; hwDrawn = key;
+    $("hHwGrid").innerHTML = teams.map((t,i) => { const a = hw["t"+i];
+      return `<button class="hwTile${hwSel.has(i) ? " sel" : ""}" data-hwt="${i}" ${opened ? "" : "disabled"}>
+        <span class="hwName"><span class="sw" style="background:${teamColor(i)}"></span>${esc(t)}${hwSel.has(i) ? "　○正解" : ""}</span>
+        ${a?.img ? `<img src="${esc(a.img)}" alt="">` : `<span class="hwNone">${opened ? "未提出" : "書いています…"}</span>`}</button>`; }).join("");
+  }
+  $("hHwGrid").onclick = e => {
+    const b = e.target.closest("[data-hwt]"); if (!b || !S.hw?.open) return;
+    const i = Number(b.dataset.hwt); hwSel.has(i) ? hwSel.delete(i) : hwSel.add(i); drawHw();
+  };
+  $("bHwOpen").onclick = () => DB.set(R(`hw/${round()}/open`), true);
+  $("bHwHide").onclick = () => DB.remove(R(`hw/${round()}/open`));
+  $("bHwClear").onclick = () => { if (confirm("この問題で全チームが送った手書きの答えを消します。よろしいですか？")) DB.remove(R(`hw/${round()}`)); };
+  /* 正解のチームにまとめて加点し、同じ書き込みで こたえスライドへ（プロジェクターでは加点チームが一斉にキラッ） */
+  $("bHwScore").onclick = async () => {
+    const plus = Number(S.config?.plus)||0, rd = round(), at = SERVER_TS, upd = {};
+    [...hwSel].sort().forEach(i => {
+      if (!plus) return;
+      upd[`scores/t${i}`] = DB.inc(plus);
+      upd[`log/${DB.key()}`] = {team:i, pid:null, delta:plus, why:"手書き正解", round:rd, at};
+    });
+    if (!hwNext?.(upd)) upd.state = stateWith({open:false, hw:null});
+    hwSel.clear();
+    await DB.multi(R(""), upd);
   };
 
   /* ---- スライド操作 ---- */
@@ -682,7 +741,7 @@ function startHost(){
       stage.show(cur, `${cur}:${S.slide?.at||0}`);
       $("hSlNo").textContent = `${cur+1} / ${list.length}`;
       const k = $("hSlKind"); k.className = "kind " + s.kind;
-      k.textContent = {question:"問題（受付）", answer:"こたえ（締切）", hint:"ヒント", other:""}[s.kind];
+      k.textContent = s.hw ? "手書きクイズ" : {question:"問題（受付）", answer:"こたえ（締切）", hint:"ヒント", other:""}[s.kind];
       const jh = jumpHtml(); if (jh !== jumpDrawn && document.activeElement !== $("hJump")){ jumpDrawn = jh; $("hJump").innerHTML = jh; }
       if (document.activeElement !== $("hJump")) $("hJump").value = String(cur);
       $("hNextInfo").textContent = nx ? `次：${nx.kind==="question"?"【問題】":nx.kind==="answer"?"【こたえ】":""}${nx.text}` : "次：（最後のスライドです）";
@@ -714,15 +773,17 @@ function startHost(){
       const setState = upd ? (p => { upd.state = stateWith(p); }) : setStateNow;
       if (upd){ upd["slide/i"] = i; upd["slide/at"] = at; } else DB.update(R("slide"), {i, at});
       const auto = $("hAuto").checked;
-      if (s.kind === "question"){
+      if (s.kind === "question" && s.hw){
+        setState({round, label, open:false, hw:true});   // 手書きクイズ：早押しの受付はしない
+      } else if (s.kind === "question"){
         const fresh = dir > 0 && QOF[prev] !== QOF[i];   // 前に進んで新しい問題に入った時だけ自動で開く
         const ms = animMs(s);
-        setState({round, label, open: auto && fresh && !ms});
+        setState({round, label, open: auto && fresh && !ms, hw:null});
         if (auto && fresh && ms) openTimer = setTimeout(()=>{ if (S.slide?.at === at) setState({open:true}); }, ms);
       } else if (s.kind === "hint"){
         setState({round, label});           // ヒントでは受付状態はそのまま
       } else {
-        setState({round, label, open:false}); // こたえ・その他は締切
+        setState({round, label, open:false, hw:null}); // こたえ・その他は締切
       }
     }
     // ボタンを押した後にフォーカスが残ると、スペースキーでそのボタンが押されてしまうので外す
@@ -737,6 +798,13 @@ function startHost(){
       if (ans < 0) return false;
       go(ans, 1, upd);   // 加点と同じ書き込みで、すぐにこたえスライドへ
       return true;
+    };
+    /* 手書きクイズ：加点と同じ書き込みで こたえスライドへ（こたえが無ければ false） */
+    hwNext = upd => {
+      if (cur == null) return false;
+      const ans = list.findIndex((x,k) => k > cur && x.kind === "answer" && QOF[k] === QOF[cur]);
+      if (ans < 0) return false;
+      go(ans, 1, upd); return true;
     };
     $("bSlPrev").onclick = () => go(stepFrom(cur, -1), -1);
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
@@ -814,6 +882,7 @@ function startHost(){
     $("hCount").textContent = Object.keys(S.players||{}).length;
     renderBuzzList($("hBuzz"), true);
     renderScoreList($("hScore"));
+    drawHw();
     window.SPOTIFY?.tick(S);
     if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=S.config.teams.join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
     if (S.config) $("sSnd").querySelectorAll("[data-snd]").forEach(sel=>{ if (document.activeElement!==sel) sel.value = String(sndIdx(sel.dataset.snd)); });
@@ -900,11 +969,48 @@ function startPlayer(){
   big.addEventListener("touchstart", press, {passive:false});
   big.addEventListener("mousedown", press);
 
+  /* ---- 手書きクイズ：指で書いて送る ---- */
+  const cv = $("pHwCanvas"), cx = cv.getContext("2d");
+  let hwRound = null, drawing = false, last = null, inked = false;
+  const clearPad = () => { cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); inked = false; };
+  clearPad();
+  const ptOf = e => { const r = cv.getBoundingClientRect(); return {x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height}; };
+  const hwLocked = () => !!S.hw?.open;
+  cv.addEventListener("pointerdown", e => { if (hwLocked()) return; e.preventDefault(); cv.setPointerCapture?.(e.pointerId); drawing = true; last = ptOf(e);
+    cx.fillStyle = "#111"; cx.beginPath(); cx.arc(last.x, last.y, 5, 0, Math.PI*2); cx.fill(); inked = true; });
+  cv.addEventListener("pointermove", e => { if (!drawing) return; e.preventDefault(); const p = ptOf(e);
+    cx.strokeStyle = "#111"; cx.lineWidth = 10; cx.lineCap = "round"; cx.lineJoin = "round";
+    cx.beginPath(); cx.moveTo(last.x, last.y); cx.lineTo(p.x, p.y); cx.stroke(); last = p; inked = true; });
+  const endDraw = () => { drawing = false; };
+  cv.addEventListener("pointerup", endDraw); cv.addEventListener("pointercancel", endDraw); cv.addEventListener("pointerleave", endDraw);
+  $("pHwClear").onclick = () => { if (!hwLocked()) clearPad(); };
+  $("pHwSend").onclick = async () => {
+    if (hwLocked()) return;
+    if (!inked) { $("pSub").textContent = "まだ何も書いていません"; return; }
+    const btn = $("pHwSend"); btn.disabled = true; btn.textContent = "送信中…";
+    try{
+      await DB.set(R(`hw/${S.state.round}/t${me.team}`), {img: cv.toDataURL("image/png"), at: SERVER_TS, pid: me.pid});
+      haptic(); flash(btn, "送信しました！");
+    }catch(_){ flash(btn, "送信できませんでした"); }
+    btn.disabled = false; setTimeout(()=>{ if (btn.textContent !== "送信中…") btn.textContent = "送信"; }, 1300);
+  };
+  function renderHw(){
+    if (hwRound !== S.state.round){ hwRound = S.state.round; clearPad(); }
+    const mine = S.hw?.["t"+me.team], locked = hwLocked();
+    show("pHwMine", !!mine?.img); if (mine?.img && $("pHwImg").getAttribute("src") !== mine.img) $("pHwImg").src = mine.img;
+    show("pHwLock", locked); $("pHwSend").disabled = locked; $("pHwClear").disabled = locked;
+    $("pMsg").textContent = locked ? "答えをオープン！" : "手書きクイズ";
+    $("pSub").textContent = locked ? "" : mine?.img ? "送信済み。書き直して送ると、チームの答えが入れ替わります" : "チームで相談して、答えを書いて「送信」（チームで1つ）";
+  }
+
   function render(){
     fillTeams();
     if (!me.joined) return;
     const tm=$("pMyTeam"); tm.textContent = teamsOf()[me.team] ?? ""; tm.style.background = teamColor(me.team); tm.style.color="#111";
     $("pQ").textContent = qText();
+    const hw = !!S.state?.hw;
+    show("pHw", hw); show("pGoggle", !hw);
+    if (hw) return renderHw();
     const list = buzzOrder(); const idx = list.findIndex(b=>b.pid===me.pid);
     const j = S.judge?.[me.pid];
     if (pressing) return;
@@ -943,6 +1049,28 @@ function startScreen(){
   let slideOn = false, stage = null;
   // 押した順はプロジェクターに出さない（誰が一番早かったかは運営だけが知る）
   show("sBuzzCard", false);
+  /* 手書きクイズ：回答中は提出済みのチームを下に表示 → 運営の合図で「せーの！」→全チームの答えを一斉にオープン */
+  let hwBox = null, hwKey = "", hwOpenedRound = null;
+  function drawHw(){
+    if (!hwBox) return;
+    const teams = teamsOf(), hw = S.hw || {}, on = !!S.state?.hw, opened = on && !!hw.open;
+    const key = JSON.stringify([on, opened, S.state?.round, teams, teams.map((t,i)=>hw["t"+i]?.at||0)]);
+    if (key === hwKey) return; hwKey = key;
+    if (!on){ hwBox.className = ""; hwBox.innerHTML = ""; hwOpenedRound = null; return; }
+    if (!opened){
+      hwOpenedRound = null;
+      hwBox.className = "wait";
+      hwBox.innerHTML = `<div class="hwBar"><b>✎ 回答中…</b>${teams.map((t,i)=>`<span class="hwChip${hw["t"+i]?.img ? " in" : ""}" style="--tc:${teamColor(i)}">${esc(t)}${hw["t"+i]?.img ? " ✓" : ""}</span>`).join("")}</div>`;
+      return;
+    }
+    // オープンした瞬間だけ「せーの！」の演出（その後の描き直しでは演出しない）
+    const fresh = hwOpenedRound !== S.state.round; hwOpenedRound = S.state.round;
+    if (fresh) playSnd("start");
+    hwBox.className = "open" + (fresh ? " fresh" : "");
+    hwBox.innerHTML = `<div class="hwSeno">せーの！</div><div class="hwCards" style="--n:${teams.length}">${teams.map((t,i)=>{ const a = hw["t"+i];
+      return `<div class="hwCard" style="--tc:${teamColor(i)}"><div class="hwCardIn"><div class="hwCardHd">${esc(t)}</div>
+        <div class="hwCardBody">${a?.img ? `<img src="${esc(a.img)}" alt="">` : `<span class="hwNone">（未提出）</span>`}</div></div></div>`; }).join("")}</div>`;
+  }
   let fxTimer = null;
   const draw = () => {
     ringOnFirstBuzz();
@@ -962,6 +1090,7 @@ function startScreen(){
     stage.show(sl.i||0, `${sl.i||0}:${sl.at||0}`);
     setArea(sl.i||0);
     stage.pause(buzzOrder().some(b => !S.judge?.[b.pid]));   // 押されたら問題文の表示を止める
+    drawHw();
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
     setStatus($("sStatus2"));
     renderScoreList($("sScore2"), true);
@@ -971,6 +1100,7 @@ function startScreen(){
   loadSlides().then(list => {
     if (!list) return;
     slideOn = true; stage = makeStage($("sStageBox"));
+    hwBox = document.createElement("div"); hwBox.id = "sHw"; $("sStageBox").appendChild(hwBox);
     DB.on(R("slide"), v => { S.slide = v; draw(); });
     // ダブルクリックで全画面
     $("sSlideView").ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
