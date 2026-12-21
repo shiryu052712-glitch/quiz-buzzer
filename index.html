@@ -52,6 +52,7 @@ body.pl[data-area=ny] #pArea::after{content:"NEW YORK"}
 body.pl[data-area=minion] #pArea::after{content:"MINION PARK"}
 body.pl[data-area=sf] #pArea::after{content:"SAN FRANCISCO"}
 body.pl[data-area=final] #pArea::after{content:"★ ALL AREAS ★"}
+body.pl[data-area=conan] #pArea::after{content:"🔍 DETECTIVE FILE"}
 .pl #pArea{color:#2B5DA6}
 /* --- NY：夜の摩天楼。紺×金×レンガ（落ち着いたアールデコ） --- */
 body.pl[data-area=ny]{background:radial-gradient(ellipse at 50% 0%,#2C3D54,#1E2A3A 70%) fixed #1E2A3A;color:#F3ECDF}
@@ -103,10 +104,29 @@ body.pl[data-area=final] #bigbtn.armed:active{box-shadow:0 2px 0 #0E0B1E;animati
 body.pl[data-area=final] #bigbtn.done{background:radial-gradient(circle at 35% 30%,#7B5FD0,#5A3FA6 60%,#3A2672);color:#F2C14E;box-shadow:0 10px 0 #0E0B1E}
 @keyframes fiPulse{50%{outline-color:#F2C14E;outline-width:8px;box-shadow:0 10px 0 #0E0B1E,0 0 50px rgba(242,193,78,.75)}}
 body.pl[data-area=final] #player .teamPick .pick{background:#fff;color:#1B1633;border:3px solid #F2C14E;box-shadow:0 5px 0 #0E0B1E}
+/* --- 名探偵（コナン風・常識クイズ）：紺のジャケット×赤い蝶ネクタイ、ボタンは虫眼鏡のレンズ --- */
+body.pl[data-area=conan]{background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px),radial-gradient(ellipse at 50% 0%,#24345A,#14213D 70%) fixed #14213D;color:#F3EEE3}
+body.pl[data-area=conan] #pArea{color:#FF4D57}
+body.pl[data-area=conan] #player h1,body.pl[data-area=conan] #pMsg{color:#F3EEE3}
+body.pl[data-area=conan] .brand{color:#FF4D57}
+body.pl[data-area=conan] #player .card{background:#F3EEE3;border:3px solid #C8102E;box-shadow:0 6px 0 #0A1226}
+body.pl[data-area=conan] #player .card label{color:#14213D}
+body.pl[data-area=conan] #player .mut{color:#C3CCDD}
+body.pl[data-area=conan] #player button.sm{background:#C8102E;color:#fff}
+/* ベルトの代わりに赤い蝶ネクタイ（ボタンの下） */
+body.pl[data-area=conan] .goggle::before{width:100px;height:46px;top:auto;bottom:-56px;transform:translate(-50%,0);background:radial-gradient(circle,#8A0B20 0 10px,#C8102E 11px);clip-path:polygon(0 0,42% 30%,58% 30%,100% 0,100% 100%,58% 70%,42% 70%,0 100%);z-index:2}
+body.pl[data-area=conan] #bigbtn{border:18px solid #2B3A5C;outline:4px solid #8FA3C8;outline-offset:0;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#DCEBF7 9%);color:#7C8AA5;box-shadow:0 10px 0 #0A1226}
+body.pl[data-area=conan] #bigbtn.armed{background:radial-gradient(circle at 35% 30%,#FF6B73,#C8102E 60%,#7E0A1C);color:#fff;text-shadow:0 3px 0 #5A0614;animation:cnPulse 1s infinite}
+body.pl[data-area=conan] #bigbtn.armed:active{box-shadow:0 2px 0 #0A1226;animation:none}
+body.pl[data-area=conan] #bigbtn.done{background:radial-gradient(circle at 32% 28%,#fff 0 8%,#DCEBF7 9% 60%,#B9D3EA);color:#14213D;box-shadow:0 10px 0 #0A1226}
+@keyframes cnPulse{50%{outline-color:#FF4D57;outline-width:8px;box-shadow:0 10px 0 #0A1226,0 0 40px rgba(255,77,87,.6)}}
+body.pl[data-area=conan] #player .teamPick .pick{background:#F3EEE3;color:#14213D;border:3px solid #C8102E;box-shadow:0 5px 0 #0A1226}
+body.pl[data-area=conan] #player .teamPick .pick.cur{outline:4px solid #FF4D57}
 /* --- プロジェクター：スライドの周り（得点欄）の色もエリアに合わせる --- */
 body[data-area=ny]:not(.pl){--bg:#1E2A3A;--well:#2A3A4E}
 body[data-area=sf]:not(.pl){--bg:#0E4A57;--well:#155B69}
 body[data-area=final]:not(.pl){--bg:#1B1633;--well:#2B2450}
+body[data-area=conan]:not(.pl){--bg:#14213D;--well:#22325A}
 </style>
 </head>
 <body>
