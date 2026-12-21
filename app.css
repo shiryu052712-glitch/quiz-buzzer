@@ -192,9 +192,3 @@ html,body{overflow-x:hidden;max-width:100%}
 #screen .gainStar.s3{right:28%;bottom:-18%;animation-delay:calc(var(--gd,0ms) + 480ms);font-size:min(3.6vh,2vw)}
 #screen .gainStar.s4{left:62%;top:-30%;animation-delay:calc(var(--gd,0ms) + 650ms);font-size:min(3.2vh,1.8vw)}
 @keyframes gainStar{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.4) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(200deg)}}
-/* エリアが変わった瞬間（参加者ボタン画面）：ふわっと切り替える。配色は各版の index.html の body[data-area=...] */
-body.pl{transition:background-color .6s,color .6s}
-body.areaFx.pl #pPlay,body.areaFx.pl #pJoin{animation:areaIn .9s ease-out}
-@keyframes areaIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
-#pArea{text-align:center;font-weight:900;letter-spacing:.18em;font-size:12px;margin-top:10px;min-height:1em}
-body:not([data-area]) #pArea{display:none}

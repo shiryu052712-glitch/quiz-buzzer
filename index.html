@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>早押しクイズ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=11">
 <style>:root{--qfont:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",sans-serif}</style>
 <style>
 /* ===== 参加者画面：NYクイズ大会（黄色×青・ゴーグル風） ===== */
@@ -41,6 +41,12 @@ body.pl > p.mut{color:#1B2F5C}
 #sSide .buzz .sw,#sOverlay .buzz .sw{outline:2px solid #fff}
 #sOverlay{background:rgba(27,47,92,.95)}
 
+/* エリアが変わった瞬間（参加者ボタン画面）：ふわっと切り替える。配色は各版の index.html の body[data-area=...] */
+body.pl{transition:background-color .6s,color .6s}
+body.areaFx.pl #pPlay,body.areaFx.pl #pJoin{animation:areaIn .9s ease-out}
+@keyframes areaIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+#pArea{text-align:center;font-weight:900;letter-spacing:.18em;font-size:12px;margin-top:10px;min-height:1em}
+body:not([data-area]) #pArea{display:none}
 /* ===== エリア連動（今のスライドのエリアで参加者ボタン・プロジェクターの色が変わる。minion＝上の基本デザインのまま） ===== */
 body.pl[data-area=ny] #pArea::after{content:"NEW YORK"}
 body.pl[data-area=minion] #pArea::after{content:"MINION PARK"}
@@ -108,6 +114,6 @@ body[data-area=final]:not(.pl){--bg:#1B1633;--well:#2B2450}
 <script>window.APP = { brand: "NYクイズ大会", room: "rec2027", spotifyClientId: "2f19df05146f4fb29b301ec4130c9679" };</script>
 <script src="spotify.js?v=7"></script>
 <script src="sounds.js?v=1"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
