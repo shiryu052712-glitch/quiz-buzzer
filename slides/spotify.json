@@ -171,76 +171,34 @@
    "chorus_ms": 58570
   },
   "♪29": {
-   "title": "雪の華",
-   "artist": "中島美嘉",
-   "uri": "spotify:track:5R73heiC9M9u94jsNrS2BF",
-   "chorus_ms": 88970
-  },
-  "♪30": {
    "title": "クリスマスソング",
    "artist": "back number",
    "uri": "spotify:track:5P8ZvBQoCrujjNcLAxO3Su",
    "chorus_ms": 98720
   },
-  "♪31": {
-   "title": "Destiny Journeys",
-   "artist": "Vaundy",
-   "uri": "spotify:track:0KW4FOvRBxXSsRBOwHWL42",
-   "chorus_ms": 62750
-  },
-  "♪32": {
-   "title": "勇者",
-   "artist": "YOASOBI",
-   "uri": "spotify:track:0YTM7bCx451c6LQbkddy4Q",
-   "chorus_ms": 57890
-  },
-  "♪33": {
-   "title": "ベテルギウス",
-   "artist": "優里",
-   "uri": "spotify:track:4JK1kDUdH9RTBQrrSO1QfR",
-   "chorus_ms": 43200
-  },
-  "♪34": {
-   "title": "ケセラセラ",
-   "artist": "Mrs. GREEN APPLE",
-   "uri": "spotify:track:7LFmbnj5NNdsNFTQgW4lGI",
-   "chorus_ms": 67560
-  },
-  "♪35": {
-   "title": "SPECIALZ",
-   "artist": "King Gnu",
-   "uri": "spotify:track:5oQpH1uuZte4axR411rIlN",
-   "chorus_ms": 51330
-  },
-  "♪36": {
-   "title": "Subtitle",
-   "artist": "Official髭男dism",
-   "uri": "spotify:track:5ZkHkXPHrIM8K5twCe78i9",
-   "chorus_ms": 68410
-  },
-  "♪37": {
-   "title": "ミックスナッツ",
-   "artist": "Official髭男dism",
-   "uri": "spotify:track:4JAAPHvBxmRsSXeu9gVdxc",
-   "chorus_ms": 56940
-  },
-  "♪38": {
+  "♪30": {
    "title": "Yes! 東京",
    "artist": "EBiDAN",
    "uri": "spotify:track:7L1UsUbSqowTKwrgT0v8AS",
    "chorus_ms": 72160
   },
-  "♪39": {
+  "♪31": {
    "title": "しわあわせ",
    "artist": "Vaundy",
    "uri": "spotify:track:4GvJskA0Jn4NorP2YWxuaf",
    "chorus_ms": 47820
   },
-  "♪40": {
+  "♪32": {
    "title": "結び",
    "artist": "Ayumu Imazu",
    "uri": "spotify:track:2j0mQg77Ivev2aIksyiiqc",
    "chorus_ms": 44600
+  },
+  "♪33": {
+   "title": "Destiny Journeys",
+   "artist": "Vaundy",
+   "uri": "spotify:track:0KW4FOvRBxXSsRBOwHWL42",
+   "chorus_ms": 62750
   }
  }
 }
