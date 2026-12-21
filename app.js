@@ -162,6 +162,7 @@ document.body.insertAdjacentHTML("afterbegin", `
       <div><span id="pMyTeam" class="pill"></span></div>
       <button class="sm" id="pEdit">チーム変更</button>
     </div>
+    <div id="pArea"></div>
     <div class="center" style="margin-top:12px">
       <div class="mut" id="pQ">第 1 問</div>
       <div id="pMsg" style="font-size:22px;font-weight:800;margin-top:6px">待機中</div>
@@ -818,6 +819,19 @@ function startHost(){
     if (S.config) $("sSnd").querySelectorAll("[data-snd]").forEach(sel=>{ if (document.activeElement!==sel) sel.value = String(sndIdx(sel.dataset.snd)); });
   });
 }
+/* エリア（ny / minion / sf / final）：今のスライドの area を body[data-area] に入れ、
+   参加者ボタン・プロジェクターの見た目を各版の index.html の CSS で切り替える。area が無いスライドでは何も変わらない。 */
+let curArea = null;
+function setArea(i){
+  const a = SLIDES?.[i]?.area || "";
+  if (a === curArea) return;
+  const first = curArea === null; curArea = a;
+  if (a) document.body.dataset.area = a; else delete document.body.dataset.area;
+  if (first) return;
+  document.body.classList.remove("areaFx"); void document.body.offsetWidth;   // エリアが変わった瞬間の切り替え演出
+  document.body.classList.add("areaFx");
+  clearTimeout(setArea.t); setArea.t = setTimeout(() => document.body.classList.remove("areaFx"), 1200);
+}
 function flash(btn, txt){ const o=btn.textContent; btn.textContent=txt; setTimeout(()=>btn.textContent=o, 1200); }
 
 /* ===================== PLAYER ===================== */
@@ -908,6 +922,8 @@ function startPlayer(){
     }
   }
   subscribe(render);
+  // 今のスライドのエリアに合わせてボタンの見た目を変える
+  loadSlides().then(list => { if (list) DB.on(R("slide"), v => setArea(v?.i || 0)); });
 }
 
 /* ===================== SCREEN ===================== */
@@ -944,6 +960,7 @@ function startScreen(){
     $("sSlideView").classList.toggle("withScore", !!d.score);
     $("sSlideView").classList.toggle("pop", !d.buzz && !!d.pop);
     stage.show(sl.i||0, `${sl.i||0}:${sl.at||0}`);
+    setArea(sl.i||0);
     stage.pause(buzzOrder().some(b => !S.judge?.[b.pid]));   // 押されたら問題文の表示を止める
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
     setStatus($("sStatus2"));
