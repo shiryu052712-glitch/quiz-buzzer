@@ -95,11 +95,23 @@ const deviceQ = () => get("device") ? "?device_id=" + encodeURIComponent(get("de
 /* 命令は順番に1つずつ送る（連打で順番が入れ替わらないように） */
 const queue = f => (busy = busy.then(f).catch(e => setMsg(errText(e), true)));
 
+/* 音量：BGMも同じSpotifyで流すので、イントロ（とこたえのサビ）の間だけ大きくし、イントロ以外のスライドに戻ったらBGMの音量に戻す。
+   音量の失敗（端末が音量操作に非対応など）で曲の再生は止めない。 */
+const vol = k => Math.max(0, Math.min(100, Number(get("vol-" + k) ?? (k === "bgm" ? 30 : 80))));
+let volMode = null;   // 最後にこの画面から設定した音量の種類（"intro" / "bgm"）
+async function setVol(kind, force){
+  if (!opt("vol") || (!force && volMode === kind)) return;
+  volMode = kind;
+  try{ await api("PUT", `/me/player/volume?volume_percent=${vol(kind)}` + (get("device") ? "&device_id=" + encodeURIComponent(get("device")) : "")); }
+  catch(e){ volMode = null; setMsg("音量を変えられませんでした：" + (e.status === 403 ? "この端末は音量の操作に対応していません" : errText(e)), true); }
+}
+const toBgm = () => { if (volMode === "intro") queue(() => setVol("bgm")); };
+
 function play(label, pos){
   const s = song(label); if (!s) return;
   songLabel = label; playing = true; pausedByBuzz = false; if (pos == null) chorusDone = null; draw();
   const at = pos ?? (s.start_ms||0);
-  return queue(async () => { await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:at}); setMsg(pos != null ? `▶ ${label} サビ（${fmt(at)}）から` : `▶ ${label} ${s.title}`); });
+  return queue(async () => { await setVol("intro"); await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:at}); setMsg(pos != null ? `▶ ${label} サビ（${fmt(at)}）から` : `▶ ${label} ${s.title}`); });
 }
 /* 正解した時：サビが登録されていればそこから、なければ続きから */
 function chorus(label){
@@ -157,7 +169,7 @@ function pause(byBuzz=false){
 function resume(){
   if (playing || !songLabel) return;
   playing = true; pausedByBuzz = false; draw();
-  return queue(async () => { await api("PUT", "/me/player/play" + deviceQ()); setMsg("▶ 続きから再生"); });
+  return queue(async () => { await setVol("intro"); await api("PUT", "/me/player/play" + deviceQ()); setMsg("▶ 続きから再生"); });
 }
 
 async function loadDevices(){
@@ -195,12 +207,19 @@ function build(){
     else if (a === "chorus" && lab){ cancelPending(); chorus(lab); }
     else if (a === "setchorus" && lab) saveChorus(lab);
     else if (a === "clrchorus" && lab && CTX){ if (confirm(`${lab} のサビ登録を消しますか？`)) CTX.DB.remove(CTX.R(`spotify/chorus/${ckey(lab)}`)); }
+    else if (a === "volbgm") queue(() => setVol("bgm", true));
     else if (a === "chgid"){ if (confirm("Client ID を入れ直しますか？（ログインもやり直しになります）")){ logout(); put("client", null); render(); } }
   };
   $ui.onchange = e => {
     if (e.target.id === "spDev"){ put("device", e.target.value); put("dname", e.target.selectedOptions[0]?.textContent.replace(/（.*$/,"")); }
     if (e.target.dataset.o) put("o-" + e.target.dataset.o, e.target.checked ? "1" : "0");
+    if (e.target.dataset.vol){
+      // 動かした方の音量が今使われている時だけ、すぐSpotifyに反映して確かめられるようにする
+      const k = e.target.dataset.vol; put("vol-" + k, e.target.value);
+      if (volMode === k) queue(() => setVol(k, true));
+    }
   };
+  $ui.oninput = e => { if (e.target.dataset.vol){ const o = $ui.querySelector("#spV-" + e.target.dataset.vol); if (o) o.textContent = e.target.value; } };
   render();
 }
 function render(){
@@ -224,6 +243,13 @@ function render(){
         <button class="grow" data-sp="chorus">♪ サビから</button><button class="sm" data-sp="setchorus">今の位置をサビに登録</button>
       </div>
       <div id="spChorus" class="mut" style="font-size:13px;margin-top:4px"></div>
+      <div style="margin-top:12px">
+        ${chk("vol","イントロの時だけ音量を上げる（BGMも同じSpotifyで流す時）")}
+        <label>イントロ・サビの音量：<b id="spV-intro">${vol("intro")}</b></label>
+        <input type="range" min="0" max="100" step="5" data-vol="intro" value="${vol("intro")}" style="width:100%">
+        <label>BGMの音量（イントロ以外のスライドに戻ったらこの音量に）：<b id="spV-bgm">${vol("bgm")}</b></label>
+        <div class="row"><input type="range" min="0" max="100" step="5" data-vol="bgm" value="${vol("bgm")}" class="grow"><button class="sm" data-sp="volbgm">今すぐBGM音量に</button></div>
+      </div>
       <details style="margin-top:10px"><summary class="mut">自動の設定</summary>
         ${chk("auto","イントロの問題スライドに進んだら自動で再生")}
         ${chk("buzz","誰かが押したら一時停止")}
@@ -279,8 +305,9 @@ window.SPOTIFY = {
       } else if (s.kind === "answer" && lab){
         cancelPending(); notStarted = null;
         if (opt("ans") && chorusDone !== lab) chorus(lab);
-      } else if (!lab && opt("stop")){
-        cancelPending(); pause();
+      } else if (!lab){
+        if (opt("stop")){ cancelPending(); pause(); }
+        toBgm();
       }
     }
     draw();
