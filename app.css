@@ -192,3 +192,12 @@ html,body{overflow-x:hidden;max-width:100%}
 #screen .gainStar.s3{right:28%;bottom:-18%;animation-delay:calc(var(--gd,0ms) + 480ms);font-size:min(3.6vh,2vw)}
 #screen .gainStar.s4{left:62%;top:-30%;animation-delay:calc(var(--gd,0ms) + 650ms);font-size:min(3.2vh,1.8vw)}
 @keyframes gainStar{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.4) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(200deg)}}
+/* 運営：いまの問題の答え（スマホでも一目で分かるように大きく） */
+#hAns{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px;padding:10px 14px;border-radius:10px;background:#fff6cc;color:#1a1400;border:3px solid var(--acc)}
+#hAns.hidden{display:none}
+#hAns.shown{background:#d9f7e4;border-color:var(--ok)}
+#hAns .ansLab{flex:none;font-size:13px;font-weight:800;color:#fff;background:#d4352b;padding:2px 10px;border-radius:99px;align-self:center}
+#hAns.shown .ansLab{background:#1f9d55}
+#hAns .ansMain{font-size:clamp(24px,7vw,34px);line-height:1.2;font-weight:900;overflow-wrap:anywhere}
+#hAns .ansSub{flex-basis:100%;font-size:14px;color:#4a4220;overflow-wrap:anywhere}
+@media(max-width:720px){#hAns{margin:0}}
