@@ -54,22 +54,23 @@ body.pl[data-area=sf] #pArea::after{content:"SAN FRANCISCO"}
 body.pl[data-area=final] #pArea::after{content:"★ ALL AREAS ★"}
 body.pl[data-area=conan] #pArea::after{content:"🔍 DETECTIVE FILE"}
 .pl #pArea{color:#2B5DA6}
-/* --- NY：夜の摩天楼。紺×金×レンガ（落ち着いたアールデコ） --- */
-body.pl[data-area=ny]{background:radial-gradient(ellipse at 50% 0%,#2C3D54,#1E2A3A 70%) fixed #1E2A3A;color:#F3ECDF}
-body.pl[data-area=ny] #pArea{color:#D4AF63}
-body.pl[data-area=ny] #player h1,body.pl[data-area=ny] #pMsg{color:#F3ECDF}
-body.pl[data-area=ny] .brand{color:#D4AF63}
-body.pl[data-area=ny] #player .card{background:#26354A;border:2px solid #D4AF63;box-shadow:0 0 0 4px #1E2A3A,0 0 0 5px #D4AF63}
-body.pl[data-area=ny] #player label,body.pl[data-area=ny] #player .mut{color:#C9BFAE}
-body.pl[data-area=ny] #player button.sm{background:#D4AF63;color:#1E2A3A}
-body.pl[data-area=ny] .goggle::before{height:12px;background:none;border-top:2px solid #D4AF63;border-bottom:2px solid #D4AF63}
-body.pl[data-area=ny] #bigbtn{border:14px solid #D4AF63;outline:3px solid #8C7440;outline-offset:4px;background:#2A3A4E;color:#7F8C9E;box-shadow:0 10px 0 #0F1722}
-body.pl[data-area=ny] #bigbtn.armed{background:radial-gradient(circle at 35% 30%,#C9524A,#8E2F2A 60%,#5C1D1A);color:#F3ECDF;text-shadow:0 3px 0 #3E1311;animation:nyPulse 1.1s infinite}
-body.pl[data-area=ny] #bigbtn.armed:active{box-shadow:0 2px 0 #0F1722;animation:none}
-body.pl[data-area=ny] #bigbtn.done{background:radial-gradient(circle at 35% 30%,#F1D99A,#D4AF63 60%,#A8853E);color:#1E2A3A;box-shadow:0 10px 0 #0F1722}
-@keyframes nyPulse{50%{outline-color:#F1D99A;outline-width:7px;box-shadow:0 10px 0 #0F1722,0 0 40px rgba(212,175,99,.55)}}
-body.pl[data-area=ny] #player .teamPick .pick{background:#F3ECDF;color:#1E2A3A;border:3px solid #D4AF63;box-shadow:0 5px 0 #0F1722}
-body.pl[data-area=ny] #player .teamPick .pick.cur{outline:4px solid #8E2F2A}
+/* --- NY：レンガ造りの夜の街並み。レンガ壁×鉄（非常階段）×街灯の金色（2026-12-21） --- */
+body{--nyBrick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44'%3E%3Crect width='64' height='44' fill='%23241A18'/%3E%3Crect x='2' y='2' width='60' height='18' fill='%23602C23'/%3E%3Crect x='-30' y='24' width='60' height='18' fill='%23552720'/%3E%3Crect x='34' y='24' width='60' height='18' fill='%236A3127'/%3E%3C/svg%3E")}
+body.pl[data-area=ny]{background:radial-gradient(ellipse at 50% -5%,rgba(255,196,110,.34),transparent 55%),linear-gradient(rgba(22,10,8,.45),rgba(22,10,8,.7)),var(--nyBrick) 0 0/64px 44px,#2A1714;background-attachment:fixed;color:#F6EFE1}
+body.pl[data-area=ny] #pArea{color:#F2C46D;text-shadow:0 2px 4px #000}
+body.pl[data-area=ny] #player h1,body.pl[data-area=ny] #pMsg{color:#F6EFE1;text-shadow:0 2px 4px rgba(0,0,0,.8)}
+body.pl[data-area=ny] .brand{color:#F2C46D;text-shadow:0 2px 4px #000}
+body.pl[data-area=ny] #player .card{background:#221C1A;border:2px solid #F2C46D;box-shadow:0 0 0 4px #221C1A,0 0 0 5px #8E2F2A,0 8px 18px rgba(0,0,0,.6)}
+body.pl[data-area=ny] #player label,body.pl[data-area=ny] #player .mut{color:#D8CCB8}
+body.pl[data-area=ny] #player button.sm{background:#F2C46D;color:#221C1A}
+body.pl[data-area=ny] .goggle::before{height:14px;background:repeating-linear-gradient(90deg,#221C1A 0 4px,transparent 4px 14px);border-top:4px solid #221C1A;border-bottom:4px solid #221C1A}
+body.pl[data-area=ny] #bigbtn{border:14px solid #221C1A;outline:3px solid #F2C46D;outline-offset:2px;background:radial-gradient(circle at 35% 30%,#4A3832,#2E2320 70%);color:#9C8E84;box-shadow:0 10px 0 #120C0B}
+body.pl[data-area=ny] #bigbtn.armed{background:radial-gradient(circle at 35% 30%,#C9524A,#8E2F2A 60%,#5C1D1A);color:#FFF6E4;text-shadow:0 3px 0 #3E1311;animation:nyPulse 1.1s infinite}
+body.pl[data-area=ny] #bigbtn.armed:active{box-shadow:0 2px 0 #120C0B;animation:none}
+body.pl[data-area=ny] #bigbtn.done{background:radial-gradient(circle at 35% 30%,#FFF1C4,#F2C46D 55%,#B8862F);color:#221C1A;box-shadow:0 10px 0 #120C0B,0 0 46px rgba(242,196,109,.6)}
+@keyframes nyPulse{50%{outline-color:#FFE3A3;outline-width:7px;box-shadow:0 10px 0 #120C0B,0 0 44px rgba(242,196,109,.6)}}
+body.pl[data-area=ny] #player .teamPick .pick{background:#F6EFE1;color:#2A1A16;border:3px solid #221C1A;box-shadow:0 5px 0 #120C0B}
+body.pl[data-area=ny] #player .teamPick .pick.cur{outline:4px solid #F2C46D}
 /* --- サンフランシスコ：港町。海のティール×夕日のオレンジ、ボタンは浮き輪 --- */
 body.pl[data-area=sf]{background:linear-gradient(180deg,#0E4A57,#137482) fixed #0E4A57;color:#fff}
 body.pl[data-area=sf] #pArea{color:#F4A259}
@@ -123,7 +124,8 @@ body.pl[data-area=conan] #bigbtn.done{background:radial-gradient(circle at 32% 2
 body.pl[data-area=conan] #player .teamPick .pick{background:#F3EEE3;color:#14213D;border:3px solid #C8102E;box-shadow:0 5px 0 #0A1226}
 body.pl[data-area=conan] #player .teamPick .pick.cur{outline:4px solid #FF4D57}
 /* --- プロジェクター：スライドの周り（得点欄）の色もエリアに合わせる --- */
-body[data-area=ny]:not(.pl){--bg:#1E2A3A;--well:#2A3A4E}
+body[data-area=ny]:not(.pl){--bg:#2A1714;--well:#3D2620}
+body[data-area=ny]:not(.pl) #sSide,body[data-area=ny]:not(.pl) #sSideScore{background:linear-gradient(rgba(26,12,10,.74),rgba(26,12,10,.74)),var(--nyBrick) 0 0/64px 44px,#2A1714}
 body[data-area=sf]:not(.pl){--bg:#0E4A57;--well:#155B69}
 body[data-area=final]:not(.pl){--bg:#1B1633;--well:#2B2450}
 body[data-area=conan]:not(.pl){--bg:#14213D;--well:#22325A}
