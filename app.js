@@ -286,7 +286,7 @@ function soundButton(btn){
   paint();
 }
 /* 運営・プロジェクター画面：受付開始で出題音、○✕で正解音・不正解音 */
-let lastRang = null, seenJudge = null, wasOpen = null;
+let lastRang = null, seenJudge = null, wasOpen = null, wasHw, seenLog = null;
 function ringOnFirstBuzz(){
   const open = !!S.state?.open, n = Object.keys(S.buzzes||{}).length, key = S.state?.round;
   if (wasOpen !== null && open && !wasOpen && soundOn) playSnd("start");
@@ -295,6 +295,16 @@ function ringOnFirstBuzz(){
   else {
     if (n && lastRang !== key && open){ lastRang = key; }  // 回答音は押した本人のスマホだけで鳴らす
     if (!n && lastRang === key) lastRang = "none";
+  }
+  /* 手書きクイズ：問題スライドに進んだ時に出題音（早押しの受付はしないので open では鳴らない） */
+  const hw = S.state?.hw ? key : null;
+  if (wasHw !== undefined && hw != null && hw !== wasHw && soundOn) playSnd("start");
+  wasHw = hw;
+  /* 手書きクイズ：正解チームに加点が入った瞬間（新しい「手書き正解」の記録）に正解音 */
+  if (S.logLoaded){
+    const keys = Object.keys(S.log||{});
+    if (seenLog && soundOn && keys.some(k => !seenLog.has(k) && S.log[k]?.why === "手書き正解")) playSnd("ok");
+    seenLog = new Set(keys);
   }
   const prev = seenJudge; seenJudge = {key, j:{...(S.judge||{})}};
   if (!prev || prev.key !== key || !soundOn) return;
@@ -581,7 +591,7 @@ function subscribe(onChange){
   DB.on(R("scores"), v=>{S.scores=v||{}; S.scoresLoaded=true; onChange();});
   DB.on(R("pscores"), v=>{S.pscores=v||{}; onChange();});
   DB.on(R("players"), v=>{S.players=v||{}; onChange();});
-  DB.on(R("log"), v=>{S.log=v||{}; onChange();});
+  DB.on(R("log"), v=>{S.log=v||{}; S.logLoaded=true; onChange();});
   DB.on(R("state"), v=>{
     S.state = v || {round:1, open:false};
     if (S.state.round !== round){
@@ -1071,7 +1081,6 @@ function startScreen(){
     }
     // オープンした瞬間だけ「せーの！」の演出（その後の描き直しでは演出しない）
     const fresh = hwOpenedRound !== S.state.round; hwOpenedRound = S.state.round;
-    if (fresh) playSnd("start");
     hwBox.className = "open" + (fresh ? " fresh" : "");
     hwBox.innerHTML = `<div class="hwSeno">せーの！</div><div class="hwCards" style="--n:${teams.length}">${teams.map((t,i)=>{ const a = hw["t"+i];
       return `<div class="hwCard" style="--tc:${teamColor(i)}"><div class="hwCardIn"><div class="hwCardHd">${esc(t)}</div>
