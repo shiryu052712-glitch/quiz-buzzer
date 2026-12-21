@@ -363,7 +363,7 @@ function makeLocal(){
 let DB, ROOM, CFGSTR;
 const R = p => `rooms/${ROOM}/${p}`;
 const S = { config:null, state:null, players:{}, buzzes:{}, judge:{}, scores:{}, pscores:{}, log:{} };
-const DEFAULT_CONFIG = { teams:["Aチーム","Bチーム","Cチーム","Dチーム"], plus:10, minus:0 };
+const DEFAULT_CONFIG = { teams:["Aチーム","Bチーム","Cチーム"], plus:10, minus:0 };
 const teamsOf = () => (S.config?.teams?.length ? S.config.teams : DEFAULT_CONFIG.teams);
 const teamColor = i => COLORS[i % COLORS.length];
 
