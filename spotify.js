@@ -86,7 +86,10 @@ let MAP = null, list = null, $ui = null;
 let cur = null, curLabel = null, songLabel = null, playing = false, pausedByBuzz = false, busy = Promise.resolve();
 let CTX = null, CHORUS = {}, chorusDone = null, pending = null, notStarted = null;
 /* サビの位置（ミリ秒）。運営画面で登録したもの（Firebase）を優先し、なければ spotify.json の chorus_ms */
-const ckey = label => "s" + String(label).replace(/[^0-9]/g, "");
+/* 運営画面で登録したサビ位置のキー。2026-12-21 にUSJ版の♪29以降の曲順が変わったので、
+   それ以前に♪29以降で登録した位置（別の曲のもの）は使わず、新しいキー（v2s29…）にする */
+const ckey = label => { const n = Number(String(label).replace(/[^0-9]/g, "")); return (APP_ROOM_V2 && n >= 29 ? "v2s" : "s") + n; };
+const APP_ROOM_V2 = (window.APP?.room || "rec2027") === "rec2027";   // USJ版だけ（アイドル版は曲順そのまま）
 const chorusOf = label => CHORUS[ckey(label)] ?? song(label)?.chorus_ms ?? null;
 const fmt = ms => `${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`;
 const opt = (k, d=true) => (get("o-" + k) ?? (d ? "1" : "0")) === "1";

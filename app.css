@@ -201,3 +201,38 @@ html,body{overflow-x:hidden;max-width:100%}
 #hAns .ansMain{font-size:clamp(24px,7vw,34px);line-height:1.2;font-weight:900;overflow-wrap:anywhere}
 #hAns .ansSub{flex-basis:100%;font-size:14px;color:#4a4220;overflow-wrap:anywhere}
 @media(max-width:720px){#hAns{margin:0}}
+/* ===== 手書きクイズ ===== */
+/* 参加者：書くところ */
+#pHw{margin:14px 0 6px}
+.hwPad{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);border:3px solid currentColor;background:#fff}
+#pHwCanvas{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:none;background:#fff;cursor:crosshair}
+#pHwLock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.55);color:#fff;font-size:24px;font-weight:900}
+#pHwLock.hidden{display:none}
+#pHwMine{margin-top:12px;text-align:center}
+#pHwMine img{display:block;margin:4px auto 0;width:60%;border-radius:8px;border:2px solid #ccc;background:#fff}
+/* 運営：各チームの答え（オープン後にタップで正解を選ぶ） */
+.hwGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.hwTile{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:10px;border:3px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx,#fff);text-align:left;opacity:1!important}
+.hwTile img{width:100%;aspect-ratio:5/3;object-fit:contain;background:#fff;border-radius:6px}
+.hwTile .hwName{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.hwTile.sel{border-color:var(--ok,#2ecc71);box-shadow:0 0 0 3px var(--ok,#2ecc71)}
+.hwNone{display:flex;align-items:center;justify-content:center;aspect-ratio:5/3;color:#999;font-weight:700;background:rgba(0,0,0,.04);border-radius:6px}
+/* プロジェクター：回答中の表示と一斉オープン */
+#sHw{position:absolute;inset:0;pointer-events:none;z-index:5}
+#sHw.wait{inset:auto 0 0 0}
+#sHw .hwBar{display:flex;gap:1.2vw;align-items:center;justify-content:center;margin:0 auto 1.2vh;width:max-content;max-width:96%;padding:.8vh 1.6vw;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font-size:2.6vh}
+#sHw .hwChip{padding:.3vh 1vw;border-radius:99px;border:.3vh solid var(--tc);opacity:.55;font-weight:800}
+#sHw .hwChip.in{background:var(--tc);color:#111;opacity:1}
+#sHw.open{background:rgba(10,14,30,.88);display:flex;align-items:center;justify-content:center}
+#sHw .hwSeno{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:16vh;font-weight:900;color:#FFE45C;text-shadow:0 .8vh 0 rgba(0,0,0,.5);opacity:0}
+#sHw.fresh .hwSeno{animation:hwSeno 1.1s ease-out both}
+@keyframes hwSeno{0%{opacity:0;transform:translateY(-50%) scale(.4)}25%{opacity:1;transform:translateY(-50%) scale(1.1)}70%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translateY(-50%) scale(1.3)}}
+#sHw .hwCards{display:grid;grid-template-columns:repeat(min(var(--n),3),1fr);gap:2vw;width:94%;perspective:1400px}
+#sHw .hwCard{--tc:#888}
+#sHw .hwCardIn{border-radius:1.6vh;overflow:hidden;background:#fff;border:.6vh solid var(--tc);box-shadow:0 1vh 3vh rgba(0,0,0,.5);transform-origin:center}
+#sHw.fresh .hwCardIn{animation:hwFlip .7s cubic-bezier(.2,.8,.3,1.2) 1s both}
+@keyframes hwFlip{0%{transform:rotateY(90deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+#sHw .hwCardHd{background:var(--tc);color:#111;font-weight:900;font-size:3.4vh;text-align:center;padding:.6vh}
+#sHw .hwCardBody{aspect-ratio:5/3;display:flex;align-items:center;justify-content:center;background:#fff}
+#sHw .hwCardBody img{width:100%;height:100%;object-fit:contain}
+#sHw .hwNone{font-size:3vh;background:none}
