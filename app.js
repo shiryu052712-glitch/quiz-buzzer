@@ -54,6 +54,12 @@ document.body.insertAdjacentHTML("afterbegin", `
       <div id="hStageBox"></div>
       <div>
         <div id="hAns" class="hidden"></div>
+        <!-- 最終結果発表（「結果発表」スライドの時だけ出る）。「次へ ▶」でも1つずつ発表できる -->
+        <div id="hRes" class="hidden">
+          <div class="row"><button class="pri grow" id="bResNext">3位を発表</button><button class="sm" id="bResBack">1つ戻す</button></div>
+          <div class="row" style="margin-top:6px"><span class="mut">発表の順番</span><select id="hResOrder" class="grow" style="min-width:0"><option value="321">3位 → 2位 → 1位</option><option value="312">3位 → 1位 → 2位</option></select></div>
+          <div id="hResInfo" class="mut" style="margin-top:6px"></div>
+        </div>
         <div class="row slnav" id="hSlNav">
           <button id="bSlPrev">◀ 前</button>
           <span id="hNavStatus" class="status">待機中</span>
@@ -445,6 +451,39 @@ function renderScoreList(el, big){
     </div>`; }).join("");
 }
 
+/* ===================== 最終結果発表 =====================
+   スライドの文字が「結果発表」だけのスライドで使う。rooms/<room>/slide/res = {step, order}
+   step＝発表した数（0＝まだタイトルだけ）、order＝"321"（3位→2位→1位）/ "312"（3位→1位→2位）。
+   順位は今の得点から自動で出す。同点は同じ順位（例 1位・1位・3位）で、同じ順位のチームは一緒に発表する。 */
+const isResultSlide = s => !!s && s.kind === "other" && (s.text||"").trim() === "結果発表";
+function resultPlan(order){
+  const teams = teamsOf(), vals = teams.map((n,i)=>S.scores?.["t"+i]||0);
+  const place = vals.map(v => 1 + vals.filter(w => w > v).length);
+  const seq = [...new Set(place)].sort((a,b)=>b-a);                 // 下の順位から発表
+  if (order === "312" && seq.length >= 3) seq.push(seq.splice(-2, 1)[0]);   // …3位 → 1位 → 2位
+  const rows = teams.map((t,i)=>({i, name:t, pts:vals[i], place:place[i], mem:(APP.members||[])[i]||[]})).sort((a,b)=>a.place-b.place || a.i-b.i);
+  return {seq, rows};
+}
+const resStep = () => Math.max(0, Number(S.slide?.res?.step)||0);
+const resOrder = () => S.slide?.res?.order === "312" ? "312" : "321";
+/* 1位の発表のファンファーレ（音源を足さずに Web Audio で合成：ド・ド・ド・ミー、ド・ミ・ソー） */
+function fanfare(){
+  try{
+    const c = ac(), t0 = c.currentTime + 0.05;
+    const out = c.createGain(); out.gain.value = 0.22; out.connect(c.destination);
+    const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600; lp.connect(out);
+    [[523,0,.14],[523,.17,.14],[523,.34,.14],[659,.51,.55],[523,1.12,.16],[659,1.3,.16],[784,1.48,1.4]].forEach(([f,st,d]) => {
+      [1, 1.26, 1.5].forEach((m,k) => {       // 和音にして金管っぽく
+        const o = c.createOscillator(), g = c.createGain(), t = t0 + st;
+        o.type = "sawtooth"; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(k ? 0.35 : 0.6, t + 0.03);
+        g.gain.setValueAtTime(k ? 0.35 : 0.6, t + d); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.25);
+        o.connect(g); g.connect(lp); o.start(t); o.stop(t + d + 0.3);
+      });
+    });
+  }catch(_){}
+}
+
 function renderBuzzList(el, host){
   const list = buzzOrder();
   if (!list.length){ el.innerHTML = `<p class="mut">${S.state?.open?"受付中…":"まだ誰も押していません"}</p>`; return; }
@@ -473,6 +512,7 @@ function renderBuzzList(el, host){
    第N問（round）= 何個目の問題スライドか。ヒント・こたえは直前の問題と同じ round。 */
 const SLIDES_BASE = "slides/";
 let SLIDES = null, QOF = [], QLABEL = [];
+let paintResHook = null;   // 運営画面：得点が変わったら結果発表の欄を描き直す
 async function loadSlides(){
   try{
     const r = await fetch(SLIDES_BASE + "slides.json", {cache:"no-cache"});
@@ -763,7 +803,36 @@ function startHost(){
       if (isSkipped(cur)) k.textContent += "（出題しない設定）";
       $("bSlPrev").disabled = stepFrom(cur, -1) < 0; $("bSlNext").disabled = nxi < 0;
       paintAns(s);
+      paintRes(s);
     };
+    /* 最終結果発表：「結果発表」スライドでは「次へ ▶」も1つずつの発表に使う */
+    const paintRes = s => {
+      const on = isResultSlide(s); show("hRes", on);
+      if (!on) return;
+      const {seq, rows} = resultPlan(resOrder()), st = resStep();
+      const nextPl = seq[st];
+      $("bResNext").textContent = nextPl ? `${nextPl}位を発表` : "全部発表しました";
+      $("bResNext").disabled = !nextPl; $("bResBack").disabled = !st;
+      if (document.activeElement !== $("hResOrder")) $("hResOrder").value = resOrder();
+      $("hResInfo").innerHTML = `いまの順位（運営だけに表示）：` + rows.map(r => `${seq.indexOf(r.place) < st ? "✓" : ""}${r.place}位 ${esc(r.name)} ${r.pts}点`).join("　");
+      if (nextPl) $("hNextInfo").textContent = `次：${nextPl}位を発表（スライドはこのまま）`;
+    };
+    const resMove = d => {
+      const n = resultPlan(resOrder()).seq.length, st = Math.min(Math.max(0, resStep() + d), n);
+      if (st !== resStep()) DB.update(R("slide/res"), {step: st, order: resOrder()});
+    };
+    // 結果発表スライドで、まだ発表が残っていれば「次へ」は発表を1つ進める（戻るも同じ）
+    const resConsume = dir => {
+      if (cur == null || !isResultSlide(list[cur])) return false;
+      const st = resStep(), n = resultPlan(resOrder()).seq.length;
+      if (dir > 0 && st < n){ resMove(1); return true; }
+      if (dir < 0 && st > 0){ resMove(-1); return true; }
+      return false;
+    };
+    $("bResNext").onclick = () => resMove(1);
+    $("bResBack").onclick = () => resMove(-1);
+    paintResHook = () => { if (cur != null) paintRes(list[cur]); };
+    $("hResOrder").onchange = () => DB.update(R("slide/res"), {step: resStep(), order: $("hResOrder").value});
     /* いまの問題の答え（運営だけに見える）。こたえスライドの文字「Q1 / こたえ / 答え / 補足… / Q. 問題文」から作る */
     const paintAns = s => {
       const el = $("hAns");
@@ -784,6 +853,7 @@ function startHost(){
       // upd があれば、得点などと一緒にまとめて書く（正解→こたえ）
       const setState = upd ? (p => { upd.state = stateWith(p); }) : setStateNow;
       if (upd){ upd["slide/i"] = i; upd["slide/at"] = at; } else DB.update(R("slide"), {i, at});
+      if (isResultSlide(s) && dir > 0 && prev !== i) DB.update(R("slide/res"), {step: 0, order: resOrder()});   // 前から来たらタイトルから
       const auto = $("hAuto").checked;
       if (s.kind === "question" && s.hw){
         setState({round, label, open:false, hw:true});   // 手書きクイズ：早押しの受付はしない
@@ -800,7 +870,7 @@ function startHost(){
     }
     // ボタンを押した後にフォーカスが残ると、スペースキーでそのボタンが押されてしまうので外す
     document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTimeout(()=>b.blur(), 0); });
-    $("bSlNext").onclick = () => go(stepFrom(cur, 1), 1);
+    $("bSlNext").onclick = () => { if (!resConsume(1)) go(stepFrom(cur, 1), 1); };
     /* 正解（○）で、問題（ヒント）スライドから次のこたえスライドへ進む */
     okNext = upd => {
       if (!$("hOkNext").checked || cur == null) return false;
@@ -818,7 +888,7 @@ function startHost(){
       if (ans < 0) return false;
       go(ans, 1, upd); return true;
     };
-    $("bSlPrev").onclick = () => go(stepFrom(cur, -1), -1);
+    $("bSlPrev").onclick = () => { if (!resConsume(-1)) go(stepFrom(cur, -1), -1); };
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
     $("bSlReplay").onclick = () => DB.update(R("slide"), {at:Date.now()});
 
@@ -865,8 +935,8 @@ function startHost(){
     $("hAuto").onchange = () => localStorage.setItem(AUTO_KEY, $("hAuto").checked ? "1" : "0");
     document.addEventListener("keydown", e => {
       if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); go(stepFrom(cur, 1), 1); }
-      else if (["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); go(stepFrom(cur, -1), -1); }
+      if (["ArrowRight","PageDown"," "].includes(e.key)){ e.preventDefault(); if (!resConsume(1)) go(stepFrom(cur, 1), 1); }
+      else if (["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); if (!resConsume(-1)) go(stepFrom(cur, -1), -1); }
     });
     DB.on(R("slide"), v => {
       S.slide = v || {i:0, at:0};
@@ -894,6 +964,7 @@ function startHost(){
     $("hCount").textContent = Object.keys(S.players||{}).length;
     renderBuzzList($("hBuzz"), true);
     renderScoreList($("hScore"));
+    if (SLIDES && S.slide) paintResHook?.();
     drawHw();
     window.SPOTIFY?.tick(S);
     if (S.config && !cfgShown){ cfgShown=true; $("sTeams").value=teamsOf().join("\n"); $("sPlus").value=S.config.plus; $("sMinus").value=S.config.minus; }
@@ -1086,6 +1157,29 @@ function startScreen(){
       return `<div class="hwCard" style="--tc:${teamColor(i)}"><div class="hwCardIn"><div class="hwCardHd">${esc(t)}</div>
         <div class="hwCardBody">${a?.img ? `<img src="${esc(a.img)}" alt="">` : `<span class="hwNone">（未提出）</span>`}</div></div></div>`; }).join("")}</div>`;
   }
+  /* 最終結果発表：「結果発表」スライドの上に、1位を上にして順位を重ねる。まだの順位は「？」。1位は金色＋紙吹雪＋ファンファーレ */
+  let resBox = null, resKey = "", resSeen = null;
+  function drawRes(on){
+    if (!resBox) return;
+    const st = on ? resStep() : 0, {seq, rows} = resultPlan(resOrder());
+    const shown = new Set(seq.slice(0, st));
+    const key = JSON.stringify([st, resOrder(), rows]);
+    if (!on || !st){ resSeen = on ? 0 : null; if (resKey !== "off"){ resKey = "off"; resBox.className = ""; resBox.innerHTML = ""; } return; }
+    if (key === resKey) return; resKey = key;
+    const prev = resSeen; resSeen = st;
+    const fresh = new Set(prev != null && st > prev ? seq.slice(prev, st) : []);
+    const gold = fresh.has(1);
+    resBox.className = "on";
+    resBox.innerHTML = `<div class="resHd">最終結果</div><div class="resRows">${rows.map(r => {
+      const open = shown.has(r.place);
+      return open ? `<div class="resRow p${Math.min(r.place,3)}${fresh.has(r.place) ? " fresh" : ""}" style="--tc:${teamColor(r.i)}">
+          <div class="resPl">${r.place}<small>位</small></div>
+          <div class="resNm"><b>${esc(r.name)}</b>${r.mem.length ? `<span>${r.mem.map(esc).join("・")}</span>` : ""}</div>
+          <div class="resPts">${r.pts}<small>点</small></div></div>`
+        : `<div class="resRow hide"><div class="resPl">？</div><div class="resNm"><b>？？？</b></div><div class="resPts">？</div></div>`;
+    }).join("")}</div>${gold ? `<div class="resConf">${Array.from({length:90}, (_,k) => `<i style="left:${(k*37)%100}%;--d:${(k%9)*0.17}s;--t:${2.6+(k%5)*0.45}s;--r:${(k*53)%360}deg;background:${["#F2C14E","#fff3c4","#ff6b6b","#4dabf7","#51cf66","#cc5de8"][k%6]}"></i>`).join("")}</div>` : ""}`;
+    if (fresh.size && soundOn){ if (gold) fanfare(); else playSnd("ok"); }
+  }
   let fxTimer = null;
   const draw = () => {
     ringOnFirstBuzz();
@@ -1098,6 +1192,8 @@ function startScreen(){
     if (!slideOn) return;
     const sl = S.slide || {i:0, at:0};
     const d = {view:"slide", score:true, ...(sl.disp||{}), buzz:false, pop:false};
+    const resOn = isResultSlide(SLIDES?.[sl.i||0]);
+    if (resOn) d.score = false;   // 結果発表の間は下の得点欄を隠す（先に順位がわからないように）
     show("sSlideView", d.view !== "board");
     show("sSide", !!d.buzz); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
     $("sSlideView").classList.toggle("withScore", !!d.score);
@@ -1106,6 +1202,7 @@ function startScreen(){
     setArea(sl.i||0);
     stage.pause(buzzOrder().some(b => !S.judge?.[b.pid]));   // 押されたら問題文の表示を止める
     drawHw();
+    drawRes(resOn);
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
     setStatus($("sStatus2"));
     renderScoreList($("sScore2"), true);
@@ -1116,6 +1213,7 @@ function startScreen(){
     if (!list) return;
     slideOn = true; stage = makeStage($("sStageBox"));
     hwBox = document.createElement("div"); hwBox.id = "sHw"; $("sStageBox").appendChild(hwBox);
+    resBox = document.createElement("div"); resBox.id = "sRes"; $("sStageBox").appendChild(resBox);
     DB.on(R("slide"), v => { S.slide = v; draw(); });
     // ダブルクリックで全画面
     $("sSlideView").ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();

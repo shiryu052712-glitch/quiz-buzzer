@@ -236,3 +236,28 @@ html,body{overflow-x:hidden;max-width:100%}
 #sHw .hwCardBody{aspect-ratio:5/3;display:flex;align-items:center;justify-content:center;background:#fff}
 #sHw .hwCardBody img{width:100%;height:100%;object-fit:contain}
 #sHw .hwNone{font-size:3vh;background:none}
+/* ===== 最終結果発表（プロジェクター：「結果発表」スライドの上に重ねる） ===== */
+#sRes{position:absolute;inset:0;pointer-events:none;z-index:6;display:none}
+#sRes.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;background:radial-gradient(ellipse at 50% 0%,rgba(58,45,107,.97),rgba(27,22,51,.97) 70%);overflow:hidden}
+#sRes .resHd{font-size:6vh;font-weight:900;color:#F2C14E;letter-spacing:.3em;text-shadow:0 .5vh 0 rgba(0,0,0,.4)}
+#sRes .resRows{display:flex;flex-direction:column;gap:2vh;width:86%}
+#sRes .resRow{--tc:#888;display:flex;align-items:center;gap:2.4vw;padding:1.6vh 2.4vw;border-radius:2vh;background:#2B2450;border:.5vh solid var(--tc);color:#fff;box-shadow:0 .8vh 0 #0E0B1E}
+#sRes .resRow.hide{border-color:#4a4370;color:#8D86B0;background:#231d42}
+#sRes .resPl{flex:none;width:12vh;font-size:8vh;font-weight:900;text-align:center;line-height:1}
+#sRes .resPl small,#sRes .resPts small{font-size:.45em;margin-left:.1em}
+#sRes .resNm{flex:1;min-width:0;display:flex;flex-direction:column}
+#sRes .resNm b{font-size:6vh;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sRes .resNm span{font-size:3.2vh;color:#CFC8EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sRes .resPts{flex:none;font-size:8vh;font-weight:900;font-variant-numeric:tabular-nums}
+#sRes .resRow.p1{background:linear-gradient(135deg,#FFE7A0,#F2C14E 45%,#C9932A);border-color:#fff3c4;color:#2A1E00;box-shadow:0 0 4vh rgba(242,193,78,.75),0 .8vh 0 #6b4c10;padding:2.4vh 2.4vw}
+#sRes .resRow.p1 .resNm span{color:#4a3600}
+#sRes .resRow.p1 .resPl,#sRes .resRow.p1 .resPts{font-size:10vh}
+#sRes .resRow.p2{border-color:#DDE3EA;background:#3a3466}
+#sRes .resRow.p3{border-color:#C98A55}
+#sRes .resRow.fresh{animation:resIn .7s cubic-bezier(.2,.9,.3,1.3) both}
+#sRes .resRow.p1.fresh{animation:resIn .9s cubic-bezier(.2,.9,.3,1.3) both,resGlow 1.6s ease-in-out .9s 3}
+@keyframes resIn{0%{opacity:0;transform:scale(.6) translateY(4vh)}100%{opacity:1;transform:none}}
+@keyframes resGlow{50%{box-shadow:0 0 9vh rgba(255,231,160,1),0 .8vh 0 #6b4c10;transform:scale(1.03)}}
+#sRes .resConf{position:absolute;inset:0;pointer-events:none}
+#sRes .resConf i{position:absolute;top:-4vh;width:1.2vh;height:2.2vh;border-radius:2px;opacity:0;animation:resFall var(--t) linear var(--d) forwards}
+@keyframes resFall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}85%{opacity:1}100%{opacity:0;transform:translateY(110vh) rotate(calc(var(--r) + 720deg))}}
