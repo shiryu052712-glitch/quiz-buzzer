@@ -69,10 +69,9 @@ document.body.insertAdjacentHTML("afterbegin", `
           <label class="chk"><input type="checkbox" id="hOkNext" checked>正解（○）を押したら次のスライド（こたえ）へ進む</label>
           <label>プロジェクターの画面</label>
           <select id="hView"><option value="slide">スライドを表示</option><option value="board">押した順・得点だけ（従来の画面）</option></select>
-          <label>スライドの隣に出すもの</label>
-          <label class="chk"><input type="checkbox" id="hShowBuzz" checked>押した順</label>
-          <label class="chk"><input type="checkbox" id="hShowScore" checked>チーム得点</label>
-          <label class="chk"><input type="checkbox" id="hPop" checked>押した順を隣に出さない時は、押されたら右下に小さく表示</label>
+          <label class="chk"><input type="checkbox" id="hShowScore" checked>スライドの下にチーム得点を出す</label>
+          <p class="mut" style="margin:4px 0">押した順はこの運営画面だけに表示されます（プロジェクター・参加者のスマホには出ません）。</p>
+          <input type="checkbox" id="hShowBuzz" class="hidden"><input type="checkbox" id="hPop" class="hidden">
           <p class="mut pc-only" style="margin-bottom:0">パソコンでは → / スペース / PageDown で次、← / PageUp で前（プレゼン用リモコンも使えます）。</p>
         </details>
         <details id="hQSel" style="margin-top:10px">
@@ -192,7 +191,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <div class="row"><span id="sStatus" class="status" style="font-size:28px;padding:10px 24px">待機中</span></div>
   </div>
   <div class="grid2" style="margin-top:16px">
-    <div class="card"><h2>押した順</h2><div id="sBuzz"></div></div>
+    <div class="card" id="sBuzzCard"><h2>押した順</h2><div id="sBuzz"></div></div>
     <div class="card"><h2>チーム得点</h2><div id="sScore"></div></div>
   </div>
 </div>
@@ -321,6 +320,10 @@ async function makeFirebase(cfg){
     remove:p=>db.ref(p).remove(),
     push:(p,v)=>db.ref(p).push(v),
     txn:(p,fn)=>db.ref(p).transaction(fn).then(r=>r.committed),
+    /* 複数の場所を1回でまとめて書く（得点・○✕・スライドがどの画面にも同時に届く）。inc(n) はサーバー側で足し算 */
+    multi:(base,upd)=>db.ref(base).update(upd),
+    inc:n=>firebase.database.ServerValue.increment(n),
+    key:()=>db.ref().push().key,
     now:()=>Date.now()+offset,
     onDisconnectRemove:p=>db.ref(p).onDisconnect().remove(),
   };
@@ -348,6 +351,9 @@ function makeLocal(){
     remove:p=>write(t=>put(t,p,null)),
     push:(p,v)=>write(t=>put(t,p+"/"+Date.now().toString(36)+(n++).toString(36).padStart(3,"0"),v)),
     txn:(p,fn)=>{ let ok=false; return write(t=>{ const r=fn(get(t,p)); if(r!==undefined){ put(t,p,r); ok=true; } }).then(()=>ok); },
+    multi:(base,upd)=>write(t=>{ for(const k in upd){ const v=upd[k], q=base+"/"+k; put(t,q, v&&v[".inc"]!=null ? (get(t,q)||0)+v[".inc"] : v); } }),
+    inc:n=>({".inc":n}),
+    key:()=>Date.now().toString(36)+(n++).toString(36).padStart(3,"0"),
     now:()=>Date.now(),
     onDisconnectRemove:()=>{},
   };
@@ -368,18 +374,37 @@ function buzzOrder(){
   return arr;
 }
 
+/* 加点のキラッ演出（プロジェクター）：得点が増えたチームを光らせて「+10」を出す。
+   画面は何度も描き直すので、演出の経過時間を覚えておいて続きから再生する */
+const GAIN_MS = 2600;
+const gainFx = {};            // チーム番号 → {at, d}
+let gainSeen = null;
+function trackGain(){
+  if (!S.scoresLoaded) return;   // 読み込み直後の得点は演出しない
+  const now = performance.now(), cur = {};
+  teamsOf().forEach((n,i) => { cur[i] = S.scores?.["t"+i]||0; });
+  if (gainSeen) for (const i in cur) if (cur[i] > (gainSeen[i]??0)) gainFx[i] = {at:now, d:cur[i]-(gainSeen[i]??0)};
+  gainSeen = cur;
+  for (const i in gainFx) if (now - gainFx[i].at > GAIN_MS) delete gainFx[i];
+}
+function gainHtml(i){
+  const g = gainFx[i]; if (!g) return {cls:"", st:"", fx:""};
+  const el = performance.now() - g.at;
+  return {cls:" gain", st:`--gd:-${Math.round(el)}ms;`,
+    fx:`<span class="gainShine"></span><span class="gainPop">+${g.d}</span>${[0,1,2,3,4].map(k=>`<span class="gainStar s${k}">✦</span>`).join("")}`};
+}
 function renderScoreList(el, big){
   const teams = teamsOf();
   const vals = teams.map((n,i)=>S.scores?.["t"+i]||0);
   const max = Math.max(1, ...vals.map(v=>Math.abs(v)));
   const order = teams.map((n,i)=>i).sort((a,b)=>vals[b]-vals[a]);
-  el.innerHTML = order.map((i,rank)=>`
-    <div class="team"><div class="mut" style="width:28px">${rank+1}位</div>
+  el.innerHTML = order.map((i,rank)=>{ const g = big ? gainHtml(i) : {cls:"",st:"",fx:""}; return `
+    <div class="team${g.cls}" style="${g.st}">${g.fx}<div class="mut" style="width:28px">${rank+1}位</div>
       <div class="sw" style="background:${teamColor(i)}"></div>
       <div class="grow"><div>${esc(teams[i])}</div><div class="bar" style="width:${Math.max(2,vals[i]/max*100)}%;background:${teamColor(i)}"></div></div>
       <div class="pts">${vals[i]}</div>
       ${el.id==="hScore"?`<button class="sm" data-adj="${i}" data-d="1">＋</button><button class="sm" data-adj="${i}" data-d="-1">－</button>`:""}
-    </div>`).join("");
+    </div>`; }).join("");
 }
 
 function renderBuzzList(el, host){
@@ -525,7 +550,7 @@ function setStatus(el){ el.textContent = statusText(); el.classList.toggle("open
 function subscribe(onChange){
   let round = null, unsubs = [];
   DB.on(R("config"), v=>{S.config=v; onChange();});
-  DB.on(R("scores"), v=>{S.scores=v||{}; onChange();});
+  DB.on(R("scores"), v=>{S.scores=v||{}; S.scoresLoaded=true; onChange();});
   DB.on(R("pscores"), v=>{S.pscores=v||{}; onChange();});
   DB.on(R("players"), v=>{S.players=v||{}; onChange();});
   DB.on(R("log"), v=>{S.log=v||{}; onChange();});
@@ -547,7 +572,9 @@ let okNext = null;   // スライド機能がある時だけ入る（正解で�
 function startHost(){
   show("host"); show("demoBanner", DB.demo); soundButton($("hSound"));
   const round = () => S.state?.round || 1;
-  const setState = patch => DB.set(R("state"), {round:round(), open:false, ...S.state, ...patch});
+  const stateWith = patch => ({round:round(), open:false, ...S.state, ...patch});
+  const setState = patch => DB.set(R("state"), stateWith(patch));
+  const setStateNow = setState;
 
   DB.txn(R("config"), c => c ? undefined : DEFAULT_CONFIG);
   DB.txn(R("state"), s => s ? undefined : {round:1, open:false});
@@ -568,13 +595,21 @@ function startHost(){
     const btn = e.target.closest("[data-j]"); if(!btn) return;
     const pid = btn.dataset.pid, j = btn.dataset.j, b = S.buzzes[pid]; if(!b) return;
     const prev = S.judge?.[pid];
+    if (prev === (j || undefined)) return;
     const cfg = S.config || DEFAULT_CONFIG;
     const val = x => x==="ok" ? Number(cfg.plus)||0 : x==="ng" ? Number(cfg.minus)||0 : 0;
-    // reverse previous judgement's points, apply new
-    if (prev) await addPoints(b.team, pid, -val(prev), "取消");
-    if (j) await addPoints(b.team, pid, val(j), j==="ok"?"正解":"不正解");
-    await (j ? DB.set(R(`judge/${round()}/${pid}`), j) : DB.remove(R(`judge/${round()}/${pid}`)));
-    if (j==="ok"){ setState({open:false}); if (prev !== "ok") okNext?.(); }
+    const rd = round();
+    /* 得点・○✕・（正解なら）こたえスライドへの移動を1回の書き込みにまとめる
+       → プロジェクターでは「こたえ表示」と「加点のキラッ」が同じ瞬間に出る */
+    const upd = {}, at = SERVER_TS;
+    const net = val(j) - (prev ? val(prev) : 0);
+    if (net) upd[`scores/t${b.team}`] = DB.inc(net);
+    // 「↶ 1つ戻す」用の記録（取消と新しい判定を別々に残す）
+    if (prev && val(prev)) upd[`log/${DB.key()}`] = {team:b.team, pid, delta:-val(prev), why:"取消", round:rd, at};
+    if (j && val(j)) upd[`log/${DB.key()}`] = {team:b.team, pid, delta:val(j), why:j==="ok"?"正解":"不正解", round:rd, at};
+    upd[`judge/${rd}/${pid}`] = j || null;
+    if (j==="ok" && !(prev !== "ok" && okNext?.(upd))) upd.state = stateWith({open:false});
+    await DB.multi(R(""), upd);
   };
 
   $("hScore").onclick = e => {
@@ -647,13 +682,15 @@ function startHost(){
       if (isSkipped(cur)) k.textContent += "（出題しない設定）";
       $("bSlPrev").disabled = stepFrom(cur, -1) < 0; $("bSlNext").disabled = nxi < 0;
     };
-    function go(i, dir){
+    function go(i, dir, upd){
       if (i < 0 || i >= list.length) return;
       clearTimeout(openTimer);
       const prev = cur;
       const s = list[i], round = QOF[i] || 1, label = QLABEL[i];
       const at = Date.now();
-      DB.update(R("slide"), {i, at});
+      // upd があれば、得点などと一緒にまとめて書く（正解→こたえ）
+      const setState = upd ? (p => { upd.state = stateWith(p); }) : setStateNow;
+      if (upd){ upd["slide/i"] = i; upd["slide/at"] = at; } else DB.update(R("slide"), {i, at});
       const auto = $("hAuto").checked;
       if (s.kind === "question"){
         const fresh = dir > 0 && QOF[prev] !== QOF[i];   // 前に進んで新しい問題に入った時だけ自動で開く
@@ -670,13 +707,14 @@ function startHost(){
     document.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTimeout(()=>b.blur(), 0); });
     $("bSlNext").onclick = () => go(stepFrom(cur, 1), 1);
     /* 正解（○）で、問題（ヒント）スライドから次のこたえスライドへ進む */
-    okNext = () => {
-      if (!$("hOkNext").checked || cur == null) return;
+    okNext = upd => {
+      if (!$("hOkNext").checked || cur == null) return false;
       const s = list[cur], nx = list[cur+1];
-      if (!nx || !["question","hint"].includes(s.kind)) return;
+      if (!nx || !["question","hint"].includes(s.kind)) return false;
       const ans = list.findIndex((x,k) => k > cur && x.kind === "answer" && QOF[k] === QOF[cur]);
-      if (ans < 0) return;
-      setTimeout(() => go(ans, 1), 600);   // ○の効果音を少し聞かせてから
+      if (ans < 0) return false;
+      go(ans, 1, upd);   // 加点と同じ書き込みで、すぐにこたえスライドへ
+      return true;
     };
     $("bSlPrev").onclick = () => go(stepFrom(cur, -1), -1);
     $("hJump").onchange = () => { const i = Number($("hJump").value); go(i, i > cur ? 1 : -1); $("hJump").blur(); };
@@ -835,13 +873,14 @@ function startPlayer(){
     const list = buzzOrder(); const idx = list.findIndex(b=>b.pid===me.pid);
     const j = S.judge?.[me.pid];
     if (pressing) return;
+    // 何番目に押したかは運営画面だけで見せる（参加者・プロジェクターには出さない）
     if (idx>=0){
-      big.className="done"; big.disabled=true; big.textContent = `${idx+1}番目`;
-      $("pMsg").textContent = j==="ok" ? "正解！ ○" : j==="ng" ? "残念… ✕" : (idx===0 ? "一番乗り！" : `${idx+1}番目に押しました`);
-      $("pSub").textContent = idx>0 ? `1位との差 ${((list[idx].t-list[0].t)/1000).toFixed(2)}秒` : "";
+      big.className="done"; big.disabled=true; big.textContent = j==="ok" ? "○" : j==="ng" ? "✕" : "押した！";
+      $("pMsg").textContent = j==="ok" ? "正解！ ○" : j==="ng" ? "残念… ✕" : "押しました！";
+      $("pSub").textContent = j ? "" : "運営の判定を待っています";
     } else if (S.state?.open){
       big.className="armed"; big.disabled=false; big.textContent="押す！";
-      $("pMsg").textContent = "受付中！"; $("pSub").textContent = list.length ? `すでに ${list.length} 人が押しています` : "";
+      $("pMsg").textContent = "受付中！"; $("pSub").textContent = "";
     } else {
       big.className=""; big.disabled=true; big.textContent="待機中";
       $("pMsg").textContent = "問題を待っています"; $("pSub").textContent = "";
@@ -865,17 +904,20 @@ function startScreen(){
   };
   document.body.appendChild(tap);
   let slideOn = false, stage = null;
+  // 押した順はプロジェクターに出さない（誰が一番早かったかは運営だけが知る）
+  show("sBuzzCard", false);
+  let fxTimer = null;
   const draw = () => {
     ringOnFirstBuzz();
+    trackGain();
+    clearTimeout(fxTimer);
+    if (Object.keys(gainFx).length) fxTimer = setTimeout(draw, GAIN_MS + 50);   // 演出が終わったら消す
     $("sQ").textContent = qText();
     setStatus($("sStatus"));
-    renderBuzzList($("sBuzz"), false);
-    // show only top 8 on the projector
-    [...$("sBuzz").children].slice(8).forEach(n=>n.remove());
     renderScoreList($("sScore"), true);
     if (!slideOn) return;
     const sl = S.slide || {i:0, at:0};
-    const d = {view:"slide", buzz:true, score:true, pop:true, ...(sl.disp||{})};
+    const d = {view:"slide", score:true, ...(sl.disp||{}), buzz:false, pop:false};
     show("sSlideView", d.view !== "board");
     show("sSide", !!d.buzz); show("sSideBuzz", !!d.buzz); show("sSideScore", !!d.score);
     $("sSlideView").classList.toggle("withScore", !!d.score);
@@ -884,13 +926,8 @@ function startScreen(){
     stage.pause(buzzOrder().some(b => !S.judge?.[b.pid]));   // 押されたら問題文の表示を止める
     $("sQ2").textContent = QLABEL[sl.i||0] ? qText() : "";
     setStatus($("sStatus2"));
-    renderBuzzList($("sBuzz2"), false);
-    [...$("sBuzz2").children].slice(5).forEach(n=>n.remove());
     renderScoreList($("sScore2"), true);
     $("sScore2").querySelectorAll(".team").forEach(t => t.style.setProperty("--tc", t.querySelector(".sw")?.style.background || ""));
-    renderBuzzList($("sBuzz3"), false);
-    [...$("sBuzz3").children].slice(3).forEach(n=>n.remove());
-    $("sOverlay").classList.toggle("has", Object.keys(S.buzzes||{}).length > 0);
   };
   subscribe(draw);
   loadSlides().then(list => {
