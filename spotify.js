@@ -109,12 +109,25 @@ function chorus(label){
   if (label !== songLabel) return play(label);
   if (!playing) resume();
 }
-/* 出題の効果音（運営画面の設定で選んだもの）の長さ。鳴らさない設定なら 0 */
+/* 出題の効果音（運営画面の設定で選んだもの）が「聞こえている」長さ。鳴らさない設定なら 0。
+   音声ファイルの最後には無音が 0.7〜2.2 秒あるので、実際に音が鳴り終わる位置を測る。
+   Spotify は再生の指示から音が出るまで少しかかるので、その分（LEAD_MS）早めに指示する */
+const LEAD_MS = 300;
+const soundEndCache = {};
 async function startSoundMs(){
   try{
     const i = sndIdx("start"); if (i < 0) return 0;
-    const b = await decode("start", i); return Math.round(b.duration * 1000) + 200;
-  }catch(_){ return 1500; }
+    if (soundEndCache[i] == null){
+      const b = await decode("start", i);
+      let last = 0;
+      for (let c = 0; c < b.numberOfChannels; c++){
+        const d = b.getChannelData(c);
+        for (let k = d.length - 1; k > last; k--) if (Math.abs(d[k]) > 0.01){ last = k; break; }
+      }
+      soundEndCache[i] = Math.round(last / b.sampleRate * 1000);
+    }
+    return Math.max(0, soundEndCache[i] - LEAD_MS);
+  }catch(_){ return 800; }
 }
 function cancelPending(){ if (pending){ clearTimeout(pending.t); pending = null; } }
 async function playAfterSound(label){

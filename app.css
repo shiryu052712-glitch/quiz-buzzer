@@ -164,3 +164,31 @@ html,body{overflow-x:hidden;max-width:100%}
 .qtype.show{display:flex}
 .qtype span{opacity:0;transition:opacity 90ms linear}
 .qtype span.on{opacity:1}
+/* ===== 加点のキラッ演出（プロジェクター） ===== */
+#screen .team{position:relative}
+#screen .team.gain{animation:gainGlow 2.6s ease-out var(--gd,0ms) both;z-index:2}
+#screen .team.gain .pts{animation:gainPts 2.6s ease-out var(--gd,0ms) both;display:inline-block;transform-origin:right center}
+@keyframes gainGlow{
+  0%{box-shadow:0 0 0 0 rgba(255,215,64,0);transform:scale(1)}
+  8%{box-shadow:0 0 0 .6vh #FFE45C,0 0 4vh 1.4vh rgba(255,215,64,.95);transform:scale(1.07);background:color-mix(in srgb,#FFE45C 55%,var(--well))}
+  40%{box-shadow:0 0 0 .4vh #FFE45C,0 0 3vh 1vh rgba(255,215,64,.7);transform:scale(1.03)}
+  100%{box-shadow:0 0 0 0 rgba(255,215,64,0);transform:scale(1)}}
+@keyframes gainPts{0%{transform:scale(1)}10%{transform:scale(1.45);color:#FFE45C;text-shadow:0 0 2vh #fff,0 0 1vh #FFD21F}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+#screen .gainShine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+#screen .gainShine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-50%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.95) 50%,transparent);transform:skewX(-18deg);
+  animation:gainSweep 2.6s ease-out var(--gd,0ms) both}
+@keyframes gainSweep{0%{left:-50%}30%{left:130%}100%{left:130%}}
+#screen .gainPop{position:absolute;left:50%;top:0;transform:translate(-50%,0);pointer-events:none;white-space:nowrap;
+  font-size:min(9vh,5vw);font-weight:900;color:#FFE45C;-webkit-text-stroke:.35vh #1B2F5C;paint-order:stroke;
+  text-shadow:0 0 2vh rgba(255,255,255,.9);animation:gainPop 2.6s ease-out var(--gd,0ms) both;z-index:3}
+@keyframes gainPop{0%{opacity:0;transform:translate(-50%,10%) scale(.4)}12%{opacity:1;transform:translate(-50%,-80%) scale(1.25)}
+  25%{transform:translate(-50%,-95%) scale(1)}75%{opacity:1;transform:translate(-50%,-115%) scale(1)}100%{opacity:0;transform:translate(-50%,-140%) scale(.9)}}
+#screen .gainStar{position:absolute;color:#FFF6B0;font-size:min(5vh,2.8vw);pointer-events:none;text-shadow:0 0 1.2vh #FFD21F,0 0 .4vh #fff;
+  opacity:0;animation:gainStar 1.3s ease-out both;z-index:3}
+#screen .gainStar.s0{left:4%;top:-18%;animation-delay:var(--gd,0ms)}
+#screen .gainStar.s1{right:6%;top:-24%;animation-delay:calc(var(--gd,0ms) + 150ms)}
+#screen .gainStar.s2{left:30%;bottom:-14%;animation-delay:calc(var(--gd,0ms) + 320ms)}
+#screen .gainStar.s3{right:28%;bottom:-18%;animation-delay:calc(var(--gd,0ms) + 480ms);font-size:min(3.6vh,2vw)}
+#screen .gainStar.s4{left:62%;top:-30%;animation-delay:calc(var(--gd,0ms) + 650ms);font-size:min(3.2vh,1.8vw)}
+@keyframes gainStar{0%{opacity:0;transform:scale(0) rotate(0)}30%{opacity:1;transform:scale(1.4) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(200deg)}}
