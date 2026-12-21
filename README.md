@@ -25,3 +25,10 @@
 - サビの位置：運営画面の「今の位置をサビに登録」で Firebase（rooms/<room>/spotify/chorus/s<番号>）に保存。`spotify.json` の `chorus_ms`（ミリ秒）にも書ける（登録が優先）
 - Spotify Developer のアプリの Redirect URI は `https://quiz-buzzer.shiryu052712.workers.dev/` と `…/idol/`
 - アイドル版は `idol/slides/spotify.json`（♪1〜♪27）
+
+## 手書きクイズ（全チーム一斉回答）
+
+- スライドのステージ名が「手書きクイズ」の問題（`slides.json` の `hw: true`）では早押しを受け付けず、参加者のスマホに手書き欄が出る（チームの誰が送ってもOK、最後に送った答えがチームの答え）
+- 答えは Firebase の `rooms/<room>/hw/<round>/t<チーム>`（PNG の dataURL）。運営画面の「せーの！」で `hw/<round>/open` → プロジェクターに全チームの答えを一斉表示、参加者は書き換え不可
+- 運営画面で正解のチームをタップして選び（複数可）「加点して こたえへ」で、加点とこたえスライドへの移動を1回で書き込む
+- 「得点と記録を全部リセット」で手書きの答えも消える
