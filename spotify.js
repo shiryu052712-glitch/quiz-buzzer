@@ -111,7 +111,28 @@ function play(label, pos){
   const s = song(label); if (!s) return;
   songLabel = label; playing = true; pausedByBuzz = false; if (pos == null) chorusDone = null; draw();
   const at = pos ?? (s.start_ms||0);
-  return queue(async () => { await setVol("intro"); await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:at}); setMsg(pos != null ? `▶ ${label} サビ（${fmt(at)}）から` : `▶ ${label} ${s.title}`); });
+  return queue(async () => {
+    await setVol("intro");
+    await api("PUT", "/me/player/play" + deviceQ(), {uris:[s.uri], position_ms:at});
+    setMsg(pos != null ? `▶ ${label} サビ（${fmt(at)}）から` : `▶ ${label} ${s.title}`);
+    if (at > 0) await ensurePos(label, s.uri, at);
+  });
+}
+/* Spotify アプリ（特にPC版）は、押されて一時停止していた同じ曲を流し直す時などに position_ms を無視して
+   頭から・止めた所から流すことがある。再生の指示のあと実際の位置を確かめ、ずれていればサビへシークし直す */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function ensurePos(label, uri, at){
+  const t0 = Date.now();
+  for (let n = 0; n < 6; n++){
+    await wait(n ? 400 : 300);
+    if (!playing || songLabel !== label) return;          // 別の操作（一時停止・次の曲）が来た
+    let p; try{ p = await api("GET", "/me/player"); }catch(_){ return; }
+    if (!p?.item || p.item.uri !== uri) continue;          // まだ曲が切り替わっていない
+    const off = p.progress_ms - at;
+    if (off > -1500 && off < Date.now() - t0 + 1500) return;   // サビから流れている
+    await api("PUT", "/me/player/seek?position_ms=" + at + (get("device") ? "&device_id=" + encodeURIComponent(get("device")) : ""));
+    setMsg(`▶ ${label} サビ（${fmt(at)}）へ合わせ直しました`);
+  }
 }
 /* 正解した時：サビが登録されていればそこから、なければ続きから */
 function chorus(label){
